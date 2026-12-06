@@ -3,11 +3,11 @@
 from collections import defaultdict
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
-from operator import attrgetter
 
-import sbol2
+import sbol3
+from sbol3.toplevel import TopLevel
 
-from .sbol import index_top_levels, sorted_uris
+from .records import identity_of, index_top_levels, reference_uri, sorted_uris
 
 
 @dataclass(frozen=True)
@@ -63,8 +63,8 @@ class ActivityRecord(ProcessRecord):
 
 
 @dataclass(frozen=True)
-class ModuleRecord(ProcessRecord):
-    modules: tuple[str, ...]
+class ComponentRecord(ProcessRecord):
+    components: tuple[str, ...]
     interactions: tuple[Interaction, ...]
 
 
@@ -75,70 +75,73 @@ class ProcessTrace:
     unresolved: tuple[str, ...]
 
 
-def _interactions(module: sbol2.ModuleDefinition) -> tuple[Interaction, ...]:
-    """Read the interaction representation used in pre-Activity build plans."""
+def _interactions(component: sbol3.Component) -> tuple[Interaction, ...]:
     participants = {
-        item.identity: item.definition for item in module.functionalComponents
+        identity_of(item): reference_uri(item.instance_of)
+        for item in component.features
+        if isinstance(item, sbol3.SubComponent)
     }
     return tuple(
         Interaction(
-            identity=interaction.identity,
+            identity=identity_of(interaction),
             types=sorted_uris(interaction.types),
             participations=tuple(
                 Participation(
-                    participant=item.participant,
-                    definition=participants.get(item.participant)
+                    participant=reference_uri(item.participant),
+                    definition=participants.get(str(item.participant))
                     if item.participant is not None
                     else None,
                     roles=sorted_uris(item.roles),
                 )
-                for item in sorted(
-                    interaction.participations, key=attrgetter("identity")
-                )
+                for item in sorted(interaction.participations, key=identity_of)
             ),
         )
-        for interaction in sorted(module.interactions, key=attrgetter("identity"))
+        for interaction in sorted(component.interactions, key=identity_of)
     )
 
 
-def _read_record(obj: sbol2.SBOLObject, outputs: list[str]) -> ProcessRecord:
+def _read_record(obj: TopLevel, outputs: list[str]) -> ProcessRecord:
     kind = type(obj).__name__
-    if not isinstance(obj, sbol2.Identified):
-        return ProcessRecord(obj.identity, kind, None, (), ())
     lineage = (
-        obj.identity,
+        identity_of(obj),
         kind,
-        obj.displayId,
-        sorted_uris(obj.wasGeneratedBy),
-        sorted_uris(obj.wasDerivedFrom),
+        obj.display_id,
+        sorted_uris(obj.generated_by),
+        sorted_uris(obj.derived_from),
     )
-    if isinstance(obj, sbol2.Implementation):
-        return ImplementationRecord(*lineage, built=obj.built or None)
-    if isinstance(obj, sbol2.Activity):
+    if isinstance(obj, sbol3.Implementation):
+        return ImplementationRecord(*lineage, built=reference_uri(obj.built))
+    if isinstance(obj, sbol3.Activity):
         return ActivityRecord(
             *lineage,
             types=sorted_uris(obj.types),
             outputs=tuple(outputs),
             usages=tuple(
-                Usage(usage.identity, usage.entity, sorted_uris(usage.roles))
-                for usage in sorted(obj.usages, key=attrgetter("identity"))
+                Usage(
+                    identity_of(usage),
+                    reference_uri(usage.entity),
+                    sorted_uris(usage.roles),
+                )
+                for usage in sorted(obj.usage, key=identity_of)
             ),
             associations=tuple(
                 Association(
-                    identity=association.identity,
-                    agent=association.agent or None,
-                    plan=association.plan or None,
+                    identity=identity_of(association),
+                    agent=reference_uri(association.agent),
+                    plan=reference_uri(association.plan),
                     roles=sorted_uris(association.roles),
                 )
-                for association in sorted(obj.associations, key=attrgetter("identity"))
+                for association in sorted(obj.association, key=identity_of)
             ),
-            informed_by=sorted_uris(obj.wasInformedBy),
+            informed_by=sorted_uris(obj.informed_by),
         )
-    if isinstance(obj, sbol2.ModuleDefinition):
-        return ModuleRecord(
+    if isinstance(obj, sbol3.Component):
+        return ComponentRecord(
             *lineage,
-            modules=sorted_uris(
-                [module.definition for module in obj.modules if module.definition]
+            components=sorted_uris(
+                feature.instance_of
+                for feature in obj.features
+                if isinstance(feature, sbol3.SubComponent) and feature.instance_of
             ),
             interactions=_interactions(obj),
         )
@@ -155,8 +158,8 @@ def _upstream(record: ProcessRecord) -> Iterator[str | None]:
         for association in record.associations:
             yield association.agent
             yield association.plan
-    elif isinstance(record, ModuleRecord):
-        yield from record.modules
+    elif isinstance(record, ComponentRecord):
+        yield from record.components
         for interaction in record.interactions:
             for participation in interaction.participations:
                 yield participation.definition
@@ -165,9 +168,9 @@ def _upstream(record: ProcessRecord) -> Iterator[str | None]:
 
 
 def trace_process(
-    document: sbol2.Document,
+    document: sbol3.Document,
     identity: str,
-    *reference_documents: sbol2.Document,
+    *reference_documents: sbol3.Document,
 ) -> ProcessTrace:
     """Follow recorded upstream activity, input, and derivation references."""
     objects = index_top_levels(document, *reference_documents)
@@ -177,11 +180,10 @@ def trace_process(
     outputs: dict[str, list[str]] = defaultdict(list)
     implementations: dict[str, list[str]] = defaultdict(list)
     for uri, obj in sorted(objects.items()):
-        if isinstance(obj, sbol2.Implementation) and obj.built:
-            implementations[obj.built].append(uri)
-        if isinstance(obj, sbol2.Identified):
-            for activity in obj.wasGeneratedBy:
-                outputs[activity].append(uri)
+        if isinstance(obj, sbol3.Implementation) and obj.built:
+            implementations[str(obj.built)].append(uri)
+        for activity in obj.generated_by:
+            outputs[str(activity)].append(uri)
 
     records: dict[str, ProcessRecord] = {}
     unresolved: set[str] = set()

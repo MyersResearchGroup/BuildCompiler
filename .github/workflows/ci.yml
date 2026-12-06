@@ -11,17 +11,29 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.13"]
+        python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - uses: actions/checkout@v4
+        with:
+          repository: SynBioDex/pySBOL3
+          ref: 08c83828c031405240493f8e563f80dfeb896ebb
+          path: .ci-pysbol3
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
       - name: Install package
-        run: python -m pip install -e ".[dev]"
+        run: uv sync --locked --extra dev
+      - name: Install corrected pySBOL3
+        run: |
+          git -C .ci-pysbol3 apply "$GITHUB_WORKSPACE/patches/pySBOL3.patch"
+          uv pip install --no-deps .ci-pysbol3
       - name: Check source
         run: |
-          ruff check src tests
-          ruff format --check src tests
+          uv run --no-sync ruff check src tests
+          uv run --no-sync ruff format --check src tests
+          uvx --from pyright==1.1.414 pyright --pythonpath .venv/bin/python
       - name: Run offline tests
-        run: python -m pytest -q
+        run: uv run --no-sync pytest -q

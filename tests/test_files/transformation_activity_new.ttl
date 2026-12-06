@@ -1,0 +1,1597 @@
+@prefix backport: <https://sbols.org/backport/2_3#> .
+@prefix ns1: <http://wiki.synbiohub.org/wiki/Terms/synbiohub#> .
+@prefix ns2: <http://purl.obolibrary.org/obo/> .
+@prefix ns3: <https://wiki.synbiohub.org/wiki/Terms/synbiohub#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sbol: <http://sbols.org/v3#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://SBOL2Build.org/1/Ecoli_DH5a_with_composite_1> a sbol:Component ;
+    sbol:displayId "Ecoli_DH5a_with_composite_1" ;
+    sbol:hasFeature <https://SBOL2Build.org/1/Ecoli_DH5a_with_composite_1/Ecoli_DH5a_chassis>,
+        <https://SBOL2Build.org/1/Ecoli_DH5a_with_composite_1/composite_1_engineered_plasmid> ;
+    sbol:hasInterface <https://SBOL2Build.org/1/Ecoli_DH5a_with_composite_1/Interface1> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/1/transform_Ecoli_DH5a> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/Ecoli_DH5a_with_composite_1/1> .
+
+<https://SBOL2Build.org/1/BsaI> a sbol:Component ;
+    sbol:description "Restriction enzyme BsaI from REBASE." ;
+    sbol:displayId "BsaI" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:name "BsaI" ;
+    sbol:role <https://identifiers.org/obi/OBI:0000732> ;
+    sbol:type <https://identifiers.org/SBO:0000252> ;
+    prov:wasDerivedFrom <http://rebase.neb.com/rebase/enz/BsaI.html> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/BsaI/1> .
+
+<https://SBOL2Build.org/1/DVK_AE_extracted_backbone> a sbol:Component ;
+    sbol:displayId "DVK_AE_extracted_backbone" ;
+    sbol:hasFeature <https://SBOL2Build.org/1/DVK_AE_extracted_backbone/DVK_AE_five_prime_oh_component>,
+        <https://SBOL2Build.org/1/DVK_AE_extracted_backbone/DVK_AE_three_prime_oh_component>,
+        <https://SBOL2Build.org/1/DVK_AE_extracted_backbone/dvk_backbone_core_5> ;
+    sbol:hasInterface <https://SBOL2Build.org/1/DVK_AE_extracted_backbone/Interface1> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/DVK_AE_extracted_backbone_seq> ;
+    sbol:role <https://identifiers.org/SO:0000755> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_AE> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/DVK_AE_extracted_backbone/1> .
+
+<https://SBOL2Build.org/1/DVK_AE_extracted_backbone/DVK_AE_five_prime_oh_component/five_prime_oh_location> a sbol:Range ;
+    sbol:displayId "five_prime_oh_location" ;
+    sbol:end "4" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/DVK_AE_extracted_backbone_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "1" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/DVK_AE_extracted_backbone/five_prime_overhang/five_prime_oh_location/1> .
+
+<https://SBOL2Build.org/1/DVK_AE_extracted_backbone/DVK_AE_three_prime_oh_component/three_prime_oh_location> a sbol:Range ;
+    sbol:displayId "three_prime_oh_location" ;
+    sbol:end "2235" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/DVK_AE_extracted_backbone_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "2232" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/DVK_AE_extracted_backbone/three_prime_overhang/three_prime_oh_location/1> .
+
+<https://SBOL2Build.org/1/DVK_AE_extracted_backbone/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://SBOL2Build.org/1/DVK_AE_extracted_backbone/DVK_AE_five_prime_oh_component>,
+        <https://SBOL2Build.org/1/DVK_AE_extracted_backbone/DVK_AE_three_prime_oh_component>,
+        <https://SBOL2Build.org/1/DVK_AE_extracted_backbone/dvk_backbone_core_5> .
+
+<https://SBOL2Build.org/1/DVK_AE_extracted_backbone/dvk_backbone_core_5/DVK_AE_backbone_location> a sbol:Range ;
+    sbol:displayId "DVK_AE_backbone_location" ;
+    sbol:end "2231" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/DVK_AE_extracted_backbone_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "5" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/DVK_AE_extracted_backbone/DVK_AE_backbone/DVK_AE_backbone_location/1> .
+
+<https://SBOL2Build.org/1/DVK_AE_five_prime_oh_sequence> a sbol:Sequence ;
+    sbol:displayId "DVK_AE_five_prime_oh_sequence" ;
+    sbol:elements "GCTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E_sequence> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/DVK_AE_five_prime_oh_sequence/1> .
+
+<https://SBOL2Build.org/1/DVK_AE_three_prime_oh_sequence> a sbol:Sequence ;
+    sbol:displayId "DVK_AE_three_prime_oh_sequence" ;
+    sbol:elements "GGAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A_sequence> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/DVK_AE_three_prime_oh_sequence/1> .
+
+<https://SBOL2Build.org/1/Ecoli_DH5a_with_composite_1/Ecoli_DH5a_chassis> a sbol:SubComponent ;
+    sbol:displayId "Ecoli_DH5a_chassis" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/Chassis/1/Ecoli_DH5a> ;
+    backport:sbol2OriginatesFromModule "true" .
+
+<https://SBOL2Build.org/1/Ecoli_DH5a_with_composite_1/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://SBOL2Build.org/1/Ecoli_DH5a_with_composite_1/composite_1_engineered_plasmid> .
+
+<https://SBOL2Build.org/1/Ecoli_DH5a_with_composite_1_transformation_plan> a sbol:TopLevel,
+        prov:Plan ;
+    sbol:description "TODO: generate accurate description of transformation" ;
+    sbol:displayId "Ecoli_DH5a_with_composite_1_transformation_plan" ;
+    sbol:hasNamespace <https://SBOL2Build.org> .
+
+<https://SBOL2Build.org/1/Ligation_Scar_A> a sbol:Component ;
+    sbol:displayId "Ligation_Scar_A" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/Ligation_Scar_A_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://SBOL2Build.org/1/DVK_AE_five_prime_oh>,
+        <https://SBOL2Build.org/1/pB0015_DE_three_prime_oh> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/Ligation_Scar_A/1> .
+
+<https://SBOL2Build.org/1/Ligation_Scar_A_sequence> a sbol:Sequence ;
+    sbol:displayId "Ligation_Scar_A_sequence" ;
+    sbol:elements "GCTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/Ligation_Scar_A_sequence/1> .
+
+<https://SBOL2Build.org/1/Ligation_Scar_B> a sbol:Component ;
+    sbol:displayId "Ligation_Scar_B" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/Ligation_Scar_B_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://SBOL2Build.org/1/DVK_AE_three_prime_oh>,
+        <https://SBOL2Build.org/1/pJ23100_AB_five_prime_oh> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/Ligation_Scar_B/1> .
+
+<https://SBOL2Build.org/1/Ligation_Scar_B_sequence> a sbol:Sequence ;
+    sbol:displayId "Ligation_Scar_B_sequence" ;
+    sbol:elements "GGAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/Ligation_Scar_B_sequence/1> .
+
+<https://SBOL2Build.org/1/Ligation_Scar_C> a sbol:Component ;
+    sbol:displayId "Ligation_Scar_C" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/Ligation_Scar_C_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://SBOL2Build.org/1/pB0034_BC_five_prime_oh>,
+        <https://SBOL2Build.org/1/pJ23100_AB_three_prime_oh> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/Ligation_Scar_C/1> .
+
+<https://SBOL2Build.org/1/Ligation_Scar_C_sequence> a sbol:Sequence ;
+    sbol:displayId "Ligation_Scar_C_sequence" ;
+    sbol:elements "TACT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/Ligation_Scar_C_sequence/1> .
+
+<https://SBOL2Build.org/1/Ligation_Scar_D> a sbol:Component ;
+    sbol:displayId "Ligation_Scar_D" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/Ligation_Scar_D_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://SBOL2Build.org/1/pB0034_BC_three_prime_oh>,
+        <https://SBOL2Build.org/1/pE0030_CD_five_prime_oh> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/Ligation_Scar_D/1> .
+
+<https://SBOL2Build.org/1/Ligation_Scar_D_sequence> a sbol:Sequence ;
+    sbol:displayId "Ligation_Scar_D_sequence" ;
+    sbol:elements "AATG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/Ligation_Scar_D_sequence/1> .
+
+<https://SBOL2Build.org/1/Ligation_Scar_E> a sbol:Component ;
+    sbol:displayId "Ligation_Scar_E" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/Ligation_Scar_E_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://SBOL2Build.org/1/pB0015_DE_five_prime_oh>,
+        <https://SBOL2Build.org/1/pE0030_CD_three_prime_oh> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/Ligation_Scar_E/1> .
+
+<https://SBOL2Build.org/1/Ligation_Scar_E_sequence> a sbol:Sequence ;
+    sbol:displayId "Ligation_Scar_E_sequence" ;
+    sbol:elements "AGGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/Ligation_Scar_E_sequence/1> .
+
+<https://SBOL2Build.org/1/T4_Ligase> a sbol:Component ;
+    sbol:displayId "T4_Ligase" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:name "T4_Ligase" ;
+    sbol:type <https://identifiers.org/SBO:0000252> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/T4_Ligase/1> .
+
+<https://SBOL2Build.org/1/assemble_composite_1> a sbol:TopLevel,
+        prov:Activity ;
+    sbol:displayId "assemble_composite_1" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:name "Golden Gate Assembly" ;
+    sbol:type <http://sbols.org/v2#build> ;
+    prov:qualifiedAssociation <https://SBOL2Build.org/1/assemble_composite_1/assemble_composite_1_association> ;
+    prov:qualifiedUsage <https://SBOL2Build.org/1/assemble_composite_1/assemble_composite_1_design> .
+
+<https://SBOL2Build.org/1/assemble_composite_1/assemble_composite_1_association> a sbol:Identified,
+        prov:Association ;
+    sbol:displayId "assemble_composite_1_association" ;
+    prov:agent <https://SBOL2Build.org/1/buildcompiler> ;
+    prov:hadPlan <https://SBOL2Build.org/1/composite_1_assembly_plan> .
+
+<https://SBOL2Build.org/1/assemble_composite_1/assemble_composite_1_design> a sbol:Identified,
+        prov:Usage ;
+    sbol:displayId "assemble_composite_1_design" ;
+    prov:entity <https://SBOL2Build.org/1/assembly_plan> ;
+    prov:hadRole <http://sbols.org/v2#design> .
+
+<https://SBOL2Build.org/1/assembly_plan> a sbol:Component ;
+    sbol:displayId "assembly_plan" ;
+    sbol:hasFeature <https://SBOL2Build.org/1/assembly_plan/BsaI_enzyme>,
+        <https://SBOL2Build.org/1/assembly_plan/DVK_AE_backbone_digestion_product>,
+        <https://SBOL2Build.org/1/assembly_plan/DVK_AE_backbone_reactant>,
+        <https://SBOL2Build.org/1/assembly_plan/T4_Ligase>,
+        <https://SBOL2Build.org/1/assembly_plan/composite_1>,
+        <https://SBOL2Build.org/1/assembly_plan/pB0015_DE_digestion_product>,
+        <https://SBOL2Build.org/1/assembly_plan/pB0015_DE_reactant>,
+        <https://SBOL2Build.org/1/assembly_plan/pB0034_BC_digestion_product>,
+        <https://SBOL2Build.org/1/assembly_plan/pB0034_BC_reactant>,
+        <https://SBOL2Build.org/1/assembly_plan/pE0030_CD_digestion_product>,
+        <https://SBOL2Build.org/1/assembly_plan/pE0030_CD_reactant>,
+        <https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_digestion_product>,
+        <https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_reactant> ;
+    sbol:hasInteraction <https://SBOL2Build.org/1/assembly_plan/DVK_AE_digestion>,
+        <https://SBOL2Build.org/1/assembly_plan/composite_1_ligation>,
+        <https://SBOL2Build.org/1/assembly_plan/pB0015_DE_digestion>,
+        <https://SBOL2Build.org/1/assembly_plan/pB0034_BC_digestion>,
+        <https://SBOL2Build.org/1/assembly_plan/pE0030_CD_digestion>,
+        <https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_digestion> ;
+    sbol:hasInterface <https://SBOL2Build.org/1/assembly_plan/Interface1> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/DVK_AE_digestion> a sbol:Interaction ;
+    sbol:displayId "DVK_AE_digestion" ;
+    sbol:hasParticipation <https://SBOL2Build.org/1/assembly_plan/DVK_AE_digestion/DVK_AE_backbone_product>,
+        <https://SBOL2Build.org/1/assembly_plan/DVK_AE_digestion/DVK_AE_backbone_reactant>,
+        <https://SBOL2Build.org/1/assembly_plan/DVK_AE_digestion/restriction> ;
+    sbol:type <https://identifiers.org/SBO:0000178> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/DVK_AE_digestion/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/DVK_AE_digestion/DVK_AE_backbone_product> a sbol:Participation ;
+    sbol:displayId "DVK_AE_backbone_product" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/DVK_AE_backbone_digestion_product> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/DVK_AE_digestion/DVK_AE_backbone_product/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/DVK_AE_digestion/DVK_AE_backbone_reactant> a sbol:Participation ;
+    sbol:displayId "DVK_AE_backbone_reactant" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/DVK_AE_backbone_reactant> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/DVK_AE_digestion/DVK_AE_backbone_reactant/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/DVK_AE_digestion/restriction> a sbol:Participation ;
+    sbol:displayId "restriction" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/BsaI_enzyme> ;
+    sbol:role <https://identifiers.org/SBO:0000019> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/DVK_AE_digestion/restriction/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://SBOL2Build.org/1/assembly_plan/BsaI_enzyme>,
+        <https://SBOL2Build.org/1/assembly_plan/DVK_AE_backbone_digestion_product>,
+        <https://SBOL2Build.org/1/assembly_plan/DVK_AE_backbone_reactant>,
+        <https://SBOL2Build.org/1/assembly_plan/T4_Ligase>,
+        <https://SBOL2Build.org/1/assembly_plan/composite_1>,
+        <https://SBOL2Build.org/1/assembly_plan/pB0015_DE_digestion_product>,
+        <https://SBOL2Build.org/1/assembly_plan/pB0015_DE_reactant>,
+        <https://SBOL2Build.org/1/assembly_plan/pB0034_BC_digestion_product>,
+        <https://SBOL2Build.org/1/assembly_plan/pB0034_BC_reactant>,
+        <https://SBOL2Build.org/1/assembly_plan/pE0030_CD_digestion_product>,
+        <https://SBOL2Build.org/1/assembly_plan/pE0030_CD_reactant>,
+        <https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_digestion_product>,
+        <https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_reactant> .
+
+<https://SBOL2Build.org/1/assembly_plan/composite_1_ligation> a sbol:Interaction ;
+    sbol:displayId "composite_1_ligation" ;
+    sbol:hasParticipation <https://SBOL2Build.org/1/assembly_plan/composite_1_ligation/DVK_AE_extracted_backbone_ligation>,
+        <https://SBOL2Build.org/1/assembly_plan/composite_1_ligation/composite_1_product>,
+        <https://SBOL2Build.org/1/assembly_plan/composite_1_ligation/pB0015_DE_extracted_part_ligation>,
+        <https://SBOL2Build.org/1/assembly_plan/composite_1_ligation/pB0034_BC_extracted_part_ligation>,
+        <https://SBOL2Build.org/1/assembly_plan/composite_1_ligation/pE0030_CD_extracted_part_ligation>,
+        <https://SBOL2Build.org/1/assembly_plan/composite_1_ligation/pJ23100_AB_extracted_part_ligation> ;
+    sbol:type <https://identifiers.org/SBO:0000695> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/composite_1_ligation/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/composite_1_ligation/DVK_AE_extracted_backbone_ligation> a sbol:Participation ;
+    sbol:displayId "DVK_AE_extracted_backbone_ligation" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/DVK_AE_backbone_digestion_product> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/composite_1_ligation/DVK_AE_extracted_backbone_ligation/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/composite_1_ligation/composite_1_product> a sbol:Participation ;
+    sbol:displayId "composite_1_product" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/composite_1> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/composite_1_ligation/composite_1_product/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/composite_1_ligation/pB0015_DE_extracted_part_ligation> a sbol:Participation ;
+    sbol:displayId "pB0015_DE_extracted_part_ligation" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/pB0015_DE_digestion_product> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/composite_1_ligation/pB0015_DE_extracted_part_ligation/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/composite_1_ligation/pB0034_BC_extracted_part_ligation> a sbol:Participation ;
+    sbol:displayId "pB0034_BC_extracted_part_ligation" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/pB0034_BC_digestion_product> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/composite_1_ligation/pB0034_BC_extracted_part_ligation/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/composite_1_ligation/pE0030_CD_extracted_part_ligation> a sbol:Participation ;
+    sbol:displayId "pE0030_CD_extracted_part_ligation" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/pE0030_CD_digestion_product> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/composite_1_ligation/pE0030_CD_extracted_part_ligation/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/composite_1_ligation/pJ23100_AB_extracted_part_ligation> a sbol:Participation ;
+    sbol:displayId "pJ23100_AB_extracted_part_ligation" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_digestion_product> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/composite_1_ligation/pJ23100_AB_extracted_part_ligation/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pB0015_DE_digestion> a sbol:Interaction ;
+    sbol:displayId "pB0015_DE_digestion" ;
+    sbol:hasParticipation <https://SBOL2Build.org/1/assembly_plan/pB0015_DE_digestion/pB0015_DE_product>,
+        <https://SBOL2Build.org/1/assembly_plan/pB0015_DE_digestion/pB0015_DE_reactant>,
+        <https://SBOL2Build.org/1/assembly_plan/pB0015_DE_digestion/restriction> ;
+    sbol:type <https://identifiers.org/SBO:0000178> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pB0015_DE_digestion/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pB0015_DE_digestion/pB0015_DE_product> a sbol:Participation ;
+    sbol:displayId "pB0015_DE_product" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/pB0015_DE_digestion_product> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pB0015_DE_digestion/pB0015_DE_product/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pB0015_DE_digestion/pB0015_DE_reactant> a sbol:Participation ;
+    sbol:displayId "pB0015_DE_reactant" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/pB0015_DE_reactant> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pB0015_DE_digestion/pB0015_DE_reactant/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pB0015_DE_digestion/restriction> a sbol:Participation ;
+    sbol:displayId "restriction" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/BsaI_enzyme> ;
+    sbol:role <https://identifiers.org/SBO:0000019> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pB0015_DE_digestion/restriction/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pB0034_BC_digestion> a sbol:Interaction ;
+    sbol:displayId "pB0034_BC_digestion" ;
+    sbol:hasParticipation <https://SBOL2Build.org/1/assembly_plan/pB0034_BC_digestion/pB0034_BC_product>,
+        <https://SBOL2Build.org/1/assembly_plan/pB0034_BC_digestion/pB0034_BC_reactant>,
+        <https://SBOL2Build.org/1/assembly_plan/pB0034_BC_digestion/restriction> ;
+    sbol:type <https://identifiers.org/SBO:0000178> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pB0034_BC_digestion/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pB0034_BC_digestion/pB0034_BC_product> a sbol:Participation ;
+    sbol:displayId "pB0034_BC_product" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/pB0034_BC_digestion_product> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pB0034_BC_digestion/pB0034_BC_product/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pB0034_BC_digestion/pB0034_BC_reactant> a sbol:Participation ;
+    sbol:displayId "pB0034_BC_reactant" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/pB0034_BC_reactant> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pB0034_BC_digestion/pB0034_BC_reactant/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pB0034_BC_digestion/restriction> a sbol:Participation ;
+    sbol:displayId "restriction" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/BsaI_enzyme> ;
+    sbol:role <https://identifiers.org/SBO:0000019> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pB0034_BC_digestion/restriction/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pE0030_CD_digestion> a sbol:Interaction ;
+    sbol:displayId "pE0030_CD_digestion" ;
+    sbol:hasParticipation <https://SBOL2Build.org/1/assembly_plan/pE0030_CD_digestion/pE0030_CD_product>,
+        <https://SBOL2Build.org/1/assembly_plan/pE0030_CD_digestion/pE0030_CD_reactant>,
+        <https://SBOL2Build.org/1/assembly_plan/pE0030_CD_digestion/restriction> ;
+    sbol:type <https://identifiers.org/SBO:0000178> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pE0030_CD_digestion/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pE0030_CD_digestion/pE0030_CD_product> a sbol:Participation ;
+    sbol:displayId "pE0030_CD_product" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/pE0030_CD_digestion_product> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pE0030_CD_digestion/pE0030_CD_product/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pE0030_CD_digestion/pE0030_CD_reactant> a sbol:Participation ;
+    sbol:displayId "pE0030_CD_reactant" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/pE0030_CD_reactant> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pE0030_CD_digestion/pE0030_CD_reactant/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pE0030_CD_digestion/restriction> a sbol:Participation ;
+    sbol:displayId "restriction" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/BsaI_enzyme> ;
+    sbol:role <https://identifiers.org/SBO:0000019> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pE0030_CD_digestion/restriction/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_digestion> a sbol:Interaction ;
+    sbol:displayId "pJ23100_AB_digestion" ;
+    sbol:hasParticipation <https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_digestion/pJ23100_AB_product>,
+        <https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_digestion/pJ23100_AB_reactant>,
+        <https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_digestion/restriction> ;
+    sbol:type <https://identifiers.org/SBO:0000178> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pJ23100_AB_digestion/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_digestion/pJ23100_AB_product> a sbol:Participation ;
+    sbol:displayId "pJ23100_AB_product" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_digestion_product> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pJ23100_AB_digestion/pJ23100_AB_product/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_digestion/pJ23100_AB_reactant> a sbol:Participation ;
+    sbol:displayId "pJ23100_AB_reactant" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_reactant> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pJ23100_AB_digestion/pJ23100_AB_reactant/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_digestion/restriction> a sbol:Participation ;
+    sbol:displayId "restriction" ;
+    sbol:participant <https://SBOL2Build.org/1/assembly_plan/BsaI_enzyme> ;
+    sbol:role <https://identifiers.org/SBO:0000019> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pJ23100_AB_digestion/restriction/1> .
+
+<https://SBOL2Build.org/1/buildcompiler> a sbol:TopLevel,
+        prov:Agent ;
+    sbol:displayId "buildcompiler" ;
+    sbol:hasNamespace <https://SBOL2Build.org> .
+
+<https://SBOL2Build.org/1/composite_1/B0015/B0015_3_location> a sbol:Range ;
+    sbol:displayId "B0015_3_location" ;
+    sbol:end "3155" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/composite_1_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "3027" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/B0015_3_annotation/B0015_3_location/1> .
+
+<https://SBOL2Build.org/1/composite_1/B0034/B0034_3_location> a sbol:Range ;
+    sbol:displayId "B0034_3_location" ;
+    sbol:end "2295" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/composite_1_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "2275" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/B0034_3_annotation/B0034_3_location/1> .
+
+<https://SBOL2Build.org/1/composite_1/E0030_yfp/E0030_yfp_3_location> a sbol:Range ;
+    sbol:displayId "E0030_yfp_3_location" ;
+    sbol:end "3022" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/composite_1_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "2300" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/E0030_yfp_3_annotation/E0030_yfp_3_location/1> .
+
+<https://SBOL2Build.org/1/composite_1/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://SBOL2Build.org/1/composite_1/B0015>,
+        <https://SBOL2Build.org/1/composite_1/B0034>,
+        <https://SBOL2Build.org/1/composite_1/E0030_yfp>,
+        <https://SBOL2Build.org/1/composite_1/J23100>,
+        <https://SBOL2Build.org/1/composite_1/Ligation_Scar_A>,
+        <https://SBOL2Build.org/1/composite_1/Ligation_Scar_B>,
+        <https://SBOL2Build.org/1/composite_1/Ligation_Scar_C>,
+        <https://SBOL2Build.org/1/composite_1/Ligation_Scar_D>,
+        <https://SBOL2Build.org/1/composite_1/Ligation_Scar_E>,
+        <https://SBOL2Build.org/1/composite_1/dvk_backbone_core> .
+
+<https://SBOL2Build.org/1/composite_1/J23100/J23100_3_location> a sbol:Range ;
+    sbol:displayId "J23100_3_location" ;
+    sbol:end "2270" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/composite_1_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "2236" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/J23100_3_annotation/J23100_3_location/1> .
+
+<https://SBOL2Build.org/1/composite_1/Ligation_Scar_A/Ligation_Scar_A_location> a sbol:Range ;
+    sbol:displayId "Ligation_Scar_A_location" ;
+    sbol:end "4" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/composite_1_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "1" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/Ligation_Scar_A_annotation/Ligation_Scar_A_location/1> .
+
+<https://SBOL2Build.org/1/composite_1/Ligation_Scar_B/Ligation_Scar_B_location> a sbol:Range ;
+    sbol:displayId "Ligation_Scar_B_location" ;
+    sbol:end "2235" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/composite_1_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "2232" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/Ligation_Scar_B_annotation/Ligation_Scar_B_location/1> .
+
+<https://SBOL2Build.org/1/composite_1/Ligation_Scar_C/Ligation_Scar_C_location> a sbol:Range ;
+    sbol:displayId "Ligation_Scar_C_location" ;
+    sbol:end "2274" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/composite_1_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "2271" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/Ligation_Scar_C_annotation/Ligation_Scar_C_location/1> .
+
+<https://SBOL2Build.org/1/composite_1/Ligation_Scar_D/Ligation_Scar_D_location> a sbol:Range ;
+    sbol:displayId "Ligation_Scar_D_location" ;
+    sbol:end "2299" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/composite_1_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "2296" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/Ligation_Scar_D_annotation/Ligation_Scar_D_location/1> .
+
+<https://SBOL2Build.org/1/composite_1/Ligation_Scar_E/Ligation_Scar_E_location> a sbol:Range ;
+    sbol:displayId "Ligation_Scar_E_location" ;
+    sbol:end "3026" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/composite_1_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "3023" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/Ligation_Scar_E_annotation/Ligation_Scar_E_location/1> .
+
+<https://SBOL2Build.org/1/composite_1/dvk_backbone_core/dvk_backbone_core_5_location> a sbol:Range ;
+    sbol:displayId "dvk_backbone_core_5_location" ;
+    sbol:end "2231" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/composite_1_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "5" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/dvk_backbone_core_5_annotation/dvk_backbone_core_5_location/1> .
+
+<https://SBOL2Build.org/1/composite_1_assembly_plan> a sbol:TopLevel,
+        prov:Plan ;
+    sbol:displayId "composite_1_assembly_plan" ;
+    sbol:hasNamespace <https://SBOL2Build.org> .
+
+<https://SBOL2Build.org/1/pB0015_DE_extracted_part> a sbol:Component ;
+    sbol:displayId "pB0015_DE_extracted_part" ;
+    sbol:hasFeature <https://SBOL2Build.org/1/pB0015_DE_extracted_part/B0015_3>,
+        <https://SBOL2Build.org/1/pB0015_DE_extracted_part/pB0015_DE_five_prime_oh_component>,
+        <https://SBOL2Build.org/1/pB0015_DE_extracted_part/pB0015_DE_three_prime_oh_component> ;
+    sbol:hasInterface <https://SBOL2Build.org/1/pB0015_DE_extracted_part/Interface1> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pB0015_DE_extracted_part_seq> ;
+    sbol:role <https://identifiers.org/SO:0000915> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000987> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0015_DE_extracted_part/1> .
+
+<https://SBOL2Build.org/1/pB0015_DE_extracted_part/B0015_3/pB0015_DE_part_location> a sbol:Range ;
+    sbol:displayId "pB0015_DE_part_location" ;
+    sbol:end "133" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pB0015_DE_extracted_part_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "5" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0015_DE_extracted_part/pB0015_DE_part/pB0015_DE_part_location/1> .
+
+<https://SBOL2Build.org/1/pB0015_DE_extracted_part/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://SBOL2Build.org/1/pB0015_DE_extracted_part/B0015_3>,
+        <https://SBOL2Build.org/1/pB0015_DE_extracted_part/pB0015_DE_five_prime_oh_component>,
+        <https://SBOL2Build.org/1/pB0015_DE_extracted_part/pB0015_DE_three_prime_oh_component> .
+
+<https://SBOL2Build.org/1/pB0015_DE_extracted_part/pB0015_DE_five_prime_oh_component/five_prime_oh_location> a sbol:Range ;
+    sbol:displayId "five_prime_oh_location" ;
+    sbol:end "4" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pB0015_DE_extracted_part_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "1" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0015_DE_extracted_part/five_prime_overhang/five_prime_oh_location/1> .
+
+<https://SBOL2Build.org/1/pB0015_DE_extracted_part/pB0015_DE_three_prime_oh_component/three_prime_oh_location> a sbol:Range ;
+    sbol:displayId "three_prime_oh_location" ;
+    sbol:end "137" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pB0015_DE_extracted_part_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "134" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0015_DE_extracted_part/three_prime_overhang/three_prime_oh_location/1> .
+
+<https://SBOL2Build.org/1/pB0015_DE_five_prime_oh_sequence> a sbol:Sequence ;
+    sbol:displayId "pB0015_DE_five_prime_oh_sequence" ;
+    sbol:elements "AGGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D_sequence> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0015_DE_five_prime_oh_sequence/1> .
+
+<https://SBOL2Build.org/1/pB0015_DE_three_prime_oh_sequence> a sbol:Sequence ;
+    sbol:displayId "pB0015_DE_three_prime_oh_sequence" ;
+    sbol:elements "GCTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E_sequence> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0015_DE_three_prime_oh_sequence/1> .
+
+<https://SBOL2Build.org/1/pB0034_BC_extracted_part> a sbol:Component ;
+    sbol:displayId "pB0034_BC_extracted_part" ;
+    sbol:hasFeature <https://SBOL2Build.org/1/pB0034_BC_extracted_part/B0034_3>,
+        <https://SBOL2Build.org/1/pB0034_BC_extracted_part/pB0034_BC_five_prime_oh_component>,
+        <https://SBOL2Build.org/1/pB0034_BC_extracted_part/pB0034_BC_three_prime_oh_component> ;
+    sbol:hasInterface <https://SBOL2Build.org/1/pB0034_BC_extracted_part/Interface1> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pB0034_BC_extracted_part_seq> ;
+    sbol:role <https://identifiers.org/SO:0000915> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000987> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0034_BC_extracted_part/1> .
+
+<https://SBOL2Build.org/1/pB0034_BC_extracted_part/B0034_3/pB0034_BC_part_location> a sbol:Range ;
+    sbol:displayId "pB0034_BC_part_location" ;
+    sbol:end "25" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pB0034_BC_extracted_part_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "5" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0034_BC_extracted_part/pB0034_BC_part/pB0034_BC_part_location/1> .
+
+<https://SBOL2Build.org/1/pB0034_BC_extracted_part/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://SBOL2Build.org/1/pB0034_BC_extracted_part/B0034_3>,
+        <https://SBOL2Build.org/1/pB0034_BC_extracted_part/pB0034_BC_five_prime_oh_component>,
+        <https://SBOL2Build.org/1/pB0034_BC_extracted_part/pB0034_BC_three_prime_oh_component> .
+
+<https://SBOL2Build.org/1/pB0034_BC_extracted_part/pB0034_BC_five_prime_oh_component/five_prime_oh_location> a sbol:Range ;
+    sbol:displayId "five_prime_oh_location" ;
+    sbol:end "4" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pB0034_BC_extracted_part_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "1" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0034_BC_extracted_part/five_prime_overhang/five_prime_oh_location/1> .
+
+<https://SBOL2Build.org/1/pB0034_BC_extracted_part/pB0034_BC_three_prime_oh_component/three_prime_oh_location> a sbol:Range ;
+    sbol:displayId "three_prime_oh_location" ;
+    sbol:end "29" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pB0034_BC_extracted_part_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "26" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0034_BC_extracted_part/three_prime_overhang/three_prime_oh_location/1> .
+
+<https://SBOL2Build.org/1/pB0034_BC_five_prime_oh_sequence> a sbol:Sequence ;
+    sbol:displayId "pB0034_BC_five_prime_oh_sequence" ;
+    sbol:elements "TACT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B_sequence> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0034_BC_five_prime_oh_sequence/1> .
+
+<https://SBOL2Build.org/1/pB0034_BC_three_prime_oh_sequence> a sbol:Sequence ;
+    sbol:displayId "pB0034_BC_three_prime_oh_sequence" ;
+    sbol:elements "AATG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C_sequence> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0034_BC_three_prime_oh_sequence/1> .
+
+<https://SBOL2Build.org/1/pE0030_CD_extracted_part> a sbol:Component ;
+    sbol:displayId "pE0030_CD_extracted_part" ;
+    sbol:hasFeature <https://SBOL2Build.org/1/pE0030_CD_extracted_part/E0030_yfp_3>,
+        <https://SBOL2Build.org/1/pE0030_CD_extracted_part/pE0030_CD_five_prime_oh_component>,
+        <https://SBOL2Build.org/1/pE0030_CD_extracted_part/pE0030_CD_three_prime_oh_component> ;
+    sbol:hasInterface <https://SBOL2Build.org/1/pE0030_CD_extracted_part/Interface1> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pE0030_CD_extracted_part_seq> ;
+    sbol:role <https://identifiers.org/SO:0000915> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000987> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pE0030_CD_extracted_part/1> .
+
+<https://SBOL2Build.org/1/pE0030_CD_extracted_part/E0030_yfp_3/pE0030_CD_part_location> a sbol:Range ;
+    sbol:displayId "pE0030_CD_part_location" ;
+    sbol:end "727" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pE0030_CD_extracted_part_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "5" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pE0030_CD_extracted_part/pE0030_CD_part/pE0030_CD_part_location/1> .
+
+<https://SBOL2Build.org/1/pE0030_CD_extracted_part/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://SBOL2Build.org/1/pE0030_CD_extracted_part/E0030_yfp_3>,
+        <https://SBOL2Build.org/1/pE0030_CD_extracted_part/pE0030_CD_five_prime_oh_component>,
+        <https://SBOL2Build.org/1/pE0030_CD_extracted_part/pE0030_CD_three_prime_oh_component> .
+
+<https://SBOL2Build.org/1/pE0030_CD_extracted_part/pE0030_CD_five_prime_oh_component/five_prime_oh_location> a sbol:Range ;
+    sbol:displayId "five_prime_oh_location" ;
+    sbol:end "4" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pE0030_CD_extracted_part_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "1" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pE0030_CD_extracted_part/five_prime_overhang/five_prime_oh_location/1> .
+
+<https://SBOL2Build.org/1/pE0030_CD_extracted_part/pE0030_CD_three_prime_oh_component/three_prime_oh_location> a sbol:Range ;
+    sbol:displayId "three_prime_oh_location" ;
+    sbol:end "731" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pE0030_CD_extracted_part_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "728" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pE0030_CD_extracted_part/three_prime_overhang/three_prime_oh_location/1> .
+
+<https://SBOL2Build.org/1/pE0030_CD_five_prime_oh_sequence> a sbol:Sequence ;
+    sbol:displayId "pE0030_CD_five_prime_oh_sequence" ;
+    sbol:elements "AATG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C_sequence> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pE0030_CD_five_prime_oh_sequence/1> .
+
+<https://SBOL2Build.org/1/pE0030_CD_three_prime_oh_sequence> a sbol:Sequence ;
+    sbol:displayId "pE0030_CD_three_prime_oh_sequence" ;
+    sbol:elements "AGGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D_sequence> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pE0030_CD_three_prime_oh_sequence/1> .
+
+<https://SBOL2Build.org/1/pJ23100_AB_extracted_part> a sbol:Component ;
+    sbol:displayId "pJ23100_AB_extracted_part" ;
+    sbol:hasFeature <https://SBOL2Build.org/1/pJ23100_AB_extracted_part/J23100_3>,
+        <https://SBOL2Build.org/1/pJ23100_AB_extracted_part/pJ23100_AB_five_prime_oh_component>,
+        <https://SBOL2Build.org/1/pJ23100_AB_extracted_part/pJ23100_AB_three_prime_oh_component> ;
+    sbol:hasInterface <https://SBOL2Build.org/1/pJ23100_AB_extracted_part/Interface1> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pJ23100_AB_extracted_part_seq> ;
+    sbol:role <https://identifiers.org/SO:0000915> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000987> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pJ23100_AB_extracted_part/1> .
+
+<https://SBOL2Build.org/1/pJ23100_AB_extracted_part/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://SBOL2Build.org/1/pJ23100_AB_extracted_part/J23100_3>,
+        <https://SBOL2Build.org/1/pJ23100_AB_extracted_part/pJ23100_AB_five_prime_oh_component>,
+        <https://SBOL2Build.org/1/pJ23100_AB_extracted_part/pJ23100_AB_three_prime_oh_component> .
+
+<https://SBOL2Build.org/1/pJ23100_AB_extracted_part/J23100_3/pJ23100_AB_part_location> a sbol:Range ;
+    sbol:displayId "pJ23100_AB_part_location" ;
+    sbol:end "39" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pJ23100_AB_extracted_part_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "5" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pJ23100_AB_extracted_part/pJ23100_AB_part/pJ23100_AB_part_location/1> .
+
+<https://SBOL2Build.org/1/pJ23100_AB_extracted_part/pJ23100_AB_five_prime_oh_component/five_prime_oh_location> a sbol:Range ;
+    sbol:displayId "five_prime_oh_location" ;
+    sbol:end "4" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pJ23100_AB_extracted_part_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "1" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pJ23100_AB_extracted_part/five_prime_overhang/five_prime_oh_location/1> .
+
+<https://SBOL2Build.org/1/pJ23100_AB_extracted_part/pJ23100_AB_three_prime_oh_component/three_prime_oh_location> a sbol:Range ;
+    sbol:displayId "three_prime_oh_location" ;
+    sbol:end "43" ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pJ23100_AB_extracted_part_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "40" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pJ23100_AB_extracted_part/three_prime_overhang/three_prime_oh_location/1> .
+
+<https://SBOL2Build.org/1/pJ23100_AB_five_prime_oh_sequence> a sbol:Sequence ;
+    sbol:displayId "pJ23100_AB_five_prime_oh_sequence" ;
+    sbol:elements "GGAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A_sequence> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pJ23100_AB_five_prime_oh_sequence/1> .
+
+<https://SBOL2Build.org/1/pJ23100_AB_three_prime_oh_sequence> a sbol:Sequence ;
+    sbol:displayId "pJ23100_AB_three_prime_oh_sequence" ;
+    sbol:elements "TACT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B_sequence> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pJ23100_AB_three_prime_oh_sequence/1> .
+
+<https://SBOL2Build.org/1/transform_Ecoli_DH5a> a sbol:TopLevel,
+        prov:Activity ;
+    sbol:displayId "transform_Ecoli_DH5a" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:name "Bacterial Tranformation" ;
+    sbol:type <http://sbols.org/v2#build> ;
+    prov:qualifiedAssociation <https://SBOL2Build.org/1/transform_Ecoli_DH5a/transform_Ecoli_DH5a_association> ;
+    prov:qualifiedUsage <https://SBOL2Build.org/1/transform_Ecoli_DH5a/Ecoli_DH5a_chassis_source>,
+        <https://SBOL2Build.org/1/transform_Ecoli_DH5a/composite_1_plasmid_source> .
+
+<https://SBOL2Build.org/1/transform_Ecoli_DH5a/Ecoli_DH5a_chassis_source> a sbol:Identified,
+        prov:Usage ;
+    sbol:displayId "Ecoli_DH5a_chassis_source" ;
+    prov:entity <https://synbiohub.org/user/Gon/Chassis/1/Ecoli_DH5a> ;
+    prov:hadRole <http://sbols.org/v2#build> .
+
+<https://SBOL2Build.org/1/transform_Ecoli_DH5a/composite_1_plasmid_source> a sbol:Identified,
+        prov:Usage ;
+    sbol:displayId "composite_1_plasmid_source" ;
+    prov:entity <https://SBOL2Build.org/1/composite_1> ;
+    prov:hadRole <http://sbols.org/v2#build> .
+
+<https://SBOL2Build.org/1/transform_Ecoli_DH5a/transform_Ecoli_DH5a_association> a sbol:Identified,
+        prov:Association ;
+    sbol:displayId "transform_Ecoli_DH5a_association" ;
+    prov:agent <https://SBOL2Build.org/BuildCompiler/1> ;
+    prov:hadPlan <https://SBOL2Build.org/1/Ecoli_DH5a_with_composite_1_transformation_plan> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_kan/kan> a sbol:Range ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "kan" ;
+    sbol:end "1929" ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start "1103" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/kan_region_annotation/kan/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_ori/ori> a sbol:Range ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "ori" ;
+    sbol:end "870" ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start "282" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/origin_of_replication_pSB1A2_annotation/ori/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_kan>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_ori> .
+
+<https://SBOL2Build.org/1/DVK_AE_extracted_backbone/DVK_AE_five_prime_oh_component> a sbol:SubComponent ;
+    sbol:displayId "DVK_AE_five_prime_oh_component" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/DVK_AE_extracted_backbone/DVK_AE_five_prime_oh_component/five_prime_oh_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/DVK_AE_five_prime_oh> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/DVK_AE_extracted_backbone/five_prime_overhang/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/DVK_AE_extracted_backbone/DVK_AE_five_prime_oh_component/1>,
+        <https://SBOL2Build.org/DVK_AE_extracted_backbone/five_prime_overhang/1> .
+
+<https://SBOL2Build.org/1/DVK_AE_extracted_backbone/DVK_AE_three_prime_oh_component> a sbol:SubComponent ;
+    sbol:displayId "DVK_AE_three_prime_oh_component" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/DVK_AE_extracted_backbone/DVK_AE_three_prime_oh_component/three_prime_oh_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/DVK_AE_three_prime_oh> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/DVK_AE_extracted_backbone/three_prime_overhang/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/DVK_AE_extracted_backbone/DVK_AE_three_prime_oh_component/1>,
+        <https://SBOL2Build.org/DVK_AE_extracted_backbone/three_prime_overhang/1> .
+
+<https://SBOL2Build.org/1/DVK_AE_extracted_backbone/dvk_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dvk_backbone_core_5" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/DVK_AE_extracted_backbone/dvk_backbone_core_5/DVK_AE_backbone_location> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_AE> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/DVK_AE_extracted_backbone/DVK_AE_backbone/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/DVK_AE_extracted_backbone/DVK_AE_backbone/1>,
+        <https://SBOL2Build.org/DVK_AE_extracted_backbone/dvk_backbone_core_5/1> .
+
+<https://SBOL2Build.org/1/DVK_AE_five_prime_oh> a sbol:Component ;
+    sbol:displayId "DVK_AE_five_prime_oh" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/DVK_AE_five_prime_oh_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001932> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/DVK_AE_five_prime_oh/1> .
+
+<https://SBOL2Build.org/1/DVK_AE_three_prime_oh> a sbol:Component ;
+    sbol:displayId "DVK_AE_three_prime_oh" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/DVK_AE_three_prime_oh_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001933> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/DVK_AE_three_prime_oh/1> .
+
+<https://SBOL2Build.org/1/Ecoli_DH5a_with_composite_1/composite_1_engineered_plasmid> a sbol:SubComponent ;
+    sbol:displayId "composite_1_engineered_plasmid" ;
+    sbol:instanceOf <https://SBOL2Build.org/1/composite_1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/Ecoli_DH5a_with_composite_1/composite_1_engineered_plasmid/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/T4_Ligase> a sbol:SubComponent ;
+    sbol:displayId "T4_Ligase" ;
+    sbol:instanceOf <https://SBOL2Build.org/1/T4_Ligase> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/T4_Ligase/1> .
+
+<https://SBOL2Build.org/1/composite_1/B0015> a sbol:SubComponent ;
+    sbol:displayId "B0015" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/composite_1/B0015/B0015_3_location> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/composite_1/B0015_3_annotation/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/B0015/1>,
+        <https://SBOL2Build.org/composite_1/B0015_3_annotation/1> .
+
+<https://SBOL2Build.org/1/composite_1/B0034> a sbol:SubComponent ;
+    sbol:displayId "B0034" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/composite_1/B0034/B0034_3_location> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/composite_1/B0034_3_annotation/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/B0034/1>,
+        <https://SBOL2Build.org/composite_1/B0034_3_annotation/1> .
+
+<https://SBOL2Build.org/1/composite_1/E0030_yfp> a sbol:SubComponent ;
+    sbol:displayId "E0030_yfp" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/composite_1/E0030_yfp/E0030_yfp_3_location> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/composite_1/E0030_yfp_3_annotation/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/E0030_yfp/1>,
+        <https://SBOL2Build.org/composite_1/E0030_yfp_3_annotation/1> .
+
+<https://SBOL2Build.org/1/composite_1/J23100> a sbol:SubComponent ;
+    sbol:displayId "J23100" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/composite_1/J23100/J23100_3_location> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/composite_1/J23100_3_annotation/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/J23100/1>,
+        <https://SBOL2Build.org/composite_1/J23100_3_annotation/1> .
+
+<https://SBOL2Build.org/1/composite_1/Ligation_Scar_A> a sbol:SubComponent ;
+    sbol:displayId "Ligation_Scar_A" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/composite_1/Ligation_Scar_A/Ligation_Scar_A_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/Ligation_Scar_A> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/composite_1/Ligation_Scar_A_annotation/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/Ligation_Scar_A/1>,
+        <https://SBOL2Build.org/composite_1/Ligation_Scar_A_annotation/1> .
+
+<https://SBOL2Build.org/1/composite_1/Ligation_Scar_B> a sbol:SubComponent ;
+    sbol:displayId "Ligation_Scar_B" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/composite_1/Ligation_Scar_B/Ligation_Scar_B_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/Ligation_Scar_B> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/composite_1/Ligation_Scar_B_annotation/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/Ligation_Scar_B/1>,
+        <https://SBOL2Build.org/composite_1/Ligation_Scar_B_annotation/1> .
+
+<https://SBOL2Build.org/1/composite_1/Ligation_Scar_C> a sbol:SubComponent ;
+    sbol:displayId "Ligation_Scar_C" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/composite_1/Ligation_Scar_C/Ligation_Scar_C_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/Ligation_Scar_C> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/composite_1/Ligation_Scar_C_annotation/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/Ligation_Scar_C/1>,
+        <https://SBOL2Build.org/composite_1/Ligation_Scar_C_annotation/1> .
+
+<https://SBOL2Build.org/1/composite_1/Ligation_Scar_D> a sbol:SubComponent ;
+    sbol:displayId "Ligation_Scar_D" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/composite_1/Ligation_Scar_D/Ligation_Scar_D_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/Ligation_Scar_D> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/composite_1/Ligation_Scar_D_annotation/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/Ligation_Scar_D/1>,
+        <https://SBOL2Build.org/composite_1/Ligation_Scar_D_annotation/1> .
+
+<https://SBOL2Build.org/1/composite_1/Ligation_Scar_E> a sbol:SubComponent ;
+    sbol:displayId "Ligation_Scar_E" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/composite_1/Ligation_Scar_E/Ligation_Scar_E_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/Ligation_Scar_E> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/composite_1/Ligation_Scar_E_annotation/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/Ligation_Scar_E/1>,
+        <https://SBOL2Build.org/composite_1/Ligation_Scar_E_annotation/1> .
+
+<https://SBOL2Build.org/1/composite_1/dvk_backbone_core> a sbol:SubComponent ;
+    sbol:displayId "dvk_backbone_core" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/composite_1/dvk_backbone_core/dvk_backbone_core_5_location> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/composite_1/dvk_backbone_core_5_annotation/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/dvk_backbone_core/1>,
+        <https://SBOL2Build.org/composite_1/dvk_backbone_core_5_annotation/1> .
+
+<https://SBOL2Build.org/1/pB0015_DE_extracted_part/B0015_3> a sbol:SubComponent ;
+    sbol:displayId "B0015_3" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/pB0015_DE_extracted_part/B0015_3/pB0015_DE_part_location> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/pB0015_DE_extracted_part/pB0015_DE_part/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0015_DE_extracted_part/B0015_3/1>,
+        <https://SBOL2Build.org/pB0015_DE_extracted_part/pB0015_DE_part/1> .
+
+<https://SBOL2Build.org/1/pB0015_DE_extracted_part/pB0015_DE_five_prime_oh_component> a sbol:SubComponent ;
+    sbol:displayId "pB0015_DE_five_prime_oh_component" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/pB0015_DE_extracted_part/pB0015_DE_five_prime_oh_component/five_prime_oh_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/pB0015_DE_five_prime_oh> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/pB0015_DE_extracted_part/five_prime_overhang/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0015_DE_extracted_part/five_prime_overhang/1>,
+        <https://SBOL2Build.org/pB0015_DE_extracted_part/pB0015_DE_five_prime_oh_component/1> .
+
+<https://SBOL2Build.org/1/pB0015_DE_extracted_part/pB0015_DE_three_prime_oh_component> a sbol:SubComponent ;
+    sbol:displayId "pB0015_DE_three_prime_oh_component" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/pB0015_DE_extracted_part/pB0015_DE_three_prime_oh_component/three_prime_oh_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/pB0015_DE_three_prime_oh> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/pB0015_DE_extracted_part/three_prime_overhang/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0015_DE_extracted_part/pB0015_DE_three_prime_oh_component/1>,
+        <https://SBOL2Build.org/pB0015_DE_extracted_part/three_prime_overhang/1> .
+
+<https://SBOL2Build.org/1/pB0015_DE_five_prime_oh> a sbol:Component ;
+    sbol:displayId "pB0015_DE_five_prime_oh" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pB0015_DE_five_prime_oh_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001932> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0015_DE_five_prime_oh/1> .
+
+<https://SBOL2Build.org/1/pB0015_DE_three_prime_oh> a sbol:Component ;
+    sbol:displayId "pB0015_DE_three_prime_oh" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pB0015_DE_three_prime_oh_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001933> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0015_DE_three_prime_oh/1> .
+
+<https://SBOL2Build.org/1/pB0034_BC_extracted_part/B0034_3> a sbol:SubComponent ;
+    sbol:displayId "B0034_3" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/pB0034_BC_extracted_part/B0034_3/pB0034_BC_part_location> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/pB0034_BC_extracted_part/pB0034_BC_part/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0034_BC_extracted_part/B0034_3/1>,
+        <https://SBOL2Build.org/pB0034_BC_extracted_part/pB0034_BC_part/1> .
+
+<https://SBOL2Build.org/1/pB0034_BC_extracted_part/pB0034_BC_five_prime_oh_component> a sbol:SubComponent ;
+    sbol:displayId "pB0034_BC_five_prime_oh_component" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/pB0034_BC_extracted_part/pB0034_BC_five_prime_oh_component/five_prime_oh_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/pB0034_BC_five_prime_oh> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/pB0034_BC_extracted_part/five_prime_overhang/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0034_BC_extracted_part/five_prime_overhang/1>,
+        <https://SBOL2Build.org/pB0034_BC_extracted_part/pB0034_BC_five_prime_oh_component/1> .
+
+<https://SBOL2Build.org/1/pB0034_BC_extracted_part/pB0034_BC_three_prime_oh_component> a sbol:SubComponent ;
+    sbol:displayId "pB0034_BC_three_prime_oh_component" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/pB0034_BC_extracted_part/pB0034_BC_three_prime_oh_component/three_prime_oh_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/pB0034_BC_three_prime_oh> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/pB0034_BC_extracted_part/three_prime_overhang/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0034_BC_extracted_part/pB0034_BC_three_prime_oh_component/1>,
+        <https://SBOL2Build.org/pB0034_BC_extracted_part/three_prime_overhang/1> .
+
+<https://SBOL2Build.org/1/pB0034_BC_five_prime_oh> a sbol:Component ;
+    sbol:displayId "pB0034_BC_five_prime_oh" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pB0034_BC_five_prime_oh_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001932> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0034_BC_five_prime_oh/1> .
+
+<https://SBOL2Build.org/1/pB0034_BC_three_prime_oh> a sbol:Component ;
+    sbol:displayId "pB0034_BC_three_prime_oh" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pB0034_BC_three_prime_oh_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001933> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0034_BC_three_prime_oh/1> .
+
+<https://SBOL2Build.org/1/pE0030_CD_extracted_part/E0030_yfp_3> a sbol:SubComponent ;
+    sbol:displayId "E0030_yfp_3" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/pE0030_CD_extracted_part/E0030_yfp_3/pE0030_CD_part_location> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/pE0030_CD_extracted_part/pE0030_CD_part/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pE0030_CD_extracted_part/E0030_yfp_3/1>,
+        <https://SBOL2Build.org/pE0030_CD_extracted_part/pE0030_CD_part/1> .
+
+<https://SBOL2Build.org/1/pE0030_CD_extracted_part/pE0030_CD_five_prime_oh_component> a sbol:SubComponent ;
+    sbol:displayId "pE0030_CD_five_prime_oh_component" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/pE0030_CD_extracted_part/pE0030_CD_five_prime_oh_component/five_prime_oh_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/pE0030_CD_five_prime_oh> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/pE0030_CD_extracted_part/five_prime_overhang/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pE0030_CD_extracted_part/five_prime_overhang/1>,
+        <https://SBOL2Build.org/pE0030_CD_extracted_part/pE0030_CD_five_prime_oh_component/1> .
+
+<https://SBOL2Build.org/1/pE0030_CD_extracted_part/pE0030_CD_three_prime_oh_component> a sbol:SubComponent ;
+    sbol:displayId "pE0030_CD_three_prime_oh_component" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/pE0030_CD_extracted_part/pE0030_CD_three_prime_oh_component/three_prime_oh_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/pE0030_CD_three_prime_oh> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/pE0030_CD_extracted_part/three_prime_overhang/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pE0030_CD_extracted_part/pE0030_CD_three_prime_oh_component/1>,
+        <https://SBOL2Build.org/pE0030_CD_extracted_part/three_prime_overhang/1> .
+
+<https://SBOL2Build.org/1/pE0030_CD_five_prime_oh> a sbol:Component ;
+    sbol:displayId "pE0030_CD_five_prime_oh" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pE0030_CD_five_prime_oh_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001932> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pE0030_CD_five_prime_oh/1> .
+
+<https://SBOL2Build.org/1/pE0030_CD_three_prime_oh> a sbol:Component ;
+    sbol:displayId "pE0030_CD_three_prime_oh" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pE0030_CD_three_prime_oh_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001933> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pE0030_CD_three_prime_oh/1> .
+
+<https://SBOL2Build.org/1/pJ23100_AB_extracted_part/J23100_3> a sbol:SubComponent ;
+    sbol:displayId "J23100_3" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/pJ23100_AB_extracted_part/J23100_3/pJ23100_AB_part_location> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/pJ23100_AB_extracted_part/pJ23100_AB_part/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pJ23100_AB_extracted_part/J23100_3/1>,
+        <https://SBOL2Build.org/pJ23100_AB_extracted_part/pJ23100_AB_part/1> .
+
+<https://SBOL2Build.org/1/pJ23100_AB_extracted_part/pJ23100_AB_five_prime_oh_component> a sbol:SubComponent ;
+    sbol:displayId "pJ23100_AB_five_prime_oh_component" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/pJ23100_AB_extracted_part/pJ23100_AB_five_prime_oh_component/five_prime_oh_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/pJ23100_AB_five_prime_oh> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/pJ23100_AB_extracted_part/five_prime_overhang/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pJ23100_AB_extracted_part/five_prime_overhang/1>,
+        <https://SBOL2Build.org/pJ23100_AB_extracted_part/pJ23100_AB_five_prime_oh_component/1> .
+
+<https://SBOL2Build.org/1/pJ23100_AB_extracted_part/pJ23100_AB_three_prime_oh_component> a sbol:SubComponent ;
+    sbol:displayId "pJ23100_AB_three_prime_oh_component" ;
+    sbol:hasLocation <https://SBOL2Build.org/1/pJ23100_AB_extracted_part/pJ23100_AB_three_prime_oh_component/three_prime_oh_location> ;
+    sbol:instanceOf <https://SBOL2Build.org/1/pJ23100_AB_three_prime_oh> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://SBOL2Build.org/pJ23100_AB_extracted_part/three_prime_overhang/1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pJ23100_AB_extracted_part/pJ23100_AB_three_prime_oh_component/1>,
+        <https://SBOL2Build.org/pJ23100_AB_extracted_part/three_prime_overhang/1> .
+
+<https://SBOL2Build.org/1/pJ23100_AB_five_prime_oh> a sbol:Component ;
+    sbol:displayId "pJ23100_AB_five_prime_oh" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pJ23100_AB_five_prime_oh_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001932> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pJ23100_AB_five_prime_oh/1> .
+
+<https://SBOL2Build.org/1/pJ23100_AB_three_prime_oh> a sbol:Component ;
+    sbol:displayId "pJ23100_AB_three_prime_oh" ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/pJ23100_AB_three_prime_oh_sequence> ;
+    sbol:role <https://identifiers.org/SO:0001933> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasDerivedFrom <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pJ23100_AB_three_prime_oh/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015_sequence> a sbol:Sequence ;
+    sbol:displayId "B0015_sequence" ;
+    sbol:elements "CCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCTACTAGAGTCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "B0015 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0015_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034_sequence> a sbol:Sequence ;
+    sbol:displayId "B0034_sequence" ;
+    sbol:elements "AGAGAAAGAGGAGAAATACTA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "B0034 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0034_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_sequence> a sbol:Sequence ;
+    sbol:displayId "E0030_yfp_sequence" ;
+    sbol:elements "ATGGTGAGCAAGGGCGAGGAGCTGTTCACCGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAAGTTCAGCGTGTCCGGCGAGGGCGAGGGCGATGCCACCTACGGCAAGCTGACCCTGAAGTTCATCTGCACCACCGGCAAGCTGCCCGTGCCCTGGCCCACCCTCGTGACCACCTTCGGCTACGGCCTGCAATGCTTCGCCCGCTACCCCGACCACATGAAGCTGCACGACTTCTTCAAGTCCGCCATGCCCGAAGGCTACGTCCAGGAGCGCACCATCTTCTTCAAGGACGACGGCAACTACAAGACCCGCGCCGAGGTGAAGTTCGAGGGCGACACCCTGGTGAACCGCATCGAGCTGAAGGGCATCGACTTCAAGGAGGACGGCAACATCCTGGGGCACAAGCTGGAGTACAACTACAACAGCCACAACGTCTATATCATGGCCGACAAGCAGAAGAACGGCATCAAGGTGAACTTCAAGATCCGCCACAACATCGAGGACGGCAGCGTGCAGCTCGCCGACCACTACCAGCAGAACACCCCCATCGGCGACGGCCCCGTGCTGCTGCCCGACAACCACTACCTGAGCTACCAGTCCGCCCTGAGCAAAGACCCCAACGAGAAGCGCGATCACATGGTCCTGCTGGAGTTCGTGACCGCCGCCGGGATCACTCTCGGCATGGACGAGCTGTACAAGTAATAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E0030_yfp Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0030_yfp_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100_sequence> a sbol:Sequence ;
+    sbol:displayId "J23100_sequence" ;
+    sbol:elements "TTGACGGCTAGCTCAGTCCTAGGTACAGTGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23100 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23100_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_kan> a sbol:SubComponent ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "Component_kan" ;
+    sbol:hasLocation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_kan/kan> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/kan_region> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/kan_region_annotation/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/Component_kan/1>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/kan_region_annotation/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_ori> a sbol:SubComponent ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "Component_ori" ;
+    sbol:hasLocation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_ori/ori> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_pSB1A2> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/origin_of_replication_pSB1A2_annotation/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/Component_ori/1>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/origin_of_replication_pSB1A2_annotation/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/DVK_AE_backbone_reactant> a sbol:SubComponent ;
+    sbol:displayId "DVK_AE_backbone_reactant" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_AE> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/DVK_AE_backbone_reactant/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/composite_1> a sbol:SubComponent ;
+    sbol:displayId "composite_1" ;
+    sbol:instanceOf <https://SBOL2Build.org/1/composite_1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/composite_1/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pB0015_DE_reactant> a sbol:SubComponent ;
+    sbol:displayId "pB0015_DE_reactant" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pB0015_DE_reactant/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pB0034_BC_reactant> a sbol:SubComponent ;
+    sbol:displayId "pB0034_BC_reactant" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pB0034_BC_reactant/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pE0030_CD_reactant> a sbol:SubComponent ;
+    sbol:displayId "pE0030_CD_reactant" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pE0030_CD_reactant/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_reactant> a sbol:SubComponent ;
+    sbol:displayId "pJ23100_AB_reactant" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pJ23100_AB_reactant/1> .
+
+<https://SBOL2Build.org/1/composite_1> a sbol:Component ;
+    sbol:displayId "composite_1" ;
+    sbol:hasFeature <https://SBOL2Build.org/1/composite_1/B0015>,
+        <https://SBOL2Build.org/1/composite_1/B0034>,
+        <https://SBOL2Build.org/1/composite_1/E0030_yfp>,
+        <https://SBOL2Build.org/1/composite_1/J23100>,
+        <https://SBOL2Build.org/1/composite_1/Ligation_Scar_A>,
+        <https://SBOL2Build.org/1/composite_1/Ligation_Scar_B>,
+        <https://SBOL2Build.org/1/composite_1/Ligation_Scar_C>,
+        <https://SBOL2Build.org/1/composite_1/Ligation_Scar_D>,
+        <https://SBOL2Build.org/1/composite_1/Ligation_Scar_E>,
+        <https://SBOL2Build.org/1/composite_1/dvk_backbone_core> ;
+    sbol:hasInterface <https://SBOL2Build.org/1/composite_1/Interface1> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    sbol:hasSequence <https://SBOL2Build.org/1/composite_1_seq> ;
+    sbol:name "composite_1" ;
+    sbol:role <https://identifiers.org/SO:0000804> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/1/assemble_composite_1> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Double terminator (B0010:B0012)" ;
+    sbol:displayId "B0015" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015_sequence> ;
+    sbol:name "B0015" ;
+    sbol:role <https://identifiers.org/SO:0000141> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0015/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: RBS - Weiss RBS, high strength. Modified from Bba_B0034 to adjust spacing in MC system." ;
+    sbol:displayId "B0034" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034_sequence> ;
+    sbol:name "B0034" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0034/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: CDS - Fluorescent protein. Yellow." ;
+    sbol:displayId "E0030_yfp" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_sequence> ;
+    sbol:name "E0030_yfp" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0030_yfp/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo standard fusion site A" ;
+    sbol:displayId "Fusion_Site_A" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A_sequence> ;
+    sbol:name "Fusion_Site_A" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_A/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo standard fusion site B" ;
+    sbol:displayId "Fusion_Site_B" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B_sequence> ;
+    sbol:name "Fusion_Site_B" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_B/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo standard fusion site C" ;
+    sbol:displayId "Fusion_Site_C" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C_sequence> ;
+    sbol:name "Fusion_Site_C" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_C/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo standard fusion site D" ;
+    sbol:displayId "Fusion_Site_D" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D_sequence> ;
+    sbol:name "Fusion_Site_D" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_D/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo standard fusion site E" ;
+    sbol:displayId "Fusion_Site_E" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E_sequence> ;
+    sbol:name "Fusion_Site_E" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_E/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Constitutive promoter - Anderson series - high strength" ;
+    sbol:displayId "J23100" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100_sequence> ;
+    sbol:name "J23100" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23100/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/Chassis/1/Ecoli_DH5a> a sbol:Component ;
+    sbol:description "Escherichia coli, strain DH5alpha" ;
+    sbol:displayId "Ecoli_DH5a" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/Chassis> ;
+    sbol:name "Ecoli_DH5a" ;
+    sbol:role <https://identifiers.org/ncit:C14419> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/Chassis/1/Ecoli_DH5a> ;
+    prov:wasDerivedFrom ns2:NCBITaxon_668369 ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/Chassis/Ecoli_DH5a/1> .
+
+<https://SBOL2Build.org/1/DVK_AE_extracted_backbone_seq> a sbol:Sequence ;
+    sbol:displayId "DVK_AE_extracted_backbone_seq" ;
+    sbol:elements "GCTTatgtcttctactagtagcggccgctgcagtccggcaaaaaagggcaaggtgtcaccaccctgccctttttctttaaaaccgaaaagattacttcgcgttatgcaggcttcctcgctcactgactcgctgcgctcggtcgttcggctgcggcgagcggtatcagctcactcaaaggcggtaatacggttatccacagaatcaggggataacgcaggaaagaacatgtgagcaaaaggccagcaaaaggccaggaaccgtaaaaaggccgcgttgctggcgtttttccacaggctccgcccccctgacgagcatcacaaaaatcgacgctcaagtcagaggtggcgaaacccgacaggactataaagataccaggcgtttccccctggaagctccctcgtgcgctctcctgttccgaccctgccgcttaccggatacctgtccgcctttctcccttcgggaagcgtggcgctttctcatagctcacgctgtaggtatctcagttcggtgtaggtcgttcgctccaagctgggctgtgtgcacgaaccccccgttcagcccgaccgctgcgccttatccggtaactatcgtcttgagtccaacccggtaagacacgacttatcgccactggcagcagccactggtaacaggattagcagagcgaggtatgtaggcggtgctacagagttcttgaagtggtggcctaactacggctacactagaagaacagtatttggtatctgcgctctgctgaagccagttaccttcggaaaaagagttggtagctcttgatccggcaaacaaaccaccgctggtagcggtggtttttttgtttgcaagcagcagattacgcgcagaaaaaaaggatctcaagaagatcctttgatcttttctacggggtctgacgctcagtggaacgaaaactcacgttaagggattttggtcatgagattatcaaaaaggatcttcacctagatccttttaaattaaaaatgaagttttaaatcaatctaaagtatatatgagtaaacttggtctgacagctcgagtcccgtcaagtcagcgtaatgctctgccagtgttacaaccaattaaccaattctgattagaaaaactcatcgagcatcaaatgaaactgcaatttattcatatcaggattatcaataccatatttttgaaaaagccgtttctgtaatgaaggagaaaactcaccgaggcagttccataggatggcaagatcctggtatcggtctgcgattccgactcgtccaacatcaatacaacctattaatttcccctcgtcaaaaataaggttatcaagtgagaaatcaccatgagtgacgactgaatccggtgagaatggcaaaagcttatgcatttctttccagacttgttcaacaggccagccattacgctcgtcatcaaaatcactcgcatcaaccaaaccgttattcattcgtgattgcgcctgagcgagacgaaatacgcgatcgctgttaaaaggacaattacaaacaggaatcgaatgcaaccggcgcaggaacactgccagcgcatcaacaatattttcacctgaatcaggatattcttctaatacctggaatgctgttttcccggggatcgcagtggtgagtaaccatgcatcatcaggagtacggataaaatgcttgatggtcggaagaggcataaattccgtcagccagtttagtctgaccatctcatctgtaacatcattggcaacgctacctttgccatgtttcagaaacaactctggcgcatcgggcttcccatacaatcgatagattgtcgcacctgattgcccgacattatcgcgagcccatttatacccatataaatcagcatccatgttggaatttaatcgcggcctggagcaagacgtttcccgttgaatatggctcataacaccccttgtattactgtttatgtaagcagacagttttattgttcatgatgatatatttttatcttgtgcaatgtaacatcagagattttgagacacaacgtggctttgttgaataaatcgaacttttgctgagttgaaggatcagctcgagtgccacctgacgtctaagaaaccattattatcatgacattaacctataaaaataggcgtatcacgaggcagaatttcagataaaaaaaatccttagctttcgctaaggatgatttctggaattcgcggccgcttctagagactagtggaagacatGGAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/DVK_AE_extracted_backbone_seq/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/DVK_AE_backbone_digestion_product> a sbol:SubComponent ;
+    sbol:displayId "DVK_AE_backbone_digestion_product" ;
+    sbol:instanceOf <https://SBOL2Build.org/1/DVK_AE_extracted_backbone> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/DVK_AE_backbone_digestion_product/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pB0015_DE_digestion_product> a sbol:SubComponent ;
+    sbol:displayId "pB0015_DE_digestion_product" ;
+    sbol:instanceOf <https://SBOL2Build.org/1/pB0015_DE_extracted_part> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pB0015_DE_digestion_product/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pB0034_BC_digestion_product> a sbol:SubComponent ;
+    sbol:displayId "pB0034_BC_digestion_product" ;
+    sbol:instanceOf <https://SBOL2Build.org/1/pB0034_BC_extracted_part> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pB0034_BC_digestion_product/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pE0030_CD_digestion_product> a sbol:SubComponent ;
+    sbol:displayId "pE0030_CD_digestion_product" ;
+    sbol:instanceOf <https://SBOL2Build.org/1/pE0030_CD_extracted_part> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pE0030_CD_digestion_product/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/pJ23100_AB_digestion_product> a sbol:SubComponent ;
+    sbol:displayId "pJ23100_AB_digestion_product" ;
+    sbol:instanceOf <https://SBOL2Build.org/1/pJ23100_AB_extracted_part> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/pJ23100_AB_digestion_product/1> .
+
+<https://SBOL2Build.org/1/pB0015_DE_extracted_part_seq> a sbol:Sequence ;
+    sbol:displayId "pB0015_DE_extracted_part_seq" ;
+    sbol:elements "AGGTCCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCTACTAGAGTCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATAGCTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0015_DE_extracted_part_seq/1> .
+
+<https://SBOL2Build.org/1/pB0034_BC_extracted_part_seq> a sbol:Sequence ;
+    sbol:displayId "pB0034_BC_extracted_part_seq" ;
+    sbol:elements "TACTAGAGAAAGAGGAGAAATACTAAATG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pB0034_BC_extracted_part_seq/1> .
+
+<https://SBOL2Build.org/1/pE0030_CD_extracted_part_seq> a sbol:Sequence ;
+    sbol:displayId "pE0030_CD_extracted_part_seq" ;
+    sbol:elements "AATGATGGTGAGCAAGGGCGAGGAGCTGTTCACCGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAAGTTCAGCGTGTCCGGCGAGGGCGAGGGCGATGCCACCTACGGCAAGCTGACCCTGAAGTTCATCTGCACCACCGGCAAGCTGCCCGTGCCCTGGCCCACCCTCGTGACCACCTTCGGCTACGGCCTGCAATGCTTCGCCCGCTACCCCGACCACATGAAGCTGCACGACTTCTTCAAGTCCGCCATGCCCGAAGGCTACGTCCAGGAGCGCACCATCTTCTTCAAGGACGACGGCAACTACAAGACCCGCGCCGAGGTGAAGTTCGAGGGCGACACCCTGGTGAACCGCATCGAGCTGAAGGGCATCGACTTCAAGGAGGACGGCAACATCCTGGGGCACAAGCTGGAGTACAACTACAACAGCCACAACGTCTATATCATGGCCGACAAGCAGAAGAACGGCATCAAGGTGAACTTCAAGATCCGCCACAACATCGAGGACGGCAGCGTGCAGCTCGCCGACCACTACCAGCAGAACACCCCCATCGGCGACGGCCCCGTGCTGCTGCCCGACAACCACTACCTGAGCTACCAGTCCGCCCTGAGCAAAGACCCCAACGAGAAGCGCGATCACATGGTCCTGCTGGAGTTCGTGACCGCCGCCGGGATCACTCTCGGCATGGACGAGCTGTACAAGTAATAAAGGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pE0030_CD_extracted_part_seq/1> .
+
+<https://SBOL2Build.org/1/pJ23100_AB_extracted_part_seq> a sbol:Sequence ;
+    sbol:displayId "pJ23100_AB_extracted_part_seq" ;
+    sbol:elements "GGAGTTGACGGCTAGCTCAGTCCTAGGTACAGTGCTAGCTACT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/pJ23100_AB_extracted_part_seq/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A_sequence> a sbol:Sequence ;
+    sbol:displayId "Fusion_Site_A_sequence" ;
+    sbol:elements "GGAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_A Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_A_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B_sequence> a sbol:Sequence ;
+    sbol:displayId "Fusion_Site_B_sequence" ;
+    sbol:elements "TACT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_B Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_B_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C_sequence> a sbol:Sequence ;
+    sbol:displayId "Fusion_Site_C_sequence" ;
+    sbol:elements "AATG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_C Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_C_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D_sequence> a sbol:Sequence ;
+    sbol:displayId "Fusion_Site_D_sequence" ;
+    sbol:elements "AGGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_D Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_D_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E_sequence> a sbol:Sequence ;
+    sbol:displayId "Fusion_Site_E_sequence" ;
+    sbol:elements "GCTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_E Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_E_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core_seq> a sbol:Sequence ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "dvk_backbone_core_seq" ;
+    sbol:elements "atgtcttctactagtagcggccgctgcagtccggcaaaaaagggcaaggtgtcaccaccctgccctttttctttaaaaccgaaaagattacttcgcgttatgcaggcttcctcgctcactgactcgctgcgctcggtcgttcggctgcggcgagcggtatcagctcactcaaaggcggtaatacggttatccacagaatcaggggataacgcaggaaagaacatgtgagcaaaaggccagcaaaaggccaggaaccgtaaaaaggccgcgttgctggcgtttttccacaggctccgcccccctgacgagcatcacaaaaatcgacgctcaagtcagaggtggcgaaacccgacaggactataaagataccaggcgtttccccctggaagctccctcgtgcgctctcctgttccgaccctgccgcttaccggatacctgtccgcctttctcccttcgggaagcgtggcgctttctcatagctcacgctgtaggtatctcagttcggtgtaggtcgttcgctccaagctgggctgtgtgcacgaaccccccgttcagcccgaccgctgcgccttatccggtaactatcgtcttgagtccaacccggtaagacacgacttatcgccactggcagcagccactggtaacaggattagcagagcgaggtatgtaggcggtgctacagagttcttgaagtggtggcctaactacggctacactagaagaacagtatttggtatctgcgctctgctgaagccagttaccttcggaaaaagagttggtagctcttgatccggcaaacaaaccaccgctggtagcggtggtttttttgtttgcaagcagcagattacgcgcagaaaaaaaggatctcaagaagatcctttgatcttttctacggggtctgacgctcagtggaacgaaaactcacgttaagggattttggtcatgagattatcaaaaaggatcttcacctagatccttttaaattaaaaatgaagttttaaatcaatctaaagtatatatgagtaaacttggtctgacagctcgagtcccgtcaagtcagcgtaatgctctgccagtgttacaaccaattaaccaattctgattagaaaaactcatcgagcatcaaatgaaactgcaatttattcatatcaggattatcaataccatatttttgaaaaagccgtttctgtaatgaaggagaaaactcaccgaggcagttccataggatggcaagatcctggtatcggtctgcgattccgactcgtccaacatcaatacaacctattaatttcccctcgtcaaaaataaggttatcaagtgagaaatcaccatgagtgacgactgaatccggtgagaatggcaaaagcttatgcatttctttccagacttgttcaacaggccagccattacgctcgtcatcaaaatcactcgcatcaaccaaaccgttattcattcgtgattgcgcctgagcgagacgaaatacgcgatcgctgttaaaaggacaattacaaacaggaatcgaatgcaaccggcgcaggaacactgccagcgcatcaacaatattttcacctgaatcaggatattcttctaatacctggaatgctgttttcccggggatcgcagtggtgagtaaccatgcatcatcaggagtacggataaaatgcttgatggtcggaagaggcataaattccgtcagccagtttagtctgaccatctcatctgtaacatcattggcaacgctacctttgccatgtttcagaaacaactctggcgcatcgggcttcccatacaatcgatagattgtcgcacctgattgcccgacattatcgcgagcccatttatacccatataaatcagcatccatgttggaatttaatcgcggcctggagcaagacgtttcccgttgaatatggctcataacaccccttgtattactgtttatgtaagcagacagttttattgttcatgatgatatatttttatcttgtgcaatgtaacatcagagattttgagacacaacgtggctttgttgaataaatcgaacttttgctgagttgaaggatcagctcgagtgccacctgacgtctaagaaaccattattatcatgacattaacctataaaaataggcgtatcacgaggcagaatttcagataaaaaaaatccttagctttcgctaaggatgatttctggaattcgcggccgcttctagagactagtggaagacat" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core_seq> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core_seq/1> .
+
+<https://SBOL2Build.org/1/assembly_plan/BsaI_enzyme> a sbol:SubComponent ;
+    sbol:displayId "BsaI_enzyme" ;
+    sbol:instanceOf <https://SBOL2Build.org/1/BsaI> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/assembly_plan/BsaI_enzyme/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "This is the backbone core for Destination Vector Kanamycin (DVK) plasmids. Based on the pSB1K3 plasmid and contains kanamycin gene and a high copy number origin of replication." ;
+    sbol:displayId "dvk_backbone_core" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_kan>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_ori> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core_seq> ;
+    sbol:role <https://identifiers.org/SO:0000755> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/1> .
+
+<https://SBOL2Build.org/1/composite_1_seq> a sbol:Sequence ;
+    sbol:displayId "composite_1_seq" ;
+    sbol:elements "GCTTatgtcttctactagtagcggccgctgcagtccggcaaaaaagggcaaggtgtcaccaccctgccctttttctttaaaaccgaaaagattacttcgcgttatgcaggcttcctcgctcactgactcgctgcgctcggtcgttcggctgcggcgagcggtatcagctcactcaaaggcggtaatacggttatccacagaatcaggggataacgcaggaaagaacatgtgagcaaaaggccagcaaaaggccaggaaccgtaaaaaggccgcgttgctggcgtttttccacaggctccgcccccctgacgagcatcacaaaaatcgacgctcaagtcagaggtggcgaaacccgacaggactataaagataccaggcgtttccccctggaagctccctcgtgcgctctcctgttccgaccctgccgcttaccggatacctgtccgcctttctcccttcgggaagcgtggcgctttctcatagctcacgctgtaggtatctcagttcggtgtaggtcgttcgctccaagctgggctgtgtgcacgaaccccccgttcagcccgaccgctgcgccttatccggtaactatcgtcttgagtccaacccggtaagacacgacttatcgccactggcagcagccactggtaacaggattagcagagcgaggtatgtaggcggtgctacagagttcttgaagtggtggcctaactacggctacactagaagaacagtatttggtatctgcgctctgctgaagccagttaccttcggaaaaagagttggtagctcttgatccggcaaacaaaccaccgctggtagcggtggtttttttgtttgcaagcagcagattacgcgcagaaaaaaaggatctcaagaagatcctttgatcttttctacggggtctgacgctcagtggaacgaaaactcacgttaagggattttggtcatgagattatcaaaaaggatcttcacctagatccttttaaattaaaaatgaagttttaaatcaatctaaagtatatatgagtaaacttggtctgacagctcgagtcccgtcaagtcagcgtaatgctctgccagtgttacaaccaattaaccaattctgattagaaaaactcatcgagcatcaaatgaaactgcaatttattcatatcaggattatcaataccatatttttgaaaaagccgtttctgtaatgaaggagaaaactcaccgaggcagttccataggatggcaagatcctggtatcggtctgcgattccgactcgtccaacatcaatacaacctattaatttcccctcgtcaaaaataaggttatcaagtgagaaatcaccatgagtgacgactgaatccggtgagaatggcaaaagcttatgcatttctttccagacttgttcaacaggccagccattacgctcgtcatcaaaatcactcgcatcaaccaaaccgttattcattcgtgattgcgcctgagcgagacgaaatacgcgatcgctgttaaaaggacaattacaaacaggaatcgaatgcaaccggcgcaggaacactgccagcgcatcaacaatattttcacctgaatcaggatattcttctaatacctggaatgctgttttcccggggatcgcagtggtgagtaaccatgcatcatcaggagtacggataaaatgcttgatggtcggaagaggcataaattccgtcagccagtttagtctgaccatctcatctgtaacatcattggcaacgctacctttgccatgtttcagaaacaactctggcgcatcgggcttcccatacaatcgatagattgtcgcacctgattgcccgacattatcgcgagcccatttatacccatataaatcagcatccatgttggaatttaatcgcggcctggagcaagacgtttcccgttgaatatggctcataacaccccttgtattactgtttatgtaagcagacagttttattgttcatgatgatatatttttatcttgtgcaatgtaacatcagagattttgagacacaacgtggctttgttgaataaatcgaacttttgctgagttgaaggatcagctcgagtgccacctgacgtctaagaaaccattattatcatgacattaacctataaaaataggcgtatcacgaggcagaatttcagataaaaaaaatccttagctttcgctaaggatgatttctggaattcgcggccgcttctagagactagtggaagacatGGAGTTGACGGCTAGCTCAGTCCTAGGTACAGTGCTAGCTACTAGAGAAAGAGGAGAAATACTAAATGATGGTGAGCAAGGGCGAGGAGCTGTTCACCGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAAGTTCAGCGTGTCCGGCGAGGGCGAGGGCGATGCCACCTACGGCAAGCTGACCCTGAAGTTCATCTGCACCACCGGCAAGCTGCCCGTGCCCTGGCCCACCCTCGTGACCACCTTCGGCTACGGCCTGCAATGCTTCGCCCGCTACCCCGACCACATGAAGCTGCACGACTTCTTCAAGTCCGCCATGCCCGAAGGCTACGTCCAGGAGCGCACCATCTTCTTCAAGGACGACGGCAACTACAAGACCCGCGCCGAGGTGAAGTTCGAGGGCGACACCCTGGTGAACCGCATCGAGCTGAAGGGCATCGACTTCAAGGAGGACGGCAACATCCTGGGGCACAAGCTGGAGTACAACTACAACAGCCACAACGTCTATATCATGGCCGACAAGCAGAAGAACGGCATCAAGGTGAACTTCAAGATCCGCCACAACATCGAGGACGGCAGCGTGCAGCTCGCCGACCACTACCAGCAGAACACCCCCATCGGCGACGGCCCCGTGCTGCTGCCCGACAACCACTACCTGAGCTACCAGTCCGCCCTGAGCAAAGACCCCAACGAGAAGCGCGATCACATGGTCCTGCTGGAGTTCGTGACCGCCGCCGGGATCACTCTCGGCATGGACGAGCTGTACAAGTAATAAAGGTCCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCTACTAGAGTCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://SBOL2Build.org> ;
+    backport:sbol2OriginalURI <https://SBOL2Build.org/composite_1_seq/1> .
+

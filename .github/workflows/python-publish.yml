@@ -24,7 +24,12 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.12"
+
+      - name: Verify against published dependencies
+        run: |
+          python -m pip install ".[test]"
+          python -m pytest -q
 
       - name: Build release distributions
         run: |

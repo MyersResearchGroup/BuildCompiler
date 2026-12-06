@@ -1,0 +1,27 @@
+"""OpenPlant Loop catalog membership."""
+
+from typing import Final
+
+from ...design import Catalog, Component, PartKit
+from . import plasmids
+from .sbol import SBOL_BINDINGS
+
+CATALOG: Final = Catalog(
+    name="OpenPlant Loop receiver catalog",
+    members=(
+        plasmids.pEven_1,
+        plasmids.pEven_2,
+        plasmids.pEven_3,
+        plasmids.pEven_4,
+        plasmids.pOdd_1,
+        plasmids.pOdd_2,
+        plasmids.pOdd_3,
+        plasmids.pOdd_4,
+    ),
+)
+
+OPENPLANT_LOOP: Final = PartKit(
+    name="OpenPlant Loop",
+    components=tuple(item for item in SBOL_BINDINGS if isinstance(item, Component)),
+    catalogs=(CATALOG,),
+)

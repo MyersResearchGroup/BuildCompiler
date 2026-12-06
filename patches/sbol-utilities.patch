@@ -1,0 +1,165 @@
+diff --git a/sbol_utilities/convert/downgrade.py b/sbol_utilities/convert/downgrade.py
+index 673b19e..6e60347 100644
+--- a/sbol_utilities/convert/downgrade.py
++++ b/sbol_utilities/convert/downgrade.py
+@@ -78,6 +78,9 @@ def downgrade(source: GraphSource, options: DowngradeOptions | None = None, fmt:
+     report = ConversionReport("downgrade", input_triples=len(triples))
+     output = Downgrader(triples, options, report).run()
+     graph = build_graph(output)
++    for _, predicate, value in triples:
++        if predicate == BP.sbol2OriginalLocationRdf and isinstance(value, Literal):
++            graph.parse(data=str(value), format="nt")
+     report.output_triples = len(graph)
+     return ConversionResult(graph, report)
+ 
+diff --git a/sbol_utilities/convert/report.py b/sbol_utilities/convert/report.py
+index ab38c7d..6fa6c45 100644
+--- a/sbol_utilities/convert/report.py
++++ b/sbol_utilities/convert/report.py
+@@ -15,6 +15,7 @@ class WarningKind(str, Enum):
+     #: several source subjects map to one target identity
+     IDENTITY_COLLISION = "IdentityCollision"
+     #: a Location's Sequence could not be inferred from its Component
++    LOCATION_PRESERVED_AS_BACKPORT = "LocationPreservedAsBackport"
+     LOCATION_WITHOUT_SEQUENCE = "LocationWithoutSequence"
+     #: a top-level's namespace could not be derived from its identity
+     NAMESPACE_FALLBACK = "NamespaceFallback"
+diff --git a/sbol_utilities/convert/upgrade.py b/sbol_utilities/convert/upgrade.py
+index 7122638..29d894c 100644
+--- a/sbol_utilities/convert/upgrade.py
++++ b/sbol_utilities/convert/upgrade.py
+@@ -77,9 +77,10 @@ def upgrade(source: GraphSource, options: UpgradeOptions | None = None, fmt: str
+     :return: the SBOL 3 graph and a report of non-fatal issues
+     :raises ValueError: when the input carries triples but nothing that marks it as SBOL 2
+     """
+-    triples = [(s, p, canonical_literal(p, o)) for s, p, o in graph_triples(load_graph(source, fmt))]
++    original = graph_triples(load_graph(source, fmt))
++    triples = [(s, p, canonical_literal(p, o)) for s, p, o in original]
+     report = ConversionReport("upgrade", input_triples=len(triples))
+-    output = Upgrader(triples, options or UpgradeOptions(), report).run()
++    output = Upgrader(triples, options or UpgradeOptions(), report, original).run()
+     graph = build_graph(output)
+     report.output_triples = len(graph)
+     return ConversionResult(graph, report)
+@@ -139,7 +140,8 @@ class MapsToParts:
+ class Upgrader:
+     """One SBOL 2 -> SBOL 3 conversion run."""
+ 
+-    def __init__(self, triples: list[Triple], options: UpgradeOptions, report: ConversionReport):
++    def __init__(self, triples: list[Triple], options: UpgradeOptions, report: ConversionReport, original: list[Triple]):
++        self.original = original
+         self.triples = triples
+         self.options = options
+         self.report = report
+@@ -179,6 +181,7 @@ class Upgrader:
+         self.emit_namespaces()
+         self.emit_extension_markers()
+         self.infer_location_sequences()
++        self.preserve_unrepresentable_locations()
+         self.decompose_mapstos()
+         self.synthesize_interfaces()
+         return self.out
+@@ -569,6 +572,55 @@ class Upgrader:
+             if self.options.preserve_backport:
+                 self.out.append((cd_v3, BP.sbol3TempSequenceURI, temp))
+ 
++    def preserve_unrepresentable_locations(self) -> None:
++        """Keep legacy locations that cannot be expressed on a SubComponent as backport RDF."""
++        if not self.options.preserve_backport:
++            return
++        properties: dict[str, dict[str, Term]] = defaultdict(dict)
++        for subject, predicate, value in self.out:
++            if is_iri(subject):
++                properties[subject][predicate] = value
++        affected: set[str] = set()
++        backport: list[Triple] = []
++        for location, annotation in self.location_to_sa.items():
++            feature = self.sa_to_subcomponent.get(annotation)
++            if feature is None:
++                continue
++            canonical_location = self.identity.rewrite(location)
++            record = properties[canonical_location]
++            location_type = self.typed.get(location)
++            if location_type == S2.Range:
++                sequence = record.get(S3.hasSequence)
++                elements = properties.get(sequence, {}).get(S3.elements) if is_iri(sequence) else None
++                end = record.get(S3.end)
++                if not isinstance(elements, Literal) or not isinstance(end, Literal):
++                    continue
++                if int(str(end)) <= len(str(elements)):
++                    continue
++            elif location_type != S2.GenericLocation:
++                continue
++
++            original = [
++                (subject, predicate, value) for subject, predicate, value in self.original
++                if subject == location
++                or (subject == annotation and (predicate != S2.location or value == location))
++                or (predicate == S2.sequenceAnnotation and value == annotation)
++            ]
++            rdf = "\n".join(sorted(build_graph(original).serialize(format="nt").splitlines()))
++            backport.append((self.identity.rewrite(feature), BP.sbol2OriginalLocationRdf, plain(rdf)))
++            affected.add(canonical_location)
++            self.report.warn(
++                WarningKind.LOCATION_PRESERVED_AS_BACKPORT, location,
++                "location cannot be represented on the converted SubComponent and was preserved as backport RDF",
++            )
++
++        if affected:
++            self.out = [
++                (subject, predicate, value) for subject, predicate, value in self.out
++                if subject not in affected and (predicate != S3.hasLocation or value not in affected)
++            ]
++            self.out.extend(backport)
++
+     def decompose_mapstos(self) -> None:
+         """Replace each MapsTo with a ComponentReference and a Constraint on the enclosing top-level Component.
+ 
+diff --git a/test/test_legacy_location_backport.py b/test/test_legacy_location_backport.py
+new file mode 100644
+index 0000000..4d432d3
+--- /dev/null
++++ b/test/test_legacy_location_backport.py
+@@ -0,0 +1,42 @@
++"""Locations without an equivalent on a native SBOL 3 SubComponent."""
++
++import pytest
++from rdflib import URIRef
++
++from sbol_utilities.convert import downgrade, upgrade
++from sbol_utilities.rdf_io import load_graph, to_sbol3_document
++from sbol_utilities.validation import ValidationConfig, validate_sbol3
++
++
++@pytest.mark.parametrize(
++    "location",
++    ("s2:GenericLocation", 's2:Range ; s2:start "2" ; s2:end "3"'),
++)
++def test_optional_subcomponent_location_round_trips(location):
++    source = load_graph(f"""
++        @prefix s2: <http://sbols.org/v2#> .
++        @prefix ex: <https://example.org/> .
++        ex:owner a s2:ComponentDefinition ; s2:displayId "owner" ;
++            s2:type <http://www.biopax.org/release/biopax-level3.owl#DnaRegion> ;
++            s2:component <https://example.org/owner/child> ;
++            s2:sequenceAnnotation <https://example.org/owner/annotation> ;
++            s2:sequence ex:sequence .
++        <https://example.org/owner/child> a s2:Component ; s2:displayId "child" ;
++            s2:definition ex:part .
++        <https://example.org/owner/annotation> a s2:SequenceAnnotation ;
++            s2:displayId "annotation" ; s2:component <https://example.org/owner/child> ;
++            s2:location <https://example.org/owner/annotation/location> .
++        <https://example.org/owner/annotation/location> a {location} ;
++            s2:displayId "location" .
++        ex:sequence a s2:Sequence ; s2:displayId "sequence" ;
++            s2:encoding <http://www.chem.qmul.ac.uk/iubmb/misc/naseq.html> ;
++            s2:elements "N" .
++    """, "turtle")
++    restored_document = to_sbol3_document(upgrade(source).graph)
++    converted = restored_document.graph()
++    report = validate_sbol3(converted, ValidationConfig(complete=False, best_practice=False))
++    assert report.is_valid, str(report)
++    round_trip = downgrade(converted).graph
++    subject = URIRef("https://example.org/owner/annotation/location")
++    assert set(source.triples((subject, None, None))).issubset(round_trip)
++    assert set(source.triples((None, None, subject))).issubset(round_trip)

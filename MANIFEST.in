@@ -1,1 +1,1 @@
-recursive-include tests/test_files *.xml
+recursive-include tests/test_files *.ttl

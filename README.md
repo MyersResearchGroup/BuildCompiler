@@ -1,59 +1,141 @@
 # BuildCompiler
 
-BuildCompiler reads SBOL 2 part kits, reconstructs abstract designs, and traces recorded build provenance. Its three functions accept pySBOL2 documents and return dataclasses with records indexed by SBOL URI. The caller controls loading, authentication, and where to write results.
+BuildCompiler represents designs, kits, and inventory as Python objects in `buildcompiler.design`. Use `buildcompiler.sbol.Reader` and `buildcompiler.sbol.Writer` to load and export SBOL 3. Bundled kit definitions live in `buildcompiler.kits`.
 
-| Function | Result |
-| --- | --- |
-| `index_collections(document, *references)` | Collection membership, component and module definitions, and implementations grouped by the definition they realize. Exported kit definitions are useful even when the kit has no implementation records. |
-| `reconstruct_design(document, identity=None, *references)` | The component occurrences in a design, their recorded order, and combinatorial declarations. |
-| `trace_process(document, identity, *references)` | Recorded activities, usages, outputs, agents, plans, and derivation links. It also reads interactions in older SBOL `ModuleDefinition` build plans. |
-
-`Design` preserves the identities of the chosen SBOL object, its root definition or template, and its component occurrences. To compare the same design against different kits, pass `design.referenced_definitions` to `kit.match_definitions()`. Each match holds the catalog definition if present and its direct containing definitions. Each definition carries its recorded `Implementation` objects, which link back to the definition through `built`.
-
-`ProcessTrace` distinguishes activities, implementations, and legacy modules. An activity can describe intended work. Its interpretation depends on the evidence in the source records. For JSON output, pass a result through `dataclasses.asdict` before calling `json.dumps`.
-
-## Try it with the archived fixtures
-
-Install with `uv sync --locked --extra dev`. From the repository root, run this example in Python:
+## Author a design with Python objects
 
 ```python
-from pathlib import Path
+from buildcompiler.design import Circuit, Occurrence, Part, TranscriptionUnit
+from buildcompiler import sbol
 
-import sbol2
-
-from buildcompiler import index_collections, reconstruct_design, trace_process
-
-fixtures = Path("tests/test_files")
-
-def load(filename):
-    document = sbol2.Document()
-    document.read(fixtures / filename)
-    return document
-
-kit = index_collections(
-    load("CIDARMoCloParts_collection.xml"),
-    load("CIDARMoCloPlasmidsKit_collection.xml"),
-    load("impl_test_collection.xml"),
+part = Part(name="Shared part")
+unit = TranscriptionUnit(
+    name="Unit",
+    parts=(Occurrence(component=part), Occurrence(component=part)),
 )
-design = reconstruct_design(load("moclo_parts_circuit.xml"))
-for uri, match in kit.match_definitions(design.referenced_definitions).items():
-    print(uri, [container.identity for container in match.containing_definitions])
+objective = Circuit(name="Objective", transcription_units=(Occurrence(component=unit),))
 
-record = load("transformation_activity_new.xml")
-activity = next(obj for obj in record.activities if obj.displayId == "assemble_composite_1")
-process = trace_process(record, activity.identity)
-print(process.records[activity.identity])
+writer = sbol.Writer(namespace="https://example.org/designs")
+exported = writer.write_design(objective)
+reader = sbol.Reader(exported.document)
+restored = reader.read_design(exported.objective_uri)
+assert isinstance(restored, Circuit)
+restored_unit = restored.transcription_units[0].component
+assert restored_unit is not None
+assert restored_unit.parts[0].component is restored_unit.parts[1].component
 ```
 
-Use `collection_identities=` to select particular collection roots. Additional documents resolve referenced URIs in the order supplied. If the same URI appears in several documents, the first record takes precedence. Inspect `unresolved` for top-level references missing from the supplied exports. A missing kit match is distinct from an unresolved reference in the design itself.
+An SBOL reader can also read a kit with `read_kit(preset)` and inventory records with `read_inventory(collection_uri)`. Documents supplied to the same reader share objects for equal SBOL identities. The reader exposes source identities through `bindings` and missing references through `issues`. Pass those bindings to `sbol.Writer(namespace=..., bindings=reader.bindings)` to reuse imported identities.
 
-Pass a full design URI when the document contains several top-level composites. Pass a combinatorial derivation URI to inspect its template and variable declarations. An ordered component list reflects SBOL `precedes` constraints only when they determine one order. Otherwise the result preserves the constraints and labels the ordering status. Repeated uses of the same part retain distinct occurrence URIs.
+The exporter writes component hierarchies and their recorded order. For imported features, the source binding also carries SBOL location metadata into a subsequent export. The SBOL inspection APIs below expose combinatorial declarations and recorded provenance.
 
-In a process trace, a module record lists its referenced module definition URIs under `modules`. The trace follows those links and reports any missing definitions under `unresolved`.
+## Inspect SBOL records
 
-Run the offline checks with `python -m pytest -q`, `ruff check src tests`, and `ruff format --check src tests`.
+| Entry point | Result |
+| --- | --- |
+| `sbol.inventory.index_collections(document, *references, kits=...)` | Collection membership, components, plasmids, and implementation records. |
+| `sbol.design.reconstruct_design(document, identity=None, *references)` | Component occurrences, explicit order, and combinatorial declarations. |
+| `sbol.provenance.trace_process(document, identity, *references)` | Recorded activities, inputs, outputs, agents, plans, and derivation links. |
 
-On Python 3.11 and newer, uv installs the pinned pySBOL2 commit with inline type annotations. Python 3.10 uses the PyPI release for runtime compatibility. To check types from the repository root with a Python 3.11 or newer environment, run `uvx pyright --pythonpath .venv/bin/python`.
+## Kit catalogs
+
+Each bundled kit exposes immutable Python definitions with names from its catalog. A `PartKit` carries the named catalogs and their members. Plasmid occurrences point directly to the same Python objects exposed by the kit module.
+
+| Module | Python kit | Source |
+| --- | --- | --- |
+| `buildcompiler.kits.moclo` | `CIDAR_MOCLO` | Parts and plasmid membership from the archived CIDAR SBOL exports. |
+| `buildcompiler.kits.basic` | `BASIC_SEVA` | [BASIC SEVA repository metadata](https://www.addgene.org/browse/article/28233266/). |
+| `buildcompiler.kits.loop` | `OPENPLANT_LOOP` | The receiver records in the [original Loop publication](https://doi.org/10.1111/nph.15625). |
+
+```python
+from buildcompiler.design import Occurrence, TranscriptionUnit
+from buildcompiler.kits import moclo
+
+promoter = moclo.parts.J23100
+plasmid = moclo.plasmids.pJ23100_AB
+unit = TranscriptionUnit(name="Example TU", parts=(Occurrence(component=promoter),))
+
+assert unit.parts[0].component is promoter
+assert any(item.component is promoter for item in plasmid.contents)
+```
+
+Each kit also exposes its SBOL snapshot through `load_catalog()`, its collection selection through `SBOL_PRESET`, and the identities of its Python definitions through `SBOL_BINDINGS`. Pass those bindings to the SBOL writer to reuse catalog identities.
+
+A part and a plasmid each have a definition URI. An occurrence inside the plasmid has its own URI and refers to the reusable part definition. `match_definitions()` finds direct occurrences. `recognition_sites` exposes features carrying the explicit Sequence Ontology recognition-site role. The source SBOL document holds their native locations, referenced by each record's `location_uris`. The bundled CIDAR snapshot has no such annotations. Supply an annotated export ahead of the bundled catalog to inspect them. The first document supplied wins for each duplicate URI.
+
+```python
+from buildcompiler.kits import moclo
+from buildcompiler.sbol.design import reconstruct_design
+from buildcompiler.sbol.inventory import index_collections
+from sbol3 import Document
+
+catalog = index_collections(moclo.load_catalog(), kits=(moclo.SBOL_PRESET,))
+cidar = catalog.for_kit(moclo.SBOL_PRESET.identity)
+
+design = reconstruct_design(Document.open("tests/test_files/moclo_parts_circuit.ttl"))
+circuit = design.as_circuit(transcription_units=(design.identity,))
+matches = cidar.match_definitions(design.referenced_definitions)
+
+for occurrence in circuit.transcription_units:
+    for part in occurrence.unit.parts:
+        if part.definition is not None:
+            match = matches[part.definition]
+            print(part.identity, [plasmid.identity for plasmid in match.plasmids])
+```
+
+Pass multiple presets to `index_collections()` to compose kits. To include stock in a particular kit, use `dataclasses.replace` to append its stock collection URI to that kit's `collections`, then supply the inventory document. `for_kit()` includes the implementation records reachable from the chosen roots. A missing collection root is an error. Missing members of an available collection are reported under `unresolved`.
+
+For a multi-unit circuit, pass the definition URIs of the root's direct TU occurrences to `as_circuit`. The projected circuit keeps distinct TU occurrences and records whether explicit `precedes` constraints determine their order. `Design.definitions` holds the full component graph. Use `dataclasses.asdict()` followed by `json.dumps()` to serialize inspection results.
+
+For arbitrary nesting, `design.root` is an `Occurrence`. Use its `children`, `parent`, and `definition` to navigate the authored hierarchy, or call `walk()` on any occurrence to inspect its subtree. Each occurrence has a distinct feature path, and repeated occurrences can share a definition. `design.walk_occurrences()` yields flat records for serialization.
+
+## Check an objective against inventory
+
+`BuildPlanner` takes native Python objects. This example checks the same objective against both kit catalogs.
+
+```python
+from buildcompiler.design import (
+    Circuit, Implementation, Inventory, Occurrence, TranscriptionUnit,
+)
+from buildcompiler.kits import basic, moclo
+from buildcompiler.planner import BuildPlan, BuildPlanner, UnresolvedBuild
+
+unit = TranscriptionUnit(parts=(Occurrence(component=moclo.parts.J23100),))
+objective = Circuit(name="Objective", transcription_units=(Occurrence(component=unit),))
+
+planner = BuildPlanner(Inventory(()))
+for kit in (moclo.CIDAR_MOCLO, basic.BASIC_SEVA):
+    result = planner.plan(objective, kit)
+    assert isinstance(result, UnresolvedBuild)
+    matches = [item.component.name for item in result.evidence if item.in_kit]
+    print(kit.name, matches, result.issues[0].message)
+
+inventory = Inventory((Implementation(component=objective),))
+result = BuildPlanner(inventory).plan(objective, moclo.CIDAR_MOCLO)
+assert isinstance(result, BuildPlan)
+assert result.protocols == ()
+```
+
+An inventory record that points to the objective resolves to a plan with zero protocols. Otherwise the objective remains unresolved, with any catalog or inventory matches reported along the authored occurrence paths. An empty path addresses the objective itself. When importing SBOL, use the same reader for design, kit, and inventory so shared identities resolve to the same Python objects.
+
+`BuildPlan.protocols` can hold multiple LabCompiler protocols, each with its own optional deck, level, and declared `Assembly` record. The record keeps product, backbone, parts, and restriction enzyme together for that entry. Constructing protocols from an unresolved objective is unimplemented.
+
+## SBOL conversion and development
+
+Python 3.11 or 3.12 is required. LabCompiler installs with the package. CI and local development use the pySBOL3 fixes in [patches/pySBOL3.patch](patches/pySBOL3.patch) until a release provides typed properties, cross-document activity references, and feature role integration.
+
+```sh
+uv sync --locked --extra dev --python 3.12
+git clone https://github.com/SynBioDex/pySBOL3.git /tmp/buildcompiler-pysbol3
+git -C /tmp/buildcompiler-pysbol3 checkout 08c83828c031405240493f8e563f80dfeb896ebb
+git -C /tmp/buildcompiler-pysbol3 apply "$PWD/patches/pySBOL3.patch"
+uv pip install --no-deps /tmp/buildcompiler-pysbol3
+uv run --no-sync pytest -q
+uv run --no-sync ruff check src tests
+uvx pyright --pythonpath .venv/bin/python
+```
+
+Use [sbol-utilities PR #373](https://github.com/SynBioDex/sbol-utilities/pull/373) and the converter fixes in [patches/sbol-utilities.patch](patches/sbol-utilities.patch) to migrate archived exports. Apply the patch to revision `3cd1dbe5624e87aa626ada8b3d65d4b56a382686`. Run `sbol2-to-sbol3 input.xml -o output.nt` and validate the result with `sbol_utilities.validation.validate_sbol3`. Use `ValidationConfig(complete=False)` for split exports whose references resolve across files. The converter can change versioned object identities. Use the post-conversion URIs in collection presets and caller code.
 
 ## Git history
 

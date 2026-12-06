@@ -1,0 +1,318 @@
+@prefix backport: <https://sbols.org/backport/2_3#> .
+@prefix ns1: <https://sbolcanvas.org/> .
+@prefix ns2: <http://purl.obolibrary.org/obo/> .
+@prefix ns3: <http://wiki.synbiohub.org/wiki/Terms/synbiohub#> .
+@prefix ns4: <https://wiki.synbiohub.org/wiki/Terms/synbiohub#> .
+@prefix sbol: <http://sbols.org/v3#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ns1:abstract_combinatorial_Layout a sbol:TopLevel,
+        ns1:Layout ;
+    sbol:displayId "abstract_combinatorial_Layout" ;
+    sbol:hasNamespace <https://sbolcanvas.org> ;
+    ns1:B0015_Reference ns1:B0015_Layout ;
+    ns1:E0040m_gfp_Reference ns1:E0040m_gfp_Layout ;
+    ns1:J23100_Reference ns1:J23100_Layout ;
+    ns1:RBS_HFQr_Reference ns1:RBS_HFQr_Layout ;
+    ns1:nodeGlyph <https://sbolcanvas.org/abstract_combinatorial_Layout/NodeGlyph_28>,
+        <https://sbolcanvas.org/abstract_combinatorial_Layout/NodeGlyph_29>,
+        <https://sbolcanvas.org/abstract_combinatorial_Layout/NodeGlyph_31>,
+        <https://sbolcanvas.org/abstract_combinatorial_Layout/NodeGlyph_34>,
+        <https://sbolcanvas.org/abstract_combinatorial_Layout/NodeGlyph_37>,
+        <https://sbolcanvas.org/abstract_combinatorial_Layout/NodeGlyph_40> ;
+    ns1:objectRef <https://sbolcanvas.org/1/abstract_combinatorial> .
+
+<https://sbolcanvas.org/1/abstract_combinatorial/B0015_4/location3> a sbol:Range ;
+    sbol:displayId "location3" ;
+    sbol:end "884" ;
+    sbol:hasSequence ns1:abstract_combinatorial_sequence ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "756" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation3/location3/1> .
+
+<https://sbolcanvas.org/1/abstract_combinatorial/E0040m_gfp_3/location2> a sbol:Range ;
+    sbol:displayId "location2" ;
+    sbol:end "755" ;
+    sbol:hasSequence ns1:abstract_combinatorial_sequence ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "36" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation2/location2/1> .
+
+<https://sbolcanvas.org/1/abstract_combinatorial/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://sbolcanvas.org/1/abstract_combinatorial/B0015_4>,
+        <https://sbolcanvas.org/1/abstract_combinatorial/E0040m_gfp_3>,
+        <https://sbolcanvas.org/1/abstract_combinatorial/J23100_1>,
+        <https://sbolcanvas.org/1/abstract_combinatorial/RBS_HFQr_2> .
+
+<https://sbolcanvas.org/1/abstract_combinatorial/J23100_1/location0> a sbol:Range ;
+    sbol:displayId "location0" ;
+    sbol:end "35" ;
+    sbol:hasSequence ns1:abstract_combinatorial_sequence ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "1" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation0/location0/1> .
+
+<https://sbolcanvas.org/1/abstract_combinatorial/abstract_combinatorialConstraint1> a sbol:Constraint ;
+    sbol:displayId "abstract_combinatorialConstraint1" ;
+    sbol:object <https://sbolcanvas.org/1/abstract_combinatorial/RBS_HFQr_2> ;
+    sbol:restriction sbol:precedes ;
+    sbol:subject <https://sbolcanvas.org/1/abstract_combinatorial/J23100_1> ;
+    backport:sbol2OriginalURI <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialConstraint1/1> .
+
+<https://sbolcanvas.org/1/abstract_combinatorial/abstract_combinatorialConstraint2> a sbol:Constraint ;
+    sbol:displayId "abstract_combinatorialConstraint2" ;
+    sbol:object <https://sbolcanvas.org/1/abstract_combinatorial/E0040m_gfp_3> ;
+    sbol:restriction sbol:precedes ;
+    sbol:subject <https://sbolcanvas.org/1/abstract_combinatorial/RBS_HFQr_2> ;
+    backport:sbol2OriginalURI <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialConstraint2/1> .
+
+<https://sbolcanvas.org/1/abstract_combinatorial/abstract_combinatorialConstraint3> a sbol:Constraint ;
+    sbol:displayId "abstract_combinatorialConstraint3" ;
+    sbol:object <https://sbolcanvas.org/1/abstract_combinatorial/B0015_4> ;
+    sbol:restriction sbol:precedes ;
+    sbol:subject <https://sbolcanvas.org/1/abstract_combinatorial/E0040m_gfp_3> ;
+    backport:sbol2OriginalURI <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialConstraint3/1> .
+
+ns1:B0015_Layout a sbol:TopLevel,
+        ns1:Layout ;
+    sbol:displayId "B0015_Layout" ;
+    sbol:hasNamespace <https://sbolcanvas.org> ;
+    ns1:objectRef <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> .
+
+ns1:E0040m_gfp_Layout a sbol:TopLevel,
+        ns1:Layout ;
+    sbol:displayId "E0040m_gfp_Layout" ;
+    sbol:hasNamespace <https://sbolcanvas.org> ;
+    ns1:objectRef <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp> .
+
+ns1:J23100_Layout a sbol:TopLevel,
+        ns1:Layout ;
+    sbol:displayId "J23100_Layout" ;
+    sbol:hasNamespace <https://sbolcanvas.org> ;
+    ns1:objectRef <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> .
+
+ns1:RBS_HFQr_Layout a sbol:TopLevel,
+        ns1:Layout ;
+    sbol:displayId "RBS_HFQr_Layout" ;
+    sbol:hasNamespace <https://sbolcanvas.org> ;
+    ns1:objectRef <https://sbolcanvas.org/1/RBS_HFQr> .
+
+<https://sbolcanvas.org/abstract_combinatorial_Layout/NodeGlyph_28> a ns1:NodeGlyph ;
+    ns1:displayId "container" ;
+    ns1:height "100.0" ;
+    ns1:width "200.0" ;
+    ns1:x "455.0" ;
+    ns1:y "339.0" .
+
+<https://sbolcanvas.org/abstract_combinatorial_Layout/NodeGlyph_29> a ns1:NodeGlyph ;
+    ns1:displayId "backbone" ;
+    ns1:height "1.0" ;
+    ns1:width "200.0" ;
+    ns1:x "0.0" ;
+    ns1:y "50.0" .
+
+<https://sbolcanvas.org/abstract_combinatorial_Layout/NodeGlyph_31> a ns1:NodeGlyph ;
+    ns1:displayId "RBS_HFQr_2" ;
+    ns1:height "100.0" ;
+    ns1:width "50.0" ;
+    ns1:x "50.0" ;
+    ns1:y "0.0" .
+
+<https://sbolcanvas.org/abstract_combinatorial_Layout/NodeGlyph_34> a ns1:NodeGlyph ;
+    ns1:displayId "J23100_1" ;
+    ns1:height "100.0" ;
+    ns1:width "50.0" ;
+    ns1:x "0.0" ;
+    ns1:y "0.0" .
+
+<https://sbolcanvas.org/abstract_combinatorial_Layout/NodeGlyph_37> a ns1:NodeGlyph ;
+    ns1:displayId "E0040m_gfp_3" ;
+    ns1:height "100.0" ;
+    ns1:width "50.0" ;
+    ns1:x "100.0" ;
+    ns1:y "0.0" .
+
+<https://sbolcanvas.org/abstract_combinatorial_Layout/NodeGlyph_40> a ns1:NodeGlyph ;
+    ns1:displayId "B0015_4" ;
+    ns1:height "100.0" ;
+    ns1:width "50.0" ;
+    ns1:x "150.0" ;
+    ns1:y "0.0" .
+
+ns1:combinatorialRBSs a sbol:CombinatorialDerivation ;
+    sbol:displayId "combinatorialRBSs" ;
+    sbol:hasNamespace <https://sbolcanvas.org> ;
+    sbol:hasVariableFeature <https://sbolcanvas.org/combinatorialRBSs/RBS_HFQr_2_VariableComponent> ;
+    sbol:name "combinatorial RBSs" ;
+    sbol:strategy sbol:enumerate ;
+    sbol:template <https://sbolcanvas.org/1/abstract_combinatorial> ;
+    backport:sbol2OriginalURI ns1:combinatorialRBSs .
+
+<https://sbolcanvas.org/1/RBS_HFQr> a sbol:Component ;
+    sbol:displayId "RBS_HFQr" ;
+    sbol:hasNamespace <https://sbolcanvas.org> ;
+    sbol:name "RBS" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    backport:sbol2OriginalURI <https://sbolcanvas.org/RBS_HFQr/1> .
+
+<https://sbolcanvas.org/1/abstract_combinatorial> a sbol:Component ;
+    sbol:displayId "abstract_combinatorial" ;
+    sbol:hasConstraint <https://sbolcanvas.org/1/abstract_combinatorial/abstract_combinatorialConstraint1>,
+        <https://sbolcanvas.org/1/abstract_combinatorial/abstract_combinatorialConstraint2>,
+        <https://sbolcanvas.org/1/abstract_combinatorial/abstract_combinatorialConstraint3> ;
+    sbol:hasFeature <https://sbolcanvas.org/1/abstract_combinatorial/B0015_4>,
+        <https://sbolcanvas.org/1/abstract_combinatorial/E0040m_gfp_3>,
+        <https://sbolcanvas.org/1/abstract_combinatorial/J23100_1>,
+        <https://sbolcanvas.org/1/abstract_combinatorial/RBS_HFQr_2> ;
+    sbol:hasInterface <https://sbolcanvas.org/1/abstract_combinatorial/Interface1> ;
+    sbol:hasNamespace <https://sbolcanvas.org> ;
+    sbol:hasSequence ns1:abstract_combinatorial_sequence ;
+    sbol:name "moclo abstract combinatorial design" ;
+    sbol:role <https://identifiers.org/SO:0000804> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    backport:sbol2OriginalURI <https://sbolcanvas.org/abstract_combinatorial/1> .
+
+<https://sbolcanvas.org/combinatorialRBSs/RBS_HFQr_2_VariableComponent> a sbol:VariableFeature ;
+    sbol:cardinality sbol:one ;
+    sbol:displayId "RBS_HFQr_2_VariableComponent" ;
+    sbol:variable <https://sbolcanvas.org/1/abstract_combinatorial/RBS_HFQr_2> ;
+    sbol:variant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033> ;
+    backport:sbol2OriginalURI <https://sbolcanvas.org/combinatorialRBSs/RBS_HFQr_2_VariableComponent> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015_sequence> a sbol:Sequence ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "B0015_sequence" ;
+    sbol:elements "CCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCTACTAGAGTCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "B0015 Sequence" ;
+    ns3:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns3:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0015_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_sequence> a sbol:Sequence ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "E0040m_gfp_sequence" ;
+    sbol:elements "ATGCGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGTGATGTTAATGGGCACAAATTTTCTGTCAGTGGAGAGGGTGAAGGTGATGCAACATACGGAAAACTTACCCTTAAATTTATTTGCACTACTGGAAAACTACCTGTTCCATGGCCAACACTTGTCACTACTTTCGGTTATGGTGTTCAATGCTTTGCGAGATACCCAGATCATATGAAACAGCATGACTTTTTCAAGAGTGCCATGCCCGAAGGTTATGTACAGGAAAGAACTATATTTTTCAAAGATGACGGGAACTACAAGACACGTGCTGAAGTCAAGTTTGAAGGTGATACCCTTGTTAATAGAATCGAGTTAAAAGGTATTGATTTTAAAGAAGATGGAAACATTCTTGGACACAAATTGGAATACAACTATAACTCACACAATGTATACATCATGGCAGACAAACAAAAGAATGGAATCAAAGTTAACTTCAAAATTAGACACAACATTGAAGATGGAAGCGTTCAACTAGCAGACCATTATCAACAAAATACTCCAATTGGCGATGGCCCTGTCCTTTTACCAGACAACCATTACCTGTCCACACAATCTGCCCTTTCGAAAGATCCCAACGAAAAGAGAGATCACATGGTCCTTCTTGAGTTTGTAACAGCTGCTGGGATTACACATGGCATGGATGAACTATACAAATAATAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E0040m_gfp Sequence" ;
+    ns3:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns3:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0040m_gfp_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100_sequence> a sbol:Sequence ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "J23100_sequence" ;
+    sbol:elements "TTGACGGCTAGCTCAGTCCTAGGTACAGTGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23100 Sequence" ;
+    ns3:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns3:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23100_sequence/1> .
+
+<https://sbolcanvas.org/1/abstract_combinatorial/B0015_4> a sbol:SubComponent ;
+    sbol:displayId "B0015_4" ;
+    sbol:hasLocation <https://sbolcanvas.org/1/abstract_combinatorial/B0015_4/location3> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation3/1> ;
+    backport:sbol2OriginalURI <https://sbolcanvas.org/abstract_combinatorial/B0015_4/1>,
+        <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation3/1> .
+
+<https://sbolcanvas.org/1/abstract_combinatorial/J23100_1> a sbol:SubComponent ;
+    sbol:displayId "J23100_1" ;
+    sbol:hasLocation <https://sbolcanvas.org/1/abstract_combinatorial/J23100_1/location0> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation0/1> ;
+    backport:sbol2OriginalURI <https://sbolcanvas.org/abstract_combinatorial/J23100_1/1>,
+        <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation0/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Double terminator (B0010:B0012)" ;
+    sbol:displayId "B0015" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015_sequence> ;
+    sbol:name "B0015" ;
+    sbol:role <https://identifiers.org/SO:0000141> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns3:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns3:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0015/1> ;
+    ns4:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: CDS - Fluorescent protein. Green. Modified from Bba_E0040 to fix illegal site." ;
+    sbol:displayId "E0040m_gfp" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_sequence> ;
+    sbol:name "E0040m_gfp" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns3:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns3:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0040m_gfp/1> ;
+    ns4:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Constitutive promoter - Anderson series - high strength" ;
+    sbol:displayId "J23100" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100_sequence> ;
+    sbol:name "J23100" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns3:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns3:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23100/1> ;
+    ns4:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://sbolcanvas.org/1/abstract_combinatorial/E0040m_gfp_3> a sbol:SubComponent ;
+    sbol:displayId "E0040m_gfp_3" ;
+    sbol:hasLocation <https://sbolcanvas.org/1/abstract_combinatorial/E0040m_gfp_3/location2> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation2/1> ;
+    backport:sbol2OriginalURI <https://sbolcanvas.org/abstract_combinatorial/E0040m_gfp_3/1>,
+        <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation2/1> .
+
+<https://sbolcanvas.org/1/abstract_combinatorial/RBS_HFQr_2> a sbol:SubComponent ;
+    sbol:displayId "RBS_HFQr_2" ;
+    sbol:instanceOf <https://sbolcanvas.org/1/RBS_HFQr> ;
+    backport:sbol2OriginalLocationRdf """<https://sbolcanvas.org/abstract_combinatorial/1> <http://sbols.org/v2#sequenceAnnotation> <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/1> .
+<https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/1> <http://sbols.org/v2#component> <https://sbolcanvas.org/abstract_combinatorial/RBS_HFQr_2/1> .
+<https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/1> <http://sbols.org/v2#displayId> "abstract_combinatorialAnnotation1" .
+<https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/1> <http://sbols.org/v2#location> <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/location1/1> .
+<https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/1> <http://sbols.org/v2#persistentIdentity> <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1> .
+<https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/1> <http://sbols.org/v2#version> "1" .
+<https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://sbols.org/v2#SequenceAnnotation> .
+<https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/location1/1> <http://sbols.org/v2#displayId> "location1" .
+<https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/location1/1> <http://sbols.org/v2#orientation> <http://sbols.org/v2#inline> .
+<https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/location1/1> <http://sbols.org/v2#persistentIdentity> <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/location1> .
+<https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/location1/1> <http://sbols.org/v2#version> "1" .
+<https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/location1/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://sbols.org/v2#GenericLocation> .""" ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/1> ;
+    backport:sbol2OriginalURI <https://sbolcanvas.org/abstract_combinatorial/RBS_HFQr_2/1>,
+        <https://sbolcanvas.org/abstract_combinatorial/abstract_combinatorialAnnotation1/1> .
+
+ns1:abstract_combinatorial_sequence a sbol:Sequence ;
+    sbol:displayId "abstract_combinatorial_sequence" ;
+    sbol:elements "TTGACGGCTAGCTCAGTCCTAGGTACAGTGCTAGCATGCGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGTGATGTTAATGGGCACAAATTTTCTGTCAGTGGAGAGGGTGAAGGTGATGCAACATACGGAAAACTTACCCTTAAATTTATTTGCACTACTGGAAAACTACCTGTTCCATGGCCAACACTTGTCACTACTTTCGGTTATGGTGTTCAATGCTTTGCGAGATACCCAGATCATATGAAACAGCATGACTTTTTCAAGAGTGCCATGCCCGAAGGTTATGTACAGGAAAGAACTATATTTTTCAAAGATGACGGGAACTACAAGACACGTGCTGAAGTCAAGTTTGAAGGTGATACCCTTGTTAATAGAATCGAGTTAAAAGGTATTGATTTTAAAGAAGATGGAAACATTCTTGGACACAAATTGGAATACAACTATAACTCACACAATGTATACATCATGGCAGACAAACAAAAGAATGGAATCAAAGTTAACTTCAAAATTAGACACAACATTGAAGATGGAAGCGTTCAACTAGCAGACCATTATCAACAAAATACTCCAATTGGCGATGGCCCTGTCCTTTTACCAGACAACCATTACCTGTCCACACAATCTGCCCTTTCGAAAGATCCCAACGAAAAGAGAGATCACATGGTCCTTCTTGAGTTTGTAACAGCTGCTGGGATTACACATGGCATGGATGAACTATACAAATAATAACCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCTACTAGAGTCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://sbolcanvas.org> ;
+    backport:sbol2OriginalURI ns1:abstract_combinatorial_sequence .
+
