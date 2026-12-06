@@ -1,53 +1,57 @@
 """Index the parts and implementation records in exported SBOL 2 kits."""
 
 from collections import defaultdict
-from collections.abc import Iterable
-from typing import TypedDict
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, replace
+from operator import attrgetter
 
 import sbol2
 
 from .sbol import index_top_levels, sorted_uris
 
 
-class KitDefinition(TypedDict):
+@dataclass(frozen=True)
+class KitImplementation:
+    identity: str
+    built: str | None
+
+
+@dataclass(frozen=True)
+class KitDefinition:
+    identity: str
     display_id: str | None
     name: str | None
-    types: list[str]
-    roles: list[str]
-    contains: list[str]
-    implementations: list[str]
+    types: tuple[str, ...]
+    roles: tuple[str, ...]
+    contains: tuple[str, ...]
+    implementations: tuple[KitImplementation, ...] = ()
 
 
-class KitIndex(TypedDict):
-    collections: dict[str, list[str]]
-    definitions: dict[str, KitDefinition]
-    implementations: dict[str, str | None]
-    unresolved: list[str]
+@dataclass(frozen=True)
+class KitMatch:
+    definition: KitDefinition | None
+    containing_definitions: tuple[KitDefinition, ...]
 
 
-class KitMatch(TypedDict):
-    listed_definition: bool
-    implementations: list[str]
-    containing_definitions: list[str]
+@dataclass(frozen=True)
+class KitIndex:
+    collections: Mapping[str, tuple[str, ...]]
+    definitions: Mapping[str, KitDefinition]
+    implementations: Mapping[str, KitImplementation]
+    unresolved: tuple[str, ...]
 
-
-def match_definitions(kit: KitIndex, identities: Iterable[str]) -> dict[str, KitMatch]:
-    """Look up kit records and direct containers for each referenced definition."""
-    definitions = kit["definitions"]
-    containers: dict[str, list[str]] = defaultdict(list)
-    for identity, record in sorted(definitions.items()):
-        for child in record["contains"]:
-            containers[child].append(identity)
-
-    matches: dict[str, KitMatch] = {}
-    for identity in sorted(set(identities)):
-        record = definitions.get(identity)
-        matches[identity] = {
-            "listed_definition": record is not None,
-            "implementations": list(record["implementations"]) if record else [],
-            "containing_definitions": containers[identity],
+    def match_definitions(self, identities: Iterable[str]) -> dict[str, KitMatch]:
+        """Look up exact SBOL identities and their recorded direct containers."""
+        containers: dict[str, list[KitDefinition]] = defaultdict(list)
+        for definition in sorted(self.definitions.values(), key=attrgetter("identity")):
+            for child in definition.contains:
+                containers[child].append(definition)
+        return {
+            identity: KitMatch(
+                self.definitions.get(identity), tuple(containers[identity])
+            )
+            for identity in sorted(set(identities))
         }
-    return matches
 
 
 def index_collections(
@@ -72,10 +76,10 @@ def index_collections(
             uri for uri, obj in objects.items() if isinstance(obj, sbol2.Collection)
         } or set(objects)
 
-    collections: dict[str, list[str]] = {}
+    collections: dict[str, tuple[str, ...]] = {}
     definitions: dict[str, KitDefinition] = {}
-    implementations: dict[str, str | None] = {}
-    by_built: dict[str, list[str]] = defaultdict(list)
+    implementations: dict[str, KitImplementation] = {}
+    by_built: dict[str, list[KitImplementation]] = defaultdict(list)
     unresolved: set[str] = set()
     visited: set[str] = set()
     pending = list(roots)
@@ -91,35 +95,40 @@ def index_collections(
             collections[identity] = sorted_uris(obj.members)
             pending.extend(collections[identity])
         elif isinstance(obj, sbol2.Implementation):
-            implementations[identity] = obj.built or None
-            if obj.built:
-                by_built[obj.built].append(identity)
-                pending.append(obj.built)
+            implementation = KitImplementation(identity, obj.built or None)
+            implementations[identity] = implementation
+            if implementation.built:
+                by_built[implementation.built].append(implementation)
+                pending.append(implementation.built)
         elif isinstance(obj, (sbol2.ComponentDefinition, sbol2.ModuleDefinition)):
             if isinstance(obj, sbol2.ComponentDefinition):
                 children = obj.components
                 types = sorted_uris(obj.types)
             else:
                 children = [*obj.modules, *obj.functionalComponents]
-                types = []
+                types = ()
             contains = sorted_uris(
                 [child.definition for child in children if child.definition]
             )
-            definitions[identity] = {
-                "display_id": obj.displayId,
-                "name": obj.name,
-                "types": types,
-                "roles": sorted_uris(obj.roles),
-                "contains": contains,
-                "implementations": [],
-            }
+            definitions[identity] = KitDefinition(
+                identity=identity,
+                display_id=obj.displayId,
+                name=obj.name,
+                types=types,
+                roles=sorted_uris(obj.roles),
+                contains=contains,
+            )
             pending.extend(contains)
 
-    for identity, definition in definitions.items():
-        definition["implementations"] = sorted(by_built[identity])
-    return {
-        "collections": dict(sorted(collections.items())),
-        "definitions": dict(sorted(definitions.items())),
-        "implementations": dict(sorted(implementations.items())),
-        "unresolved": sorted(unresolved),
-    }
+    for identity, records in by_built.items():
+        if identity in definitions:
+            definitions[identity] = replace(
+                definitions[identity],
+                implementations=tuple(sorted(records, key=attrgetter("identity"))),
+            )
+    return KitIndex(
+        collections=dict(sorted(collections.items())),
+        definitions=dict(sorted(definitions.items())),
+        implementations=dict(sorted(implementations.items())),
+        unresolved=tuple(sorted(unresolved)),
+    )

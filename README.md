@@ -1,16 +1,16 @@
 # BuildCompiler
 
-BuildCompiler reads SBOL 2 part kits, reconstructs abstract designs, and traces recorded build provenance. Its three functions accept local pySBOL2 documents and return JSON-serializable records keyed by SBOL URI. The caller controls loading, authentication, and where to write results.
+BuildCompiler reads SBOL 2 part kits, reconstructs abstract designs, and traces recorded build provenance. Its three functions accept pySBOL2 documents and return dataclasses with records indexed by SBOL URI. The caller controls loading, authentication, and where to write results.
 
 | Function | Result |
 | --- | --- |
 | `index_collections(document, *references)` | Collection membership, component and module definitions, and implementations grouped by the definition they realize. Exported kit definitions are useful even when the kit has no implementation records. |
-| `reconstruct_design(document, identity=None, *references, kit=None)` | The component occurrences in a design, their recorded order, combinatorial declarations, and exact-URI kit matches for referenced parts and direct variants. |
+| `reconstruct_design(document, identity=None, *references)` | The component occurrences in a design, their recorded order, and combinatorial declarations. |
 | `trace_process(document, identity, *references)` | Recorded activities, usages, outputs, agents, plans, and derivation links. It also reads interactions in older SBOL `ModuleDefinition` build plans. |
 
-The result types `KitIndex`, `Design`, and `ProcessTrace` describe ordinary dictionaries that can be passed directly to `json.dumps`. The corresponding modules are `inventory.py`, `design.py`, and `provenance.py`. They share URI lookup and normalization in `sbol.py`.
+`Design` preserves the identities of the chosen SBOL object, its root definition or template, and its component occurrences. To compare the same design against different kits, pass `design.referenced_definitions` to `kit.match_definitions()`. Each match holds the catalog definition if present and its direct containing definitions. Each definition carries its recorded `Implementation` objects, which link back to the definition through `built`.
 
-A kit match identifies a definition, its recorded implementations, and any direct containing definitions in the kit. Containment is a structural relationship. The provenance reader reports the links saved in the export, which can describe planned work or realized work. Both interpretations depend on the source records.
+`ProcessTrace` distinguishes activities, implementations, and legacy modules. An activity can describe intended work. Its interpretation depends on the evidence in the source records. For JSON output, pass a result through `dataclasses.asdict` before calling `json.dumps`.
 
 ## Try it with the archived fixtures
 
@@ -35,15 +35,14 @@ kit = index_collections(
     load("CIDARMoCloPlasmidsKit_collection.xml"),
     load("impl_test_collection.xml"),
 )
-design = reconstruct_design(load("moclo_parts_circuit.xml"), kit=kit)
-for occurrence in design["definitions"][design["design"]]["components"]:
-    part = occurrence["definition"]
-    print(part, design["kit_matches"].get(part))
+design = reconstruct_design(load("moclo_parts_circuit.xml"))
+for uri, match in kit.match_definitions(design.referenced_definitions).items():
+    print(uri, [container.identity for container in match.containing_definitions])
 
 record = load("transformation_activity_new.xml")
 activity = next(obj for obj in record.activities if obj.displayId == "assemble_composite_1")
 process = trace_process(record, activity.identity)
-print(process["records"][activity.identity])
+print(process.records[activity.identity])
 ```
 
 Use `collection_identities=` to select particular collection roots. Additional documents resolve referenced URIs in the order supplied. If the same URI appears in several documents, the first record takes precedence. Inspect `unresolved` for top-level references missing from the supplied exports. A missing kit match is distinct from an unresolved reference in the design itself.

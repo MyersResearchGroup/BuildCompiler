@@ -12,8 +12,8 @@ def index_top_levels(*documents: sbol2.Document) -> dict[str, sbol2.SBOLObject]:
     return objects
 
 
-def sorted_uris(values: str | list[str] | None) -> list[str]:
+def sorted_uris(values: str | list[str] | None) -> tuple[str, ...]:
     """Normalize scalar and list-valued pySBOL2 references."""
     if isinstance(values, str):
-        return [values] if values else []
-    return sorted(set(values or []))
+        return (values,) if values else ()
+    return tuple(sorted(set(values or [])))
