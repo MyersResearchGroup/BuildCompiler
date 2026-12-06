@@ -1,9 +1,9 @@
-"""Read SBOL identities across documents without merging them."""
+"""Read pySBOL2 records across documents by exact identity."""
 
 import sbol2
 
 
-def top_levels(*documents: sbol2.Document) -> dict[str, sbol2.TopLevel]:
+def index_top_levels(*documents: sbol2.Document) -> dict[str, sbol2.TopLevel]:
     """Index exact URIs, preferring the first document for duplicate records."""
     objects = {}
     for document in documents:
@@ -12,7 +12,7 @@ def top_levels(*documents: sbol2.Document) -> dict[str, sbol2.TopLevel]:
     return objects
 
 
-def uris(values: str | list[str] | None) -> list[str]:
+def sorted_uris(values: str | list[str] | None) -> list[str]:
     """Normalize scalar and list-valued pySBOL2 references."""
     if isinstance(values, str):
         return [values] if values else []

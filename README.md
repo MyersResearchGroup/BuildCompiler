@@ -8,6 +8,8 @@ BuildCompiler reads SBOL 2 part kits, reconstructs abstract designs, and traces 
 | `reconstruct_design(document, identity=None, *references, kit=None)` | The component occurrences in a design, their recorded order, combinatorial declarations, and exact-URI kit matches for referenced parts and direct variants. |
 | `trace_process(document, identity, *references)` | Recorded activities, usages, outputs, agents, plans, and derivation links. It also reads interactions in older SBOL `ModuleDefinition` build plans. |
 
+The result types `KitIndex`, `Design`, and `ProcessTrace` describe ordinary dictionaries that can be passed directly to `json.dumps`. The corresponding modules are `inventory.py`, `design.py`, and `provenance.py`. They share URI lookup and normalization in `sbol.py`.
+
 A kit match identifies a definition, its recorded implementations, and any direct containing definitions in the kit. Containment is a structural relationship. The provenance reader reports the links saved in the export, which can describe planned work or realized work. Both interpretations depend on the source records.
 
 ## Try it with the archived fixtures
@@ -47,6 +49,8 @@ print(process["records"][activity.identity])
 Use `collection_identities=` to select particular collection roots. Additional documents resolve referenced URIs in the order supplied. If the same URI appears in several documents, the first record takes precedence. Inspect `unresolved` for top-level references missing from the supplied exports. A missing kit match is distinct from an unresolved reference in the design itself.
 
 Pass a full design URI when the document contains several top-level composites. Pass a combinatorial derivation URI to inspect its template and variable declarations. An ordered component list reflects SBOL `precedes` constraints only when they determine one order. Otherwise the result preserves the constraints and labels the ordering status. Repeated uses of the same part retain distinct occurrence URIs.
+
+In a process trace, a module record lists its referenced module definition URIs under `modules`. The trace follows those links and reports any missing definitions under `unresolved`.
 
 Run the offline checks with `python -m pytest -q`, `ruff check src tests`, and `ruff format --check src tests`.
 

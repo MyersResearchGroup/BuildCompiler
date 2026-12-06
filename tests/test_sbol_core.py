@@ -188,3 +188,22 @@ def test_trace_follows_shared_input_without_importing_other_histories():
     assert result["records"][input_impl.identity]["built"] == input_def.identity
     assert other_impl.identity not in result["records"]
     assert result["unresolved"] == [missing]
+
+
+def test_trace_keeps_links_to_nested_modules():
+    document = sbol2.Document()
+    parent = sbol2.ModuleDefinition("parent")
+    child = sbol2.ModuleDefinition("child")
+    missing = "https://example.org/missing-module"
+    parent.modules.create("defined_module").definition = child.identity
+    parent.modules.create("external_module").definition = missing
+    for module in (parent, child):
+        document.add(module)
+
+    trace = trace_process(document, parent.identity)
+
+    assert trace["records"][parent.identity]["modules"] == sorted(
+        [child.identity, missing]
+    )
+    assert trace["records"][child.identity]["modules"] == []
+    assert trace["unresolved"] == [missing]

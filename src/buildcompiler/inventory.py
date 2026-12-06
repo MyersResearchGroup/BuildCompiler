@@ -6,7 +6,7 @@ from typing import TypedDict
 
 import sbol2
 
-from ._sbol import top_levels, uris
+from .sbol import index_top_levels, sorted_uris
 
 
 class KitDefinition(TypedDict):
@@ -25,6 +25,31 @@ class KitIndex(TypedDict):
     unresolved: list[str]
 
 
+class KitMatch(TypedDict):
+    listed_definition: bool
+    implementations: list[str]
+    containing_definitions: list[str]
+
+
+def match_definitions(kit: KitIndex, identities: Iterable[str]) -> dict[str, KitMatch]:
+    """Look up kit records and direct containers for each referenced definition."""
+    definitions = kit["definitions"]
+    containers: dict[str, list[str]] = defaultdict(list)
+    for identity, record in sorted(definitions.items()):
+        for child in record["contains"]:
+            containers[child].append(identity)
+
+    matches: dict[str, KitMatch] = {}
+    for identity in sorted(set(identities)):
+        record = definitions.get(identity)
+        matches[identity] = {
+            "listed_definition": record is not None,
+            "implementations": list(record["implementations"]) if record else [],
+            "containing_definitions": containers[identity],
+        }
+    return matches
+
+
 def index_collections(
     document: sbol2.Document,
     *reference_documents: sbol2.Document,
@@ -35,7 +60,7 @@ def index_collections(
     With no explicit collection selection, use all collections in the exports.
     For exports without collections, use the documents' top-level records.
     """
-    objects = top_levels(document, *reference_documents)
+    objects = index_top_levels(document, *reference_documents)
     roots = set(collection_identities)
     for identity in sorted(roots):
         if identity not in objects:
@@ -63,7 +88,7 @@ def index_collections(
         if obj is None:
             unresolved.add(identity)
         elif isinstance(obj, sbol2.Collection):
-            collections[identity] = uris(obj.members)
+            collections[identity] = sorted_uris(obj.members)
             pending.extend(collections[identity])
         elif isinstance(obj, sbol2.Implementation):
             implementations[identity] = obj.built or None
@@ -73,18 +98,18 @@ def index_collections(
         elif isinstance(obj, (sbol2.ComponentDefinition, sbol2.ModuleDefinition)):
             if isinstance(obj, sbol2.ComponentDefinition):
                 children = obj.components
-                types = uris(obj.types)
+                types = sorted_uris(obj.types)
             else:
                 children = [*obj.modules, *obj.functionalComponents]
                 types = []
-            contains = uris(
+            contains = sorted_uris(
                 [child.definition for child in children if child.definition]
             )
             definitions[identity] = {
                 "display_id": obj.displayId,
                 "name": obj.name,
                 "types": types,
-                "roles": uris(obj.roles),
+                "roles": sorted_uris(obj.roles),
                 "contains": contains,
                 "implementations": [],
             }
