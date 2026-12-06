@@ -30,6 +30,10 @@ classifiers = [
 
 dependencies = ["sbol2>=1.4.1,<2"]
 
+[tool.uv.sources]
+# The typed pySBOL2 branch requires Python 3.11. uv uses PyPI on Python 3.10.
+sbol2 = { git = "https://github.com/SynBioDex/pySBOL2.git", rev = "b5083bb98690064c183149bbcecb6181ebec2760", marker = "python_version >= '3.11'" }
+
 [project.optional-dependencies]
 test = ["pytest>=7,<9"]
 dev = ["pytest>=7,<9", "ruff==0.16.8"]
@@ -51,6 +55,5 @@ testpaths = ["tests"]
 
 [tool.pyright]
 include = ["src", "tests"]
-pythonVersion = "3.10"
-stubPath = "typings"
+pythonVersion = "3.11"
 typeCheckingMode = "strict"

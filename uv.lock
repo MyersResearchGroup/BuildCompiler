@@ -419,8 +419,25 @@ wheels = [
 
 [[package]]
 name = "packaging"
+version = "26.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14'",
+    "python_full_version >= '3.12' and python_full_version < '3.14'",
+    "python_full_version == '3.11.*'",
+]
+sdist = { url = "https://files.pythonhosted.org/packages/65/ee/299d360cdc32edc7d2cf530f3accf79c4fca01e96ffc950d8a52213bd8e4/packaging-26.0.tar.gz", hash = "sha256:00243ae351a257117b6a241061796684b084ed1c516a08c48a3f7e147a9d80b4", size = 143416 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b7/b9/c538f279a4e237a006a2c98387d081e9eb060d203d8ed34467cc0f0b9b53/packaging-26.0-py3-none-any.whl", hash = "sha256:b36f1fef9334a5588b4166f8bcd26a14e521f2b55e6b9de3aaa80d3ff7a37529", size = 74366 },
+]
+
+[[package]]
+name = "packaging"
 version = "26.3"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11'",
+]
 sdist = { url = "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz", hash = "sha256:94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79", size = 313412 }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl", hash = "sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c", size = 129956 },
@@ -461,7 +478,8 @@ dependencies = [
     { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "exceptiongroup", marker = "python_full_version < '3.11'" },
     { name = "iniconfig" },
-    { name = "packaging" },
+    { name = "packaging", version = "26.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "packaging", version = "26.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "pluggy" },
     { name = "pygments" },
     { name = "tomli", marker = "python_full_version < '3.11'" },
@@ -560,20 +578,41 @@ wheels = [
 name = "sbol2"
 version = "1.4.1"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.11'",
+]
 dependencies = [
-    { name = "deprecated", version = "1.3.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "deprecated", version = "3.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "lxml" },
-    { name = "packaging" },
-    { name = "python-dateutil" },
+    { name = "deprecated", version = "1.3.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "lxml", marker = "python_full_version < '3.11'" },
+    { name = "packaging", version = "26.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "python-dateutil", marker = "python_full_version < '3.11'" },
     { name = "rdflib", version = "6.3.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "rdflib", version = "7.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "requests" },
-    { name = "urllib3" },
+    { name = "requests", marker = "python_full_version < '3.11'" },
+    { name = "urllib3", marker = "python_full_version < '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/11/33/ff71da4c107897dc6e9a11557afe2ff3e391bc578ae4606ad7b9f8237ddf/sbol2-1.4.1.tar.gz", hash = "sha256:e43725df270718489c75392d00ac633165ed87f2f33898105649a6bea122c035", size = 10581853 }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ab/09/ee6ebdba66f54847c9ef116bc101b7723e1b6a821f7c617f6059771014d4/sbol2-1.4.1-py3-none-any.whl", hash = "sha256:73ae876a47ae8d8991681e4f871391b7f3ff5bfec9ec35a9ab097b7beae2d684", size = 8487937 },
+]
+
+[[package]]
+name = "sbol2"
+version = "1.5"
+source = { git = "https://github.com/SynBioDex/pySBOL2.git?rev=b5083bb98690064c183149bbcecb6181ebec2760#b5083bb98690064c183149bbcecb6181ebec2760" }
+resolution-markers = [
+    "python_full_version >= '3.14'",
+    "python_full_version >= '3.12' and python_full_version < '3.14'",
+    "python_full_version == '3.11.*'",
+]
+dependencies = [
+    { name = "deprecated", version = "1.3.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
+    { name = "deprecated", version = "3.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "lxml", marker = "python_full_version >= '3.11'" },
+    { name = "packaging", version = "26.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "python-dateutil", marker = "python_full_version >= '3.11'" },
+    { name = "rdflib", version = "7.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "requests", marker = "python_full_version >= '3.11'" },
+    { name = "urllib3", marker = "python_full_version >= '3.11'" },
 ]
 
 [[package]]
@@ -590,7 +629,8 @@ name = "synbio-buildcompiler"
 version = "0.0.1a1"
 source = { editable = "." }
 dependencies = [
-    { name = "sbol2" },
+    { name = "sbol2", version = "1.4.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "sbol2", version = "1.5", source = { git = "https://github.com/SynBioDex/pySBOL2.git?rev=b5083bb98690064c183149bbcecb6181ebec2760#b5083bb98690064c183149bbcecb6181ebec2760" }, marker = "python_full_version >= '3.11'" },
 ]
 
 [package.optional-dependencies]
@@ -607,7 +647,8 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=7,<9" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=7,<9" },
     { name = "ruff", marker = "extra == 'dev'", specifier = "==0.16.8" },
-    { name = "sbol2", specifier = ">=1.4.1,<2" },
+    { name = "sbol2", marker = "python_full_version < '3.11'", specifier = ">=1.4.1,<2" },
+    { name = "sbol2", marker = "python_full_version >= '3.11'", git = "https://github.com/SynBioDex/pySBOL2.git?rev=b5083bb98690064c183149bbcecb6181ebec2760" },
 ]
 provides-extras = ["test", "dev"]
 

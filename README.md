@@ -14,7 +14,7 @@ A kit match identifies a definition, its recorded implementations, and any direc
 
 ## Try it with the archived fixtures
 
-Install with `python -m pip install -e '.[dev]'`. From the repository root, run this example in Python:
+Install with `uv sync --locked --extra dev`. From the repository root, run this example in Python:
 
 ```python
 from pathlib import Path
@@ -54,7 +54,7 @@ In a process trace, a module record lists its referenced module definition URIs 
 
 Run the offline checks with `python -m pytest -q`, `ruff check src tests`, and `ruff format --check src tests`.
 
-VS Code and Pyright use the strict configuration in `pyproject.toml`. Run the same type check from the repository root with `uvx pyright --pythonpath .venv/bin/python`. The stub in `typings/sbol2` describes the subset of pySBOL2 1.4.1 used here, including properties that pySBOL2 unwraps dynamically at runtime. Check it when upgrading pySBOL2.
+On Python 3.11 and newer, uv installs the pinned pySBOL2 commit with inline type annotations. Python 3.10 uses the PyPI release for runtime compatibility. To check types from the repository root with a Python 3.11 or newer environment, run `uvx pyright --pythonpath .venv/bin/python`.
 
 ## Git history
 
