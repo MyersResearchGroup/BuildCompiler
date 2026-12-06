@@ -54,6 +54,8 @@ In a process trace, a module record lists its referenced module definition URIs 
 
 Run the offline checks with `python -m pytest -q`, `ruff check src tests`, and `ruff format --check src tests`.
 
+VS Code and Pyright use the strict configuration in `pyproject.toml`. Run the same type check from the repository root with `uvx pyright --pythonpath .venv/bin/python`. The stub in `typings/sbol2` describes the subset of pySBOL2 1.4.1 used here, including properties that pySBOL2 unwraps dynamically at runtime. Check it when upgrading pySBOL2.
+
 ## Git history
 
 - `3f5d1f2` merged Ryan Greer’s ordered abstract and combinatorial design translator in November 2025.

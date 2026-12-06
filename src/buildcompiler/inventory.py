@@ -10,7 +10,7 @@ from .sbol import index_top_levels, sorted_uris
 
 
 class KitDefinition(TypedDict):
-    display_id: str
+    display_id: str | None
     name: str | None
     types: list[str]
     roles: list[str]

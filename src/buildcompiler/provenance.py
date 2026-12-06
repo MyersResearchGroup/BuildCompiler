@@ -24,7 +24,7 @@ class Association(TypedDict):
 
 
 class Participation(TypedDict):
-    participant: str
+    participant: str | None
     definition: str | None
     roles: list[str]
 
@@ -37,7 +37,7 @@ class Interaction(TypedDict):
 
 class _Lineage(TypedDict):
     kind: str
-    display_id: str
+    display_id: str | None
     generated_by: list[str]
     derived_from: list[str]
 
@@ -71,7 +71,9 @@ def _interactions(module: sbol2.ModuleDefinition) -> list[Interaction]:
             "participations": [
                 {
                     "participant": item.participant,
-                    "definition": participants.get(item.participant),
+                    "definition": participants.get(item.participant)
+                    if item.participant is not None
+                    else None,
                     "roles": sorted_uris(item.roles),
                 }
                 for item in sorted(
@@ -83,13 +85,18 @@ def _interactions(module: sbol2.ModuleDefinition) -> list[Interaction]:
     ]
 
 
-def _read_record(obj: sbol2.TopLevel, outputs: list[str]) -> ProcessRecord:
+def _read_record(obj: sbol2.SBOLObject, outputs: list[str]) -> ProcessRecord:
     record: ProcessRecord = {
         "kind": type(obj).__name__,
-        "display_id": obj.displayId,
-        "generated_by": sorted_uris(obj.wasGeneratedBy),
-        "derived_from": sorted_uris(obj.wasDerivedFrom),
+        "display_id": None,
+        "generated_by": [],
+        "derived_from": [],
     }
+    if not isinstance(obj, sbol2.Identified):
+        return record
+    record["display_id"] = obj.displayId
+    record["generated_by"] = sorted_uris(obj.wasGeneratedBy)
+    record["derived_from"] = sorted_uris(obj.wasDerivedFrom)
     if isinstance(obj, sbol2.Implementation):
         record["built"] = obj.built or None
     elif isinstance(obj, sbol2.Activity):
@@ -152,8 +159,9 @@ def trace_process(
     for uri, obj in sorted(objects.items()):
         if isinstance(obj, sbol2.Implementation) and obj.built:
             implementations[obj.built].append(uri)
-        for activity in obj.wasGeneratedBy:
-            outputs[activity].append(uri)
+        if isinstance(obj, sbol2.Identified):
+            for activity in obj.wasGeneratedBy:
+                outputs[activity].append(uri)
 
     records: dict[str, ProcessRecord] = {}
     unresolved: set[str] = set()

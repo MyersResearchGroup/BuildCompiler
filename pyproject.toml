@@ -48,3 +48,9 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.10"
+stubPath = "typings"
+typeCheckingMode = "strict"

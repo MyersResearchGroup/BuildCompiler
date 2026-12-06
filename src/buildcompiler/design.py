@@ -18,11 +18,11 @@ class ComponentOccurrence(TypedDict):
 
 
 class DesignDefinition(TypedDict):
-    display_id: str
+    display_id: str | None
     roles: list[str]
     order: ComponentOrder
     components: list[ComponentOccurrence]
-    precedes: list[list[str]]
+    precedes: list[list[str | None]]
 
 
 class VariableComponent(TypedDict):
@@ -63,23 +63,26 @@ def extract_toplevel_definition(doc: sbol2.Document) -> sbol2.ComponentDefinitio
 
 
 def _component_order(
-    components: dict[str, sbol2.Component], precedes: list[tuple[str, str]]
+    components: dict[str, sbol2.Component],
+    precedes: list[tuple[str | None, str | None]],
 ) -> tuple[ComponentOrder, list[str]]:
     by_identity = sorted(components)
-    if any(
-        before not in components or after not in components
-        for before, after in precedes
-    ):
-        return "unresolved", by_identity
-    order = TopologicalSorter({uri: () for uri in components})
+    order: TopologicalSorter[str] = TopologicalSorter({uri: () for uri in components})
     for before, after in precedes:
+        if (
+            before is None
+            or after is None
+            or before not in components
+            or after not in components
+        ):
+            return "unresolved", by_identity
         order.add(after, before)
     try:
         order.prepare()
     except CycleError:
         return "cyclic", by_identity
 
-    ordered = []
+    ordered: list[str] = []
     while order.is_active():
         ready = order.get_ready()
         if len(ready) != 1:
@@ -97,7 +100,8 @@ def _read_definition(definition: sbol2.ComponentDefinition) -> DesignDefinition:
             (constraint.subject, constraint.object)
             for constraint in definition.sequenceConstraints
             if constraint.restriction == sbol2.SBOL_RESTRICTION_PRECEDES
-        }
+        },
+        key=lambda edge: (edge[0] or "", edge[1] or ""),
     )
     order, identities = _component_order(components, precedes)
     return {
@@ -185,6 +189,7 @@ def reconstruct_design(
             uri: _read_derivation(obj)
             for uri, obj in sorted(objects.items())
             if isinstance(obj, sbol2.CombinatorialDerivation)
+            and obj.masterTemplate is not None
             and obj.masterTemplate in definitions
         }
 

@@ -4,19 +4,19 @@ from pathlib import Path
 import pytest
 import sbol2
 
-from buildcompiler import index_collections, reconstruct_design, trace_process
+from buildcompiler import KitIndex, index_collections, reconstruct_design, trace_process
 
 FIXTURES = Path(__file__).parent / "test_files"
 
 
-def load(filename):
+def load(filename: str) -> sbol2.Document:
     document = sbol2.Document()
     document.read(FIXTURES / filename)
     return document
 
 
 @pytest.fixture(scope="module")
-def kit():
+def kit() -> KitIndex:
     return index_collections(
         load("CIDARMoCloParts_collection.xml"),
         load("CIDARMoCloPlasmidsKit_collection.xml"),
@@ -24,12 +24,13 @@ def kit():
     )
 
 
-def test_kit_joins_exports_by_identity(kit):
+def test_kit_joins_exports_by_identity(kit: KitIndex):
     assert len(kit["collections"]) == 3
     assert len(kit["definitions"]) == 109
     assert len(kit["implementations"]) == 35
     assert kit["unresolved"] == []
     for identity, built in kit["implementations"].items():
+        assert built is not None
         assert identity in kit["definitions"][built]["implementations"]
     assert json.loads(json.dumps(kit)) == kit
 
@@ -61,14 +62,20 @@ def test_selected_collection_preserves_missing_members_and_excludes_other_kits()
         index_collections(first, second, collection_identities=[missing])
 
 
-def test_archived_design_reconstructs_order_and_kit_records(kit):
+def test_archived_design_reconstructs_order_and_kit_records(kit: KitIndex):
     document = load("moclo_parts_circuit.xml")
     before = document.writeString()
 
     result = reconstruct_design(document, kit=kit)
 
-    root = result["definitions"][result["design"]]
-    parts = [item["definition"] for item in root["components"]]
+    target = result["design"]
+    assert target is not None
+    root = result["definitions"][target]
+    parts: list[str] = []
+    for item in root["components"]:
+        definition = item["definition"]
+        assert definition is not None
+        parts.append(definition)
     assert [result["definitions"][uri]["display_id"] for uri in parts] == [
         "J23100",
         "B0034",
@@ -82,14 +89,16 @@ def test_archived_design_reconstructs_order_and_kit_records(kit):
     assert document.writeString() == before
 
 
-def test_nested_design_and_combinatorial_declarations(kit):
+def test_nested_design_and_combinatorial_declarations(kit: KitIndex):
     nested = reconstruct_design(load("ExampleLvl2_design.xml"))
-    root = nested["definitions"][nested["design"]]
+    target = nested["design"]
+    assert target is not None
+    root = nested["definitions"][target]
     assert len(root["components"]) == 2
-    assert all(
-        len(nested["definitions"][item["definition"]]["components"]) > 1
-        for item in root["components"]
-    )
+    for item in root["components"]:
+        definition = item["definition"]
+        assert definition is not None
+        assert len(nested["definitions"][definition]["components"]) > 1
 
     document = load("combinatorial_1.xml")
     derivation = next(iter(document.combinatorialderivations))
@@ -135,11 +144,20 @@ def test_design_preserves_repeated_occurrences_and_reports_unknown_order():
         == "cyclic"
     )
 
+    incomplete_edge = design.sequenceConstraints.create("incomplete")
+    incomplete_edge.object = first.identity
+    incomplete = reconstruct_design(document)["definitions"][design.identity]
+    assert incomplete["order"] == "unresolved"
+    assert [None, first.identity] in incomplete["precedes"]
+
 
 def test_trace_reads_historical_activity_and_legacy_module():
     document = load("transformation_activity_new.xml")
-    assembly, transformation = sorted(
-        document.activities, key=lambda obj: obj.displayId
+    assembly = next(
+        obj for obj in document.activities if obj.displayId == "assemble_composite_1"
+    )
+    transformation = next(
+        obj for obj in document.activities if obj.displayId == "transform_Ecoli_DH5a"
     )
     legacy = next(
         obj for obj in document.moduleDefinitions if obj.displayId == "assembly_plan"
@@ -149,10 +167,13 @@ def test_trace_reads_historical_activity_and_legacy_module():
 
     records = result["records"]
     assert assembly.identity in records
-    assert len(records[transformation.identity]["usages"]) == 2
-    assert records[transformation.identity]["associations"][0]["plan"] in records
+    assert len(records[transformation.identity].get("usages", [])) == 2
+    associations = records[transformation.identity].get("associations", [])
+    assert len(associations) == 1
+    plan = associations[0]["plan"]
+    assert plan is not None and plan in records
     assert legacy.identity in records
-    assert len(records[legacy.identity]["interactions"]) == 6
+    assert len(records[legacy.identity].get("interactions", [])) == 6
     assert result["unresolved"]
     assert json.loads(json.dumps(result)) == result
 
@@ -184,8 +205,10 @@ def test_trace_follows_shared_input_without_importing_other_histories():
     assert result["records"][product_impl.identity]["generated_by"] == [
         activity.identity
     ]
-    assert result["records"][activity.identity]["outputs"] == [product_impl.identity]
-    assert result["records"][input_impl.identity]["built"] == input_def.identity
+    assert result["records"][activity.identity].get("outputs") == [
+        product_impl.identity
+    ]
+    assert result["records"][input_impl.identity].get("built") == input_def.identity
     assert other_impl.identity not in result["records"]
     assert result["unresolved"] == [missing]
 
@@ -202,8 +225,8 @@ def test_trace_keeps_links_to_nested_modules():
 
     trace = trace_process(document, parent.identity)
 
-    assert trace["records"][parent.identity]["modules"] == sorted(
+    assert trace["records"][parent.identity].get("modules") == sorted(
         [child.identity, missing]
     )
-    assert trace["records"][child.identity]["modules"] == []
+    assert trace["records"][child.identity].get("modules") == []
     assert trace["unresolved"] == [missing]
