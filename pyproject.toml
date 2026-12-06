@@ -1,14 +1,15 @@
 [build-system]
-requires = ["setuptools>=40.8.0", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "synbio-buildcompiler"
 version = "0.0.1a1"
-description = "BuildCompiler is an open-source tool that bridges the Design and Build stages of the Synthetic Biology DBTL cycle"
+description = "Inspect SBOL 2 part kits, abstract designs, and recorded build provenance"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
 keywords = ["SBOL", "genetic", "automation", "build", "synthetic biology"]
 authors = [
   { name="Gonzalo Vidal", email="gonzalo.vidalpena@colorado.edu" },
@@ -22,42 +23,16 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
 
-dependencies = [
-    "sbol2",
-    "biopython", 
-    "pydna"
-]
+dependencies = ["sbol2>=1.4.1,<2"]
 
 [project.optional-dependencies]
-test = [
-  "pytest>=7,<9",
-  "pytest-cov[all]"
-]
-dev = [
-  "pytest>=7,<9",
-  "pytest-cov[all]",
-  "ruff==0.16.8",
-  "build>=1.2",
-  "twine>=5.0",
-]
-automation = [
-  "opentrons==8.8.2 ; python_version == '3.10'",
-  "opentrons-shared-data==8.8.2",
-  "xlsxwriter>=3.2.5",
-  "SBOLInventory @ git+https://github.com/DRAGGON-Lab/SBOLInventory.git ; python_version >= '3.10'",
-]
-notebook = [
-  "jupyterlab>=4,<5",
-  "nbclient>=0.10,<1",
-  "nbformat>=5,<6",
-  "ipykernel>=6,<8",
-]
+test = ["pytest>=7,<9"]
+dev = ["pytest>=7,<9", "ruff==0.16.8"]
 
 [project.urls]
 "Homepage" = "https://github.com/MyersResearchGroup/BuildCompiler"
@@ -71,35 +46,5 @@ include-package-data = true
 [tool.setuptools.packages.find]
 where = ["src"]
 
-[dependency-groups]
-dev = [
-    "ruff==0.16.8",
-]
-
-[tool.ruff]
-required-version = "==0.16.8"
-
-[tool.ruff.lint.flake8-bugbear]
-# These frozen dataclasses contain immutable values and are safe shared defaults.
-extend-immutable-calls = [
-  "buildcompiler.protocols.AssemblyConfig",
-  "buildcompiler.protocols.OpentronsAssemblyProfile",
-  "buildcompiler.protocols.OpentronsPlatingProfile",
-  "buildcompiler.protocols.OpentronsTransformationProfile",
-  "buildcompiler.protocols.PlatingConfig",
-  "buildcompiler.protocols.TransformationConfig",
-  "buildcompiler.protocols.methods.assembly.AssemblyConfig",
-  "buildcompiler.protocols.methods.plating.PlatingConfig",
-  "buildcompiler.protocols.methods.transformation.TransformationConfig",
-  "buildcompiler.protocols.models.TemperatureProgram",
-  "buildcompiler.protocols.models.TemperatureStep",
-]
-
-
 [tool.pytest.ini_options]
-markers = [
-  "automation: optional/manual automation tests",
-  "notebook: executable notebook smoke tests",
-  "synbiohub: tests requiring network/SynBioHub credentials",
-  "legacy: old API or legacy behavior tests not part of required CI",
-]
+testpaths = ["tests"]
