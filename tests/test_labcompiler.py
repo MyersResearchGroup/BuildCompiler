@@ -8,11 +8,11 @@ from lab.experiments.cloning.types import Assembly as LabAssembly
 from lab.labware import PLATE_96, ContainerSpec
 from pytest import MonkeyPatch, raises
 
-from buildcompiler.catalog import PartKit
-from buildcompiler.compile import PlannedProtocol, compile_protocols
-from buildcompiler.design import Circuit, Part, Plasmid, TranscriptionUnit
-from buildcompiler.inventory import Inventory
-from buildcompiler.planner import BuildPlanner
+from buildplanner.catalog import PartKit
+from buildplanner.compile import PlannedProtocol, compile_protocols
+from buildplanner.design import Circuit, Part, Plasmid, TranscriptionUnit
+from buildplanner.inventory import Inventory
+from buildplanner.planner import BuildPlanner
 
 
 def test_compiles_each_protocol_with_its_deck(
@@ -38,8 +38,8 @@ def test_compiles_each_protocol_with_its_deck(
         calls.append((protocol, deck, liquid_handler, to))
         return protocol
 
-    monkeypatch.setattr("buildcompiler.compile.compile_protocol", compile_protocol)
-    monkeypatch.setenv("LAB_HOME", "/tmp/buildcompiler-lab")
+    monkeypatch.setattr("buildplanner.compile.compile_protocol", compile_protocol)
+    monkeypatch.setenv("LAB_HOME", "/tmp/buildplanner-lab")
 
     assert compile_protocols(entries, LiquidHandler.OT2) == (record, review)
     assert calls == [
@@ -47,13 +47,13 @@ def test_compiles_each_protocol_with_its_deck(
             record,
             incoming,
             LiquidHandler.OT2,
-            Path("/tmp/buildcompiler-lab/Record incoming inventory/OT-2"),
+            Path("/tmp/buildplanner-lab/Record incoming inventory/OT-2"),
         ),
         (
             review,
             checked,
             LiquidHandler.OT2,
-            Path("/tmp/buildcompiler-lab/Check inventory records/OT-2"),
+            Path("/tmp/buildplanner-lab/Check inventory records/OT-2"),
         ),
     ]
 
@@ -77,8 +77,8 @@ def test_build_plan_lowers_a_thermal_deck_for_star_without_changing_ot2(
         calls.append((deck, liquid_handler, to))
         return protocol
 
-    monkeypatch.setattr("buildcompiler.compile.compile_protocol", compile_protocol)
-    monkeypatch.setenv("LAB_HOME", "/tmp/buildcompiler-lab")
+    monkeypatch.setattr("buildplanner.compile.compile_protocol", compile_protocol)
+    monkeypatch.setenv("LAB_HOME", "/tmp/buildplanner-lab")
 
     assert compile_protocols(entries, LiquidHandler.OT2, catalog=catalog) == (record,)
     assert compile_protocols(entries, LiquidHandler.STAR, catalog=catalog) == (record,)
@@ -86,11 +86,11 @@ def test_build_plan_lowers_a_thermal_deck_for_star_without_changing_ot2(
     star_deck, star_handler, star_directory = calls[1]
     assert ot2_handler is LiquidHandler.OT2 and ot2_deck is logical
     assert ot2_directory == Path(
-        "/tmp/buildcompiler-lab/BASIC/Level 1 assembly of GFP/OT-2"
+        "/tmp/buildplanner-lab/BASIC/Level 1 assembly of GFP/OT-2"
     )
     assert star_handler is LiquidHandler.STAR
     assert star_directory == Path(
-        "/tmp/buildcompiler-lab/BASIC/Level 1 assembly of GFP/Hamilton STAR (PyLabRobot)"
+        "/tmp/buildplanner-lab/BASIC/Level 1 assembly of GFP/Hamilton STAR (PyLabRobot)"
     )
     layout = star_deck.layout_for(LiquidHandler.STAR)
     assert layout is not None
@@ -111,14 +111,14 @@ def test_build_plan_compiles_a_manual_worksheet(monkeypatch: MonkeyPatch) -> Non
         calls.append((protocol, to))
         return protocol
 
-    monkeypatch.setattr("buildcompiler.compile.compile_protocol", compile_protocol)
-    monkeypatch.setenv("LAB_HOME", "/tmp/buildcompiler-lab")
+    monkeypatch.setattr("buildplanner.compile.compile_protocol", compile_protocol)
+    monkeypatch.setenv("LAB_HOME", "/tmp/buildplanner-lab")
 
     assert compile_protocols(entries, None, catalog=catalog) == (record,)
     assert calls == [
         (
             record,
-            Path("/tmp/buildcompiler-lab/BASIC/Level 1 assembly of GFP/Manual"),
+            Path("/tmp/buildplanner-lab/BASIC/Level 1 assembly of GFP/Manual"),
         )
     ]
 
@@ -147,7 +147,7 @@ def test_plan_compilation_reuses_material_uris_and_writes_distinct_bundles(
         assemblies.extend(entries)
         return build_assembly(entries, name=name)
 
-    monkeypatch.setattr("buildcompiler.compile.build_assembly", record_assembly)
+    monkeypatch.setattr("buildplanner.compile.build_assembly", record_assembly)
     monkeypatch.setenv("LAB_HOME", str(tmp_path))
 
     results = plan.compile(None)

@@ -6,17 +6,17 @@ from pathlib import Path
 import pytest
 import sbol3
 
-from buildcompiler.design import Circuit, Order, Plasmid
-from buildcompiler.kits import KitPreset
-from buildcompiler.sbol.index import CollectionIndex, index_collections
-from buildcompiler.sbol.provenance import (
+from buildplanner.design import Circuit, Order, Plasmid
+from buildplanner.kits import KitPreset
+from buildplanner.sbol.index import CollectionIndex, index_collections
+from buildplanner.sbol.provenance import (
     ActivityRecord,
     ComponentRecord,
     ImplementationRecord,
     trace_process,
 )
-from buildcompiler.sbol.reader import Reader
-from buildcompiler.sbol.walk import WalkNode
+from buildplanner.sbol.reader import Reader
+from buildplanner.sbol.walk import WalkNode
 
 FIXTURES = Path(__file__).parent / "test_files"
 

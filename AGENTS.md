@@ -1,6 +1,6 @@
 # Developer Guide for AI Agents
 
-BuildCompiler reads SBOL 3 records. Keep the three entry points independently testable with local documents.
+BuildPlanner reads SBOL 3 records. Keep the three entry points independently testable with local documents.
 
 - `index_collections` indexes kit membership, definitions, and implementation links. A `KitPreset` selects SBOL collections. `PartKit` holds catalog objects. `CollectionIndex.match_definitions` looks up identities in that index.
 - `Reader.read_design` reads design structure into the same part, unit, and circuit objects used for authoring.

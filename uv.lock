@@ -767,7 +767,7 @@ wheels = [
 ]
 
 [[package]]
-name = "synbio-buildcompiler"
+name = "synbio-buildplanner"
 version = "0.0.1a1"
 source = { editable = "." }
 dependencies = [

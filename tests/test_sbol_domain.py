@@ -5,11 +5,11 @@ import pytest
 import sbol3
 from rdflib import URIRef
 
-from buildcompiler import design, sbol
-from buildcompiler.catalog import PartKit
-from buildcompiler.kits.moclo import SBOL_PRESET, load_catalog
-from buildcompiler.sbol.reader import toplevel_component
-from buildcompiler.sbol.walk import WalkNode
+from buildplanner import design, sbol
+from buildplanner.catalog import PartKit
+from buildplanner.kits.moclo import SBOL_PRESET, load_catalog
+from buildplanner.sbol.reader import toplevel_component
+from buildplanner.sbol.walk import WalkNode
 
 FIXTURES = Path(__file__).parent / "test_files"
 EXAMPLE = "https://example.org/domain"
