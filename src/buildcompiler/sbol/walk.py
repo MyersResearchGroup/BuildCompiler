@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from typing import Literal
 
-from ..design import DesignComponent, Feature, features_of
+from ..catalog import target_key
+from ..design import DesignComponent, Feature
 
 Resolution = Literal["resolved", "missing_reference", "unresolved", "cycle"]
 
@@ -19,51 +20,45 @@ class WalkNode:
         *,
         parent: WalkNode | None = None,
         feature: Feature | None = None,
+        resolve: Callable[[str], DesignComponent | None] | None = None,
     ) -> None:
         self.node = node
         self.parent = parent
         self.feature = feature
+        self.resolve = resolve
 
     @property
     def definition(self) -> DesignComponent | None:
-        if self.resolution == "cycle":
-            ref = self.feature.ref if self.feature is not None else None
-            ancestor: WalkNode | None = self.parent
-            while ancestor is not None:
-                if ancestor.node is not None and ancestor.node.identity == ref:
-                    return ancestor.node
-                ancestor = ancestor.parent
-            return None
-        if self.resolution != "resolved":
-            return None
-        return self.node
+        ancestor = self.cyclic_ancestor()
+        return ancestor.node if ancestor is not None else self.node
 
     @property
     def definition_uri(self) -> str | None:
-        if self.resolution == "missing_reference":
-            return None
-        if self.resolution == "cycle":
-            return self.feature.ref if self.feature is not None else None
-        if self.resolution == "unresolved":
-            return self.feature.ref if self.feature is not None else None
-        if self.node is None:
-            return None
-        return self.node.identity
+        if self.feature is not None:
+            key = target_key(self.feature, {})
+            if isinstance(key, str):
+                return key
+        return self.node.identity if self.node is not None else None
+
+    def cyclic_ancestor(self) -> WalkNode | None:
+        uri = self.definition_uri
+        ancestor = self.parent
+        while ancestor is not None:
+            if ancestor.node is not None and (
+                ancestor.node is self.node
+                or (uri is not None and ancestor.node.identity == uri)
+            ):
+                return ancestor
+            ancestor = ancestor.parent
+        return None
 
     @property
     def resolution(self) -> Resolution:
-        if self.feature is None:
-            return "resolved" if self.node is not None else "missing_reference"
-        identity = self.node.identity if self.node is not None else self.feature.ref
-        if identity is not None:
-            ancestor = self.parent
-            while ancestor is not None:
-                if ancestor.node is not None and ancestor.node.identity == identity:
-                    return "cycle"
-                ancestor = ancestor.parent
+        if self.cyclic_ancestor() is not None:
+            return "cycle"
         if self.node is not None:
             return "resolved"
-        if self.feature.ref is None:
+        if self.definition_uri is None:
             return "missing_reference"
         return "unresolved"
 
@@ -91,10 +86,15 @@ class WalkNode:
         """Direct child features in recorded order. A cycle has no children."""
         if self.resolution == "cycle" or self.node is None:
             return ()
-        return tuple(
-            WalkNode(feature.part, parent=self, feature=feature)
-            for feature in features_of(self.node)
-        )
+        children: list[WalkNode] = []
+        for feature in self.node.features:
+            child = feature.part
+            if child is None and feature.ref is not None and self.resolve is not None:
+                child = self.resolve(feature.ref)
+            children.append(
+                WalkNode(child, parent=self, feature=feature, resolve=self.resolve)
+            )
+        return tuple(children)
 
     def walk(self) -> Iterator[WalkNode]:
         """Yield this node and its descendants in preorder."""

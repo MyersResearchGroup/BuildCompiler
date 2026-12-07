@@ -60,6 +60,8 @@ on_hand = Inventory(
 
 `plan.compile` writes one bundle per assembly. `LiquidHandler.OT2` writes an Opentrons program. `LiquidHandler.STAR` places the same reagents and products on carriers and hands the thermal steps to an external device. `None` writes the manual worksheet. Each bundle is written under `~/.lab/<kit>/<protocol>/<target>/`. A robot bundle includes `protocol.py`. The manual bundle includes `protocol.html`. A holding of the circuit yields a plan with no assemblies. SBOL 3 import and export are `buildcompiler.sbol.Reader` and `buildcompiler.sbol.Writer`.
 
+When protocol names collide within a compilation, the bundle directories get distinct suffixes. To compile prebuilt protocols with their assigned decks, pass `PlannedProtocol` entries to `buildcompiler.compile.compile_protocols(entries, robot)`. Use `Reader.walk(uri)` to follow a design across its input documents. To re-export imported locations, pass `bindings=reader.bindings` when constructing the writer.
+
 Python 3.11 or 3.12. The OT-2 program needs the Opentrons extra. The Hamilton program needs the STAR extra.
 
 ```sh

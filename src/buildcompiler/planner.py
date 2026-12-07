@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
 
 from lab.compiler import Compilation
@@ -84,7 +84,16 @@ class Plan:
     objective: DesignComponent
     catalog: PartKit | None
     assemblies: tuple[Assembly, ...] = ()
-    protocols: tuple[PlannedProtocol, ...] = ()
+    identities: Mapping[DesignComponent, str] = field(
+        default_factory=dict[DesignComponent, str], kw_only=True, repr=False
+    )
+
+    def __post_init__(self) -> None:
+        aliases: dict[DesignComponent, str] = {}
+        if self.catalog is not None:
+            aliases.update(self.catalog.identities)
+        aliases.update(self.identities)
+        object.__setattr__(self, "identities", aliases)
 
     def at(self, level: int) -> tuple[Assembly, ...]:
         return tuple(item for item in self.assemblies if item.level == level)
@@ -230,7 +239,7 @@ class BuildPlanner:
         if issues:
             raise PlanError(tuple(issues))
         ordered = sorted(assemblies.values(), key=lambda assembly: assembly.level)
-        return Plan(objective, catalog, tuple(ordered))
+        return Plan(objective, catalog, tuple(ordered), identities=identities)
 
     @staticmethod
     def supply(

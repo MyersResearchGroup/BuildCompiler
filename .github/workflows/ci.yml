@@ -17,19 +17,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - uses: actions/checkout@v4
-        with:
-          repository: SynBioDex/pySBOL3
-          ref: 08c83828c031405240493f8e563f80dfeb896ebb
-          path: .ci-pysbol3
-          persist-credentials: false
       - uses: astral-sh/setup-uv@v6
       - name: Install package
         run: uv sync --locked --extra dev
-      - name: Install corrected pySBOL3
-        run: |
-          git -C .ci-pysbol3 apply "$GITHUB_WORKSPACE/patches/pySBOL3.patch"
-          uv pip install --no-deps .ci-pysbol3
       - name: Check source
         run: |
           uv run --no-sync ruff check src tests

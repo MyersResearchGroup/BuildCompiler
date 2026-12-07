@@ -37,10 +37,21 @@ dependencies = [
 test = ["pytest>=7,<9"]
 dev = ["pytest>=7,<9", "ruff==0.16.8"]
 
+[dependency-groups]
+conversion = ["sbol-utilities"]
+
 [project.urls]
 "Homepage" = "https://github.com/MyersResearchGroup/BuildCompiler"
 "Bug Tracker" = "https://github.com/MyersResearchGroup/BuildCompiler/issues"
 "Source" = "https://github.com/MyersResearchGroup/BuildCompiler"
+
+[tool.uv]
+# LabCompiler 0.3.0 pins the PyPI release. Use the typed pySBOL3 build for both packages.
+override-dependencies = ["sbol3==1.3.0"]
+
+[tool.uv.sources]
+sbol-utilities = { git = "https://github.com/SynBioDex/SBOL-utilities.git", rev = "fd19a6a5a3f1683887af5d39cf3fc96769468e57" }
+sbol3 = { git = "https://github.com/SynBioDex/pySBOL3.git", rev = "ccc8444040cfbd00655cf178d347165c79802ff2" }
 
 [tool.setuptools]
 package-dir = {"" = "src"}

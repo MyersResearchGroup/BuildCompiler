@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import os
-import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from decimal import Decimal
+from itertools import count
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -29,10 +30,11 @@ from lab.deck import (
 )
 from lab.equipment import CarrierModel, LabwareModel, LiquidHandler, TipRackModel
 from lab.experiments.cloning import BSAI, assembly_deck, build_assembly
+from lab.experiments.cloning.addresses import uri_name
 from lab.experiments.cloning.types import Assembly as LabAssembly
 from lab.labware import ContainerSpec, LabwareKind, LabwareSpec
 
-from .catalog import PartKit
+from .catalog import ComponentKey, PartKit, component_key
 from .design import DesignComponent
 
 if TYPE_CHECKING:
@@ -65,19 +67,24 @@ class PlannedProtocol:
 
 
 def compile_plan(plan: Plan, robot: LiquidHandler | None) -> tuple[Compilation, ...]:
-    """Write one bundle for each assembly, or for protocols already on the plan."""
-    entries = plan.protocols or tuple(
-        _protocol(assembly, plan.catalog) for assembly in plan.assemblies
+    """Lower the plan and write one bundle for each assembly."""
+    aliases = plan.identities
+    materials = plan_materials(plan, aliases)
+    entries = tuple(
+        assembly_protocol(assembly, aliases, materials) for assembly in plan.assemblies
     )
-    return _compile_entries(entries, plan.catalog, robot)
+    return compile_protocols(entries, robot, catalog=plan.catalog)
 
 
-def _protocol(assembly: Assembly, catalog: PartKit | None) -> PlannedProtocol:
-    product, backbone, parts = _materials(assembly, catalog)
+def assembly_protocol(
+    assembly: Assembly,
+    aliases: Mapping[DesignComponent, str],
+    materials: Mapping[ComponentKey, sbol3.Component],
+) -> PlannedProtocol:
     lab_assembly = LabAssembly(
-        product=product,
-        backbone=backbone,
-        parts=parts,
+        product=materials[component_key(assembly.product, aliases)],
+        backbone=materials[component_key(assembly.backbone, aliases)],
+        parts=tuple(materials[component_key(part, aliases)] for part in assembly.parts),
         restriction_enzyme=BSAI,
     )
     name = assembly.product.name or "component"
@@ -92,67 +99,48 @@ def _protocol(assembly: Assembly, catalog: PartKit | None) -> PlannedProtocol:
     )
 
 
-def _materials(
-    assembly: Assembly, catalog: PartKit | None
-) -> tuple[sbol3.Component, sbol3.Component, tuple[sbol3.Component, ...]]:
-    used: set[str] = set()
-    return (
-        _lab_component(assembly.product, catalog, used),
-        _lab_component(assembly.backbone, catalog, used),
-        tuple(_lab_component(part, catalog, used) for part in assembly.parts),
-    )
+def plan_materials(
+    plan: Plan, aliases: Mapping[DesignComponent, str]
+) -> dict[ComponentKey, sbol3.Component]:
+    """Assign one SBOL component per material for the full plan."""
+    nodes: dict[ComponentKey, DesignComponent] = {}
+    for assembly in plan.assemblies:
+        for node in (assembly.product, assembly.backbone, *assembly.parts):
+            nodes.setdefault(component_key(node, aliases), node)
+
+    reserved = {uri_name(key) for key in nodes if isinstance(key, str)}
+    numbers = count(1)
+    result: dict[ComponentKey, sbol3.Component] = {}
+    for key, node in nodes.items():
+        if isinstance(key, str):
+            identity = key
+        else:
+            label = f"material_{next(numbers)}"
+            while label in reserved:
+                label = f"material_{next(numbers)}"
+            identity = f"{_PLAN_NAMESPACE}/{label}"
+        result[key] = sbol3.Component(
+            identity,
+            node.types or (sbol3.SBO_DNA,),
+            roles=node.roles or None,
+            name=node.name,
+        )
+    return result
 
 
-def _lab_component(
-    node: DesignComponent, catalog: PartKit | None, used: set[str]
-) -> sbol3.Component:
-    identity = catalog.identities.get(node) if catalog is not None else None
-    if identity is None:
-        identity = node.identity
-    if identity is None or identity in used:
-        identity = _mint(node, used)
-    else:
-        used.add(identity)
-    return sbol3.Component(
-        identity,
-        node.types or (sbol3.SBO_DNA,),
-        roles=node.roles or None,
-        name=node.name,
-    )
-
-
-def _mint(node: DesignComponent, used: set[str]) -> str:
-    label = _slug(node.name)
-    identity = f"{_PLAN_NAMESPACE}/{label}"
-    suffix = 2
-    while identity in used:
-        identity = f"{_PLAN_NAMESPACE}/{label}_{suffix}"
-        suffix += 1
-    used.add(identity)
-    return identity
-
-
-def _slug(name: str | None) -> str:
-    label = re.sub(r"[^A-Za-z0-9_]+", "_", name or "").strip("_")
-    if not label or label[0].isdigit():
-        return f"component_{label}" if label else "component"
-    return label
-
-
-def _compile_entries(
+def compile_protocols(
     entries: tuple[PlannedProtocol, ...],
-    catalog: PartKit | None,
     robot: LiquidHandler | None,
+    *,
+    catalog: PartKit | None = None,
 ) -> tuple[Compilation, ...]:
+    """Write bundles for protocols that already have their decks assigned."""
+    names = bundle_names(entries)
     compilations: list[Compilation] = []
-    for entry in entries:
+    for entry, name in zip(entries, names, strict=True):
+        directory = _bundle_directory(catalog, name, robot)
         if robot is None:
-            compilations.append(
-                compile_protocol(
-                    entry.protocol,
-                    to=_bundle_directory(catalog, entry.protocol.name, None),
-                )
-            )
+            compilations.append(compile_protocol(entry.protocol, to=directory))
             continue
         if entry.deck is None:
             raise ValueError(f"{entry.protocol.name} has no deck.")
@@ -161,10 +149,28 @@ def _compile_entries(
                 entry.protocol,
                 deck=_deck_for(entry.deck, robot),
                 liquid_handler=robot,
-                to=_bundle_directory(catalog, entry.protocol.name, robot),
+                to=directory,
             )
         )
     return tuple(compilations)
+
+
+def bundle_names(entries: tuple[PlannedProtocol, ...]) -> tuple[str, ...]:
+    names = tuple(_segment(entry.protocol.name) for entry in entries)
+    reserved = {name.casefold() for name in names}
+    used: set[str] = set()
+    unique: list[str] = []
+    for name in names:
+        candidate = name
+        suffix = 2
+        if candidate.casefold() in used:
+            candidate = f"{name} ({suffix})"
+            while candidate.casefold() in used or candidate.casefold() in reserved:
+                suffix += 1
+                candidate = f"{name} ({suffix})"
+        used.add(candidate.casefold())
+        unique.append(candidate)
+    return tuple(unique)
 
 
 def _bundle_directory(

@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from .design import DesignComponent, Feature, Plasmid, features_of, is_component
+from .design import DesignComponent, Feature, Plasmid, is_component
 
 if TYPE_CHECKING:
     from .sbol.records import Binding, DomainObject
@@ -19,6 +19,17 @@ def component_key(
 ) -> ComponentKey:
     """Use the full SBOL URI when known, or the authored object itself."""
     return component.identity or identities.get(component) or component
+
+
+def target_key(
+    feature: Feature, identities: Mapping[DesignComponent, str]
+) -> ComponentKey | None:
+    """Identify the definition referenced by a placement."""
+    if feature.ref is not None:
+        return feature.ref
+    if feature.part is not None:
+        return component_key(feature.part, identities)
+    return None
 
 
 @dataclass(frozen=True, slots=True)
@@ -54,11 +65,15 @@ class PartKit:
         return tuple(item for item in self.components if isinstance(item, Plasmid))
 
     def containers(self, part: DesignComponent) -> tuple[DesignComponent, ...]:
-        """Members with a direct feature whose part is this object."""
+        """Members that directly reference this definition."""
+        expected = component_key(part, self.identities)
         return tuple(
             member
             for member in self.components
-            if any(feature.part is part for feature in features_of(member))
+            if any(
+                target_key(feature, self.identities) == expected
+                for feature in member.features
+            )
         )
 
     def plasmids_containing(self, part: DesignComponent) -> tuple[Plasmid, ...]:

@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from collections.abc import Collection, Iterable, Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from functools import partial
-from graphlib import CycleError, TopologicalSorter
-from typing import Literal
+from typing import cast
 
 import sbol3
 from rdflib import Namespace, URIRef
@@ -42,9 +41,6 @@ DomainObject = (
 )
 
 
-ComponentOrder = Literal["specified", "unspecified", "cyclic", "unresolved"]
-
-
 @dataclass(frozen=True, kw_only=True)
 class FeatureRecord:
     identity: str
@@ -57,6 +53,7 @@ class FeatureRecord:
 @dataclass(frozen=True, kw_only=True)
 class ComponentOccurrence(FeatureRecord):
     definition: str | None
+    source_location_uris: tuple[str, ...]
 
 
 def identity_of(obj: Identified) -> str:
@@ -142,7 +139,13 @@ def read_feature(feature: Feature, objects: Mapping[str, TopLevel]) -> FeatureRe
         else ()
     )
     create = (
-        partial(ComponentOccurrence, definition=definition_uri)
+        partial(
+            ComponentOccurrence,
+            definition=definition_uri,
+            source_location_uris=sorted_uris(
+                map(identity_of, cast(Iterable[Identified], feature.source_locations))
+            ),
+        )
         if isinstance(feature, sbol3.SubComponent)
         else FeatureRecord
     )
@@ -153,37 +156,6 @@ def read_feature(feature: Feature, objects: Mapping[str, TopLevel]) -> FeatureRe
         orientation=feature.orientation,
         location_uris=sorted_uris(map(identity_of, locations)),
     )
-
-
-def component_order(
-    components: Collection[str],
-    precedes: list[tuple[str | None, str | None]],
-) -> tuple[ComponentOrder, list[str]]:
-    by_identity = sorted(components)
-    order: TopologicalSorter[str] = TopologicalSorter({uri: () for uri in components})
-    for before, after in precedes:
-        if (
-            before is None
-            or after is None
-            or before not in components
-            or after not in components
-        ):
-            return "unresolved", by_identity
-        order.add(after, before)
-    try:
-        order.prepare()
-    except CycleError:
-        return "cyclic", by_identity
-
-    ordered: list[str] = []
-    while order.is_active():
-        ready = order.get_ready()
-        if len(ready) != 1:
-            return "unspecified", by_identity
-        uri = ready[0]
-        ordered.append(uri)
-        order.done(uri)
-    return "specified", ordered
 
 
 @dataclass(frozen=True, slots=True)

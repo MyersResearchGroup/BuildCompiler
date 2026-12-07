@@ -1,9 +1,8 @@
 """One design model for authoring and for SBOL import.
 
 A part is a role and a name. A transcription unit is an ordered series of
-parts. A circuit is an ordered series of transcription units. Identity, feature
-URIs, and order status are empty on objects built in Python and filled when a
-document is read.
+parts. A circuit is an ordered series of transcription units. A placement can also
+preserve a URI from an SBOL document.
 """
 
 from __future__ import annotations
@@ -11,7 +10,9 @@ from __future__ import annotations
 from collections.abc import Iterator
 from dataclasses import dataclass
 from enum import StrEnum
+from graphlib import CycleError, TopologicalSorter
 from itertools import pairwise
+from types import EllipsisType
 from typing import TypeAlias, TypeGuard
 
 _DNA = ("https://identifiers.org/SBO:0000251",)
@@ -80,6 +81,7 @@ class Annotation:
     locations: tuple[str, ...] = ()
 
 
+@dataclass(frozen=True, slots=True, eq=False, init=False)
 class Feature:
     """One position in a design.
 
@@ -94,16 +96,7 @@ class Feature:
     part: DesignComponent | None
     ref: str | None
     roles: tuple[str, ...]
-
-    __slots__ = (
-        "identity",
-        "locations",
-        "name",
-        "orientation",
-        "part",
-        "ref",
-        "roles",
-    )
+    source_locations: tuple[str, ...]
 
     def __init__(
         self,
@@ -116,8 +109,18 @@ class Feature:
         roles: tuple[str, ...] = (),
         locations: tuple[str, ...] = (),
         ref: str | None = None,
+        source_locations: tuple[str, ...] = (),
     ) -> None:
+        if part is not None and component is not None and part is not component:
+            raise ValueError("A feature must reference a single component")
         chosen = part if part is not None else component
+        if (
+            ref is not None
+            and chosen is not None
+            and chosen.identity is not None
+            and ref != chosen.identity
+        ):
+            raise ValueError(f"Feature reference {ref} differs from {chosen.identity}")
         object.__setattr__(self, "part", chosen)
         object.__setattr__(self, "identity", identity)
         object.__setattr__(self, "name", name)
@@ -125,15 +128,7 @@ class Feature:
         object.__setattr__(self, "roles", tuple(roles))
         object.__setattr__(self, "locations", tuple(locations))
         object.__setattr__(self, "ref", ref)
-
-    def __setattr__(self, name: str, value: object) -> None:
-        raise AttributeError(f"cannot assign to field {name!r}")
-
-    def __eq__(self, other: object) -> bool:
-        return self is other
-
-    def __hash__(self) -> int:
-        return id(self)
+        object.__setattr__(self, "source_locations", tuple(source_locations))
 
     @property
     def component(self) -> DesignComponent | None:
@@ -160,30 +155,196 @@ def _as_role(role: str) -> Role | str:
     return uri
 
 
-@dataclass(frozen=True, slots=True, eq=False)
-class Part:
-    """A part described by its role and name, before a catalog realizes it."""
+Endpoint: TypeAlias = Feature | Annotation | str | None
+Precedence: TypeAlias = tuple[tuple[Endpoint, Endpoint], ...]
 
-    name: str | None = None
-    role: Role | str | None = None
-    sequences: tuple[Sequence, ...] = ()
-    identity: str | None = None
-    display_id: str | None = None
-    types: tuple[str, ...] = ()
-    roles: tuple[str, ...] = ()
-    features: tuple[Feature, ...] = ()
-    annotations: tuple[Annotation, ...] = ()
-    order: Order = Order.SPECIFIED
-    precedes: tuple[tuple[str | None, str | None], ...] = ()
-    constraints: tuple[tuple[Feature, Feature], ...] | None = None
 
-    def __post_init__(self) -> None:
-        if self.role is not None and not self.roles:
-            object.__setattr__(self, "roles", (role_uri(self.role),))
-        elif self.role is None and len(self.roles) == 1:
-            object.__setattr__(self, "role", _as_role(self.roles[0]))
-        if self.role is not None and not self.types:
-            object.__setattr__(self, "types", _DNA)
+def order_features(
+    features: tuple[Feature, ...], precedence: Precedence | None
+) -> tuple[Order, tuple[Feature, ...]]:
+    """Determine whether the recorded edges give a unique order."""
+    if precedence is None:
+        return Order.UNSPECIFIED, features
+    if not precedence:
+        status = Order.SPECIFIED if len(features) < 2 else Order.UNSPECIFIED
+        return status, features
+    members = set(features)
+    graph: TopologicalSorter[Feature] = TopologicalSorter(
+        {feature: () for feature in features}
+    )
+    for before, after in precedence:
+        if isinstance(before, Annotation) or isinstance(after, Annotation):
+            continue
+        if (
+            not isinstance(before, Feature)
+            or not isinstance(after, Feature)
+            or before not in members
+            or after not in members
+        ):
+            return Order.UNRESOLVED, features
+        graph.add(after, before)
+    try:
+        graph.prepare()
+    except CycleError:
+        return Order.CYCLIC, features
+
+    ordered: list[Feature] = []
+    while graph.is_active():
+        ready = graph.get_ready()
+        if len(ready) != 1:
+            return Order.UNSPECIFIED, features
+        feature = ready[0]
+        ordered.append(feature)
+        graph.done(feature)
+    return Order.SPECIFIED, tuple(ordered)
+
+
+def resolve_endpoint(
+    endpoint: Endpoint, features: dict[str, Feature | Annotation]
+) -> Endpoint:
+    return features.get(endpoint, endpoint) if isinstance(endpoint, str) else endpoint
+
+
+def endpoint_uri(endpoint: Endpoint) -> str | None:
+    return (
+        endpoint.identity if isinstance(endpoint, (Feature, Annotation)) else endpoint
+    )
+
+
+@dataclass(frozen=True, slots=True, eq=False, init=False)
+class Component:
+    """Common definition data and the precedence declared for its placements."""
+
+    name: str | None
+    types: tuple[str, ...]
+    roles: tuple[str, ...]
+    features: tuple[Feature, ...]
+    annotations: tuple[Annotation, ...]
+    sequences: tuple[Sequence, ...]
+    identity: str | None
+    display_id: str | None
+    precedence: Precedence | None
+
+    def __init__(
+        self,
+        name: str | None = None,
+        types: tuple[str, ...] = (),
+        roles: tuple[str, ...] = (),
+        features: tuple[Feature, ...] = (),
+        annotations: tuple[Annotation, ...] = (),
+        sequences: tuple[Sequence, ...] = (),
+        identity: str | None = None,
+        display_id: str | None = None,
+        order: Order = Order.SPECIFIED,
+        precedes: tuple[tuple[str | None, str | None], ...] = (),
+        constraints: tuple[tuple[Feature, Feature], ...] | None = None,
+        *,
+        precedence: Precedence | None | EllipsisType = ...,
+    ) -> None:
+        if precedence is ...:
+            edges: Precedence | None = None
+            if precedes:
+                edges = precedes
+            elif constraints is not None:
+                edges = constraints
+            elif order is Order.SPECIFIED:
+                edges = tuple(pairwise(features))
+        else:
+            edges = precedence
+        if edges is not None:
+            by_uri: dict[str, Feature | Annotation] = {
+                feature.identity: feature
+                for feature in (*features, *annotations)
+                if feature.identity is not None
+            }
+            edges = tuple(
+                (resolve_endpoint(before, by_uri), resolve_endpoint(after, by_uri))
+                for before, after in edges
+            )
+        _, ordered = order_features(features, edges)
+        object.__setattr__(self, "name", name)
+        object.__setattr__(self, "types", types)
+        object.__setattr__(self, "roles", roles)
+        object.__setattr__(self, "features", ordered)
+        object.__setattr__(self, "annotations", annotations)
+        object.__setattr__(self, "sequences", sequences)
+        object.__setattr__(self, "identity", identity)
+        object.__setattr__(self, "display_id", display_id)
+        object.__setattr__(self, "precedence", edges)
+
+    @property
+    def order(self) -> Order:
+        return order_features(self.features, self.precedence)[0]
+
+    @property
+    def precedes(self) -> tuple[tuple[str | None, str | None], ...]:
+        return tuple(
+            (endpoint_uri(before), endpoint_uri(after))
+            for before, after in self.precedence or ()
+        )
+
+    @property
+    def constraints(self) -> tuple[tuple[Feature, Feature], ...] | None:
+        if self.precedence is None:
+            return None
+        members = set(self.features)
+        return tuple(
+            (before, after)
+            for before, after in self.precedence
+            if isinstance(before, Feature)
+            and isinstance(after, Feature)
+            and before in members
+            and after in members
+        )
+
+
+@dataclass(frozen=True, slots=True, eq=False, init=False)
+class Part(Component):
+    """A part described by its roles and name, before a catalog realizes it."""
+
+    def __init__(
+        self,
+        name: str | None = None,
+        role: Role | str | None = None,
+        sequences: tuple[Sequence, ...] = (),
+        identity: str | None = None,
+        display_id: str | None = None,
+        types: tuple[str, ...] = (),
+        roles: tuple[str, ...] = (),
+        features: tuple[Feature, ...] = (),
+        annotations: tuple[Annotation, ...] = (),
+        order: Order = Order.SPECIFIED,
+        precedes: tuple[tuple[str | None, str | None], ...] = (),
+        constraints: tuple[tuple[Feature, Feature], ...] | None = None,
+        *,
+        precedence: Precedence | None | EllipsisType = ...,
+    ) -> None:
+        if role is not None:
+            uri = role_uri(role)
+            if roles and uri not in map(role_uri, roles):
+                raise ValueError("role must agree with roles")
+            roles = roles or (uri,)
+        if (role is not None or len(roles) == 1) and not types:
+            types = _DNA
+        Component.__init__(
+            self,
+            name,
+            types,
+            roles,
+            features,
+            annotations,
+            sequences,
+            identity,
+            display_id,
+            order,
+            precedes,
+            constraints,
+            precedence=precedence,
+        )
+
+    @property
+    def role(self) -> Role | str | None:
+        return _as_role(self.roles[0]) if len(self.roles) == 1 else None
 
     @classmethod
     def promoter(cls, name: str, *, sequence: str | Sequence | None = None) -> Part:
@@ -206,37 +367,15 @@ class Part:
         return self.sequences[0] if self.sequences else None
 
 
-@dataclass(frozen=True, slots=True, eq=False)
-class Definition:
-    """A catalog record that is not a DNA part, unit, circuit, or plasmid."""
-
-    name: str | None = None
-    types: tuple[str, ...] = ()
-    roles: tuple[str, ...] = ()
-    features: tuple[Feature, ...] = ()
-    annotations: tuple[Annotation, ...] = ()
-    sequences: tuple[Sequence, ...] = ()
-    identity: str | None = None
-    display_id: str | None = None
-    order: Order = Order.SPECIFIED
-    precedes: tuple[tuple[str | None, str | None], ...] = ()
-    constraints: tuple[tuple[Feature, Feature], ...] | None = None
+@dataclass(frozen=True, slots=True, eq=False, init=False)
+class Definition(Component):
+    """A general component definition."""
 
 
 def _place(value: DesignComponent | Feature) -> Feature:
     if isinstance(value, Feature):
         return value
     return Feature(part=value)
-
-
-def _materialize(
-    features: tuple[Feature, ...],
-    constraints: tuple[tuple[Feature, Feature], ...] | None,
-    order: Order,
-) -> tuple[tuple[Feature, Feature], ...] | None:
-    if constraints is not None or order is not Order.SPECIFIED or len(features) < 2:
-        return constraints
-    return tuple(pairwise(features))
 
 
 def _by_role(parts: tuple[Part, ...], role: Role) -> Part | None:
@@ -246,21 +385,9 @@ def _by_role(parts: tuple[Part, ...], role: Role) -> Part | None:
     return None
 
 
-@dataclass(frozen=True, slots=True, eq=False, kw_only=True)
-class TranscriptionUnit:
+@dataclass(frozen=True, slots=True, eq=False, init=False)
+class TranscriptionUnit(Component):
     """An ordered series of parts."""
-
-    name: str | None = None
-    features: tuple[Feature, ...] = ()
-    annotations: tuple[Annotation, ...] = ()
-    sequences: tuple[Sequence, ...] = ()
-    types: tuple[str, ...] = ()
-    roles: tuple[str, ...] = ()
-    identity: str | None = None
-    display_id: str | None = None
-    order: Order = Order.SPECIFIED
-    precedes: tuple[tuple[str | None, str | None], ...] = ()
-    constraints: tuple[tuple[Feature, Feature], ...] | None = None
 
     def __init__(
         self,
@@ -276,24 +403,27 @@ class TranscriptionUnit:
         order: Order = Order.SPECIFIED,
         precedes: tuple[tuple[str | None, str | None], ...] = (),
         constraints: tuple[tuple[Feature, Feature], ...] | None = None,
+        precedence: Precedence | None | EllipsisType = ...,
     ) -> None:
         if features is not None and parts:
             raise TypeError("Pass parts positionally or features=, not both")
         placed = (
             features if features is not None else tuple(_place(part) for part in parts)
         )
-        object.__setattr__(self, "name", name)
-        object.__setattr__(self, "features", placed)
-        object.__setattr__(self, "annotations", annotations)
-        object.__setattr__(self, "sequences", sequences)
-        object.__setattr__(self, "types", types)
-        object.__setattr__(self, "roles", roles)
-        object.__setattr__(self, "identity", identity)
-        object.__setattr__(self, "display_id", display_id)
-        object.__setattr__(self, "order", order)
-        object.__setattr__(self, "precedes", precedes)
-        object.__setattr__(
-            self, "constraints", _materialize(placed, constraints, order)
+        Component.__init__(
+            self,
+            name,
+            types,
+            roles,
+            placed,
+            annotations,
+            sequences,
+            identity,
+            display_id,
+            order,
+            precedes,
+            constraints,
+            precedence=precedence,
         )
 
     def __iter__(self) -> Iterator[Part]:
@@ -328,21 +458,9 @@ class TranscriptionUnit:
         return _by_role(self.parts, Role.TERMINATOR)
 
 
-@dataclass(frozen=True, slots=True, eq=False, kw_only=True)
-class Circuit:
+@dataclass(frozen=True, slots=True, eq=False, init=False)
+class Circuit(Component):
     """An ordered series of transcription units."""
-
-    name: str | None = None
-    features: tuple[Feature, ...] = ()
-    annotations: tuple[Annotation, ...] = ()
-    sequences: tuple[Sequence, ...] = ()
-    types: tuple[str, ...] = ()
-    roles: tuple[str, ...] = ()
-    identity: str | None = None
-    display_id: str | None = None
-    order: Order = Order.SPECIFIED
-    precedes: tuple[tuple[str | None, str | None], ...] = ()
-    constraints: tuple[tuple[Feature, Feature], ...] | None = None
 
     def __init__(
         self,
@@ -358,6 +476,7 @@ class Circuit:
         order: Order = Order.SPECIFIED,
         precedes: tuple[tuple[str | None, str | None], ...] = (),
         constraints: tuple[tuple[Feature, Feature], ...] | None = None,
+        precedence: Precedence | None | EllipsisType = ...,
     ) -> None:
         if features is not None and units:
             raise TypeError("Pass units positionally or features=, not both")
@@ -373,18 +492,20 @@ class Circuit:
                 else:
                     placed_list.append(Feature(part=unit))
         placed = features if features is not None else tuple(placed_list)
-        object.__setattr__(self, "name", name)
-        object.__setattr__(self, "features", placed)
-        object.__setattr__(self, "annotations", annotations)
-        object.__setattr__(self, "sequences", sequences)
-        object.__setattr__(self, "types", types)
-        object.__setattr__(self, "roles", roles)
-        object.__setattr__(self, "identity", identity)
-        object.__setattr__(self, "display_id", display_id)
-        object.__setattr__(self, "order", order)
-        object.__setattr__(self, "precedes", precedes)
-        object.__setattr__(
-            self, "constraints", _materialize(placed, constraints, order)
+        Component.__init__(
+            self,
+            name,
+            types,
+            roles,
+            placed,
+            annotations,
+            sequences,
+            identity,
+            display_id,
+            order,
+            precedes,
+            constraints,
+            precedence=precedence,
         )
 
     def __iter__(self) -> Iterator[TranscriptionUnit]:
@@ -405,20 +526,8 @@ class Circuit:
         )
 
 
-@dataclass(frozen=True, slots=True, eq=False)
-class Plasmid:
-    name: str | None = None
-    types: tuple[str, ...] = ()
-    roles: tuple[str, ...] = ()
-    features: tuple[Feature, ...] = ()
-    annotations: tuple[Annotation, ...] = ()
-    sequences: tuple[Sequence, ...] = ()
-    identity: str | None = None
-    display_id: str | None = None
-    order: Order = Order.SPECIFIED
-    precedes: tuple[tuple[str | None, str | None], ...] = ()
-    constraints: tuple[tuple[Feature, Feature], ...] | None = None
-
+@dataclass(frozen=True, slots=True, eq=False, init=False)
+class Plasmid(Component):
     @property
     def parts(self) -> tuple[Part, ...]:
         return tuple(

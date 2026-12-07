@@ -2,23 +2,21 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from collections.abc import Iterable, Iterator, Mapping
+from dataclasses import dataclass, replace
 from types import MappingProxyType
-from typing import cast
 
 import sbol3
 from sbol3.identified import Identified
 from sbol3.toplevel import TopLevel
 
-from ..catalog import Catalog, PartKit
+from ..catalog import Catalog, PartKit, target_key
 from ..design import (
     Annotation,
     Circuit,
     Definition,
     DesignComponent,
     Feature,
-    Order,
     Part,
     Plasmid,
     Sequence,
@@ -37,13 +35,13 @@ from .records import (
     ComponentOccurrence,
     DomainObject,
     collection_scope,
-    component_order,
     has_plasmid_role,
     identity_of,
     read_feature,
     reference_uri,
     sorted_uris,
 )
+from .walk import WalkNode
 
 _PART_ROLES = frozenset(
     {
@@ -88,6 +86,7 @@ class Reader:
                     if uri in kinds:
                         self._kinds[uri] = kinds[uri]
 
+        self._cyclic_features = cyclic_features(self._records)
         self._components: dict[str, DesignComponent] = {}
         self._sequences: dict[str, Sequence] = {}
         self._holdings: dict[str, Holding] = {}
@@ -126,6 +125,18 @@ class Reader:
         if not selected:
             return root
         return self._select_units(root, selected)
+
+    def walk(self, objective_uri: str | None = None) -> Iterator[WalkNode]:
+        """Walk a design with access to all definitions in these documents."""
+        return WalkNode(
+            self.read_design(objective_uri), resolve=self.resolve_component
+        ).walk()
+
+    def resolve_component(self, uri: str) -> DesignComponent | None:
+        """Resolve a definition URI in these documents."""
+        if isinstance(self._records.get(uri), sbol3.Component):
+            return self._read_component(uri)
+        return None
 
     def read_derivation(self, derivation_uri: str) -> Derivation:
         """Read a combinatorial derivation and the template component it varies."""
@@ -246,11 +257,7 @@ class Reader:
                     self._issues.append(issue)
 
     def _bind(self, model: DomainObject, record: Identified) -> None:
-        namespace = (
-            cast(str | None, record.namespace)
-            if isinstance(record, sbol3.TopLevel)
-            else None
-        )
+        namespace = record.namespace if isinstance(record, sbol3.TopLevel) else None
         self._bindings[model] = Binding(identity_of(record), namespace, record)
 
     def _sequence(self, owner: str, uri: str) -> Sequence | None:
@@ -264,8 +271,8 @@ class Reader:
             return None
         sequence = Sequence(
             name=record.name,
-            elements=cast(str | None, record.elements),
-            encoding=cast(str | None, record.encoding),
+            elements=record.elements,
+            encoding=record.encoding,
             identity=uri,
         )
         self._sequences[uri] = sequence
@@ -274,8 +281,6 @@ class Reader:
 
     def _read_component(self, uri: str) -> DesignComponent:
         pending = [(uri, False)]
-        active: set[str] = set()
-        cyclic_features: set[str] = set()
         while pending:
             identity, finishing = pending.pop()
             if identity in self._components:
@@ -284,33 +289,22 @@ class Reader:
             if not isinstance(record, sbol3.Component):
                 raise TypeError(f"Expected an SBOL Component at {identity}")
             if finishing:
-                self._components[identity] = self._read_definition(
-                    record, cyclic_features
-                )
-                active.remove(identity)
+                self._components[identity] = self._read_definition(record)
                 continue
-            active.add(identity)
             pending.append((identity, True))
             for feature in sorted(record.features, key=identity_of, reverse=True):
-                if not isinstance(feature, sbol3.SubComponent):
-                    continue
-                target = reference_uri(feature.instance_of)
-                if target in active:
-                    cyclic_features.add(identity_of(feature))
-                    self._issues.append(
-                        ImportIssue(
-                            identity_of(feature), "Cyclic component reference", target
-                        )
-                    )
-                elif target is not None and isinstance(
-                    self._records.get(target), sbol3.Component
+                if (
+                    isinstance(feature, sbol3.SubComponent)
+                    and identity_of(feature) not in self._cyclic_features
                 ):
-                    pending.append((target, False))
+                    target = reference_uri(feature.instance_of)
+                    if target is not None and isinstance(
+                        self._records.get(target), sbol3.Component
+                    ):
+                        pending.append((target, False))
         return self._components[uri]
 
-    def _read_definition(
-        self, record: sbol3.Component, cyclic_features: set[str]
-    ) -> DesignComponent:
+    def _read_definition(self, record: sbol3.Component) -> DesignComponent:
         identity = identity_of(record)
         annotations: list[Annotation] = []
         features: dict[str, Feature] = {}
@@ -319,18 +313,19 @@ class Reader:
             parsed = read_feature(feature, self._records)
             if isinstance(parsed, ComponentOccurrence):
                 target = parsed.definition
-                cyclic = feature_uri in cyclic_features
+                cyclic = feature_uri in self._cyclic_features
                 component = (
                     self._components.get(target)
                     if target is not None and not cyclic
                     else None
                 )
-                if component is None and not cyclic:
-                    self._issues.append(
-                        ImportIssue(
-                            feature_uri, "Unresolved component reference", target
-                        )
+                if component is None:
+                    message = (
+                        "Cyclic component reference"
+                        if cyclic
+                        else "Unresolved component reference"
                     )
+                    self._issues.append(ImportIssue(feature_uri, message, target))
                 placed = Feature(
                     part=component,
                     identity=feature_uri,
@@ -339,6 +334,7 @@ class Reader:
                     roles=parsed.roles,
                     locations=parsed.location_uris,
                     ref=target,
+                    source_locations=parsed.source_location_uris,
                 )
                 self._bind(placed, feature)
                 features[feature_uri] = placed
@@ -353,45 +349,30 @@ class Reader:
                 self._bind(note, feature)
                 annotations.append(note)
 
-        annotation_ids = {note.identity for note in annotations if note.identity}
         edges = sorted(
             (
                 (reference_uri(edge.subject), reference_uri(edge.object))
                 for edge in record.constraints
                 if edge.restriction == sbol3.SBOL_PRECEDES
-                and reference_uri(edge.subject) not in annotation_ids
-                and reference_uri(edge.object) not in annotation_ids
             ),
             key=lambda edge: (edge[0] or "", edge[1] or ""),
         )
-        status, ordered = component_order(features.keys(), edges)
-        placed_features = tuple(features[item] for item in ordered)
-        constraints = tuple(
-            (features[before], features[after])
-            for before, after in edges
-            if before is not None
-            and after is not None
-            and before in features
-            and after in features
-        )
         sequences = tuple(
             sequence
-            for key in cast(Iterable[str], record.sequences)
+            for key in record.sequences
             if (sequence := self._sequence(identity, str(key))) is not None
         )
-        model = _construct(
-            _kind(self._kinds.get(identity), record.roles),
+        kind = _kind(self._kinds.get(identity), record.roles)
+        model = kind(
             name=record.name,
-            features=placed_features,
+            features=tuple(features.values()),
             annotations=tuple(annotations),
             sequences=sequences,
             types=sorted_uris(record.types),
             roles=sorted_uris(record.roles),
             identity=identity,
             display_id=record.display_id,
-            order=Order(status),
-            precedes=tuple(edges),
-            constraints=constraints,
+            precedence=tuple(edges),
         )
         self._bind(model, record)
         return model
@@ -409,11 +390,8 @@ class Reader:
                 )
             unit = self._as_unit(root, root.identity)
             return Circuit(root.name, unit)
-        child_uris = {
-            feature.part.identity if feature.part is not None else feature.ref
-            for feature in features_of(root)
-        }
-        unknown = units - {uri for uri in child_uris if uri is not None}
+        child_uris = {target_key(feature, {}) for feature in root.features}
+        unknown = units - child_uris
         if unknown:
             raise ValueError(
                 "Transcription units must be direct children of the circuit: "
@@ -422,39 +400,32 @@ class Reader:
         replaced: dict[Feature, Feature] = {}
         selected: list[Feature] = []
         for feature in features_of(root):
-            target = feature.part.identity if feature.part is not None else feature.ref
-            if target not in units:
+            target = target_key(feature, {})
+            if not isinstance(target, str) or target not in units:
                 selected.append(feature)
                 continue
             unit = self._as_unit(feature.part, target)
-            placed = Feature(
-                part=unit,
-                identity=feature.identity,
-                name=feature.name,
-                orientation=feature.orientation,
-                roles=feature.roles,
-                locations=feature.locations,
-                ref=feature.ref,
-            )
+            placed = replace(feature, part=unit)
             self._copy_binding(feature, placed)
             replaced[feature] = placed
             selected.append(placed)
-        constraints = tuple(
-            (replaced.get(before, before), replaced.get(after, after))
-            for before, after in (root.constraints or ())
+        precedence = tuple(
+            (
+                replaced.get(before, before) if isinstance(before, Feature) else before,
+                replaced.get(after, after) if isinstance(after, Feature) else after,
+            )
+            for before, after in (root.precedence or ())
         )
         circuit = Circuit(
             root.name,
             features=tuple(selected),
             identity=root.identity,
             display_id=root.display_id,
-            order=root.order,
             types=root.types,
             roles=root.roles,
             sequences=root.sequences,
             annotations=root.annotations,
-            precedes=root.precedes,
-            constraints=constraints,
+            precedence=precedence if root.precedence is not None else None,
         )
         self._copy_binding(root, circuit)
         return circuit
@@ -475,7 +446,7 @@ class Reader:
             self._units[key] = node
             return node
         if node is None:
-            unit = TranscriptionUnit(identity=uri, order=Order.UNSPECIFIED, features=())
+            unit = TranscriptionUnit(identity=uri, precedence=None)
         else:
             unit = TranscriptionUnit(
                 node.name,
@@ -486,9 +457,7 @@ class Reader:
                 roles=node.roles,
                 identity=node.identity,
                 display_id=node.display_id,
-                order=node.order,
-                precedes=node.precedes,
-                constraints=node.constraints if node.constraints is not None else (),
+                precedence=node.precedence,
             )
             self._copy_binding(node, unit)
         if key:
@@ -510,12 +479,43 @@ def _kind(tag: str | None, roles: Iterable[str]) -> type[DesignComponent]:
     return Definition
 
 
-def _construct(kind: type[DesignComponent], **kwargs: object) -> DesignComponent:
-    if kind is Circuit:
-        return Circuit(cast(str | None, kwargs.pop("name")), **kwargs)  # type: ignore[arg-type]
-    if kind is TranscriptionUnit:
-        return TranscriptionUnit(cast(str | None, kwargs.pop("name")), **kwargs)  # type: ignore[arg-type]
-    return kind(**kwargs)  # type: ignore[operator]
+def cyclic_features(records: Mapping[str, TopLevel]) -> set[str]:
+    """Choose URI-only back edges independently of the requested root."""
+    edges: dict[str, list[tuple[str, str]]] = {}
+    for uri, record in records.items():
+        if isinstance(record, sbol3.Component):
+            edges[uri] = [
+                (identity_of(feature), target)
+                for feature in sorted(record.features, key=identity_of)
+                if isinstance(feature, sbol3.SubComponent)
+                and (target := reference_uri(feature.instance_of)) is not None
+                and isinstance(records.get(target), sbol3.Component)
+            ]
+
+    result: set[str] = set()
+    seen: set[str] = set()
+    active: set[str] = set()
+    for root in sorted(edges):
+        if root in seen:
+            continue
+        seen.add(root)
+        active.add(root)
+        pending = [(root, iter(edges[root]))]
+        while pending:
+            uri, children = pending[-1]
+            child = next(children, None)
+            if child is None:
+                pending.pop()
+                active.remove(uri)
+                continue
+            feature, target = child
+            if target in active:
+                result.add(feature)
+            elif target not in seen:
+                seen.add(target)
+                active.add(target)
+                pending.append((target, iter(edges[target])))
+    return result
 
 
 def _feature_by_identity(
@@ -523,12 +523,17 @@ def _feature_by_identity(
 ) -> Feature | None:
     if node is None or uri is None:
         return None
-    for feature in features_of(node):
+    pending = list(reversed(node.features))
+    seen: set[Feature] = set()
+    while pending:
+        feature = pending.pop()
+        if feature in seen:
+            continue
         if feature.identity == uri:
             return feature
-        found = _feature_by_identity(feature.part, uri)
-        if found is not None:
-            return found
+        seen.add(feature)
+        if feature.part is not None:
+            pending.extend(reversed(feature.part.features))
     return None
 
 

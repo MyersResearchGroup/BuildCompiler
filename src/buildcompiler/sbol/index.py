@@ -8,7 +8,8 @@ from dataclasses import dataclass
 
 import sbol3
 
-from ..design import DesignComponent, Plasmid, features_of
+from ..catalog import target_key
+from ..design import DesignComponent, Plasmid
 from ..kits import KitPreset
 from .reader import Reader
 from .records import collection_scope, index_top_levels, reference_uri, sorted_uris
@@ -83,19 +84,15 @@ class CollectionIndex:
 
     def match_definitions(self, identities: Iterable[str]) -> dict[str, Match]:
         """Look up exact SBOL identities and their direct containers."""
-        containers: dict[str, dict[int, DesignComponent]] = defaultdict(dict)
-        for member in self.members.values():
+        containers: dict[str, list[DesignComponent]] = defaultdict(list)
+        for uri in sorted(self.members):
+            member = self.members[uri]
             for child in _child_uris(member):
-                containers[child][id(member)] = member
+                containers[child].append(member)
         return {
             identity: Match(
                 self.members.get(identity),
-                tuple(
-                    sorted(
-                        containers[identity].values(),
-                        key=lambda item: item.identity or "",
-                    )
-                ),
+                tuple(containers[identity]),
             )
             for identity in sorted(set(identities))
         }
@@ -159,11 +156,9 @@ def index_collections(
     )
 
 
-def _child_uris(member: DesignComponent) -> tuple[str, ...]:
-    uris: list[str] = []
-    for feature in features_of(member):
-        if feature.part is not None and feature.part.identity:
-            uris.append(feature.part.identity)
-        elif feature.ref:
-            uris.append(feature.ref)
-    return tuple(uris)
+def _child_uris(member: DesignComponent) -> set[str]:
+    return {
+        key
+        for feature in member.features
+        if isinstance(key := target_key(feature, {}), str)
+    }

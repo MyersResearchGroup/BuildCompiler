@@ -1,3 +1,4 @@
+from dataclasses import asdict, replace
 from pathlib import Path
 
 import pytest
@@ -5,6 +6,7 @@ import sbol3
 from rdflib import URIRef
 
 from buildcompiler import design, sbol
+from buildcompiler.catalog import PartKit
 from buildcompiler.kits.moclo import SBOL_PRESET, load_catalog
 from buildcompiler.sbol.reader import toplevel_component
 from buildcompiler.sbol.walk import WalkNode
@@ -210,10 +212,108 @@ def test_writer_starts_each_export_with_a_fresh_document():
     assert len(second_export.document.objects) == 1
 
 
+def test_feature_is_a_record_and_keeps_placement_identity():
+    part = design.Part("Part", design.Role.PROMOTER, identity=f"{EXAMPLE}/part")
+    first = design.Feature(component=part, ref=part.identity)
+    second = design.Feature(part)
+    unit = design.TranscriptionUnit("Unit", first, second)
+
+    assert first.component is second.part
+    assert len({first, second}) == 2
+    assert asdict(unit)["features"][0]["part"]["roles"] == (design.Role.PROMOTER,)
+    with pytest.raises(ValueError, match="differs from"):
+        design.Feature(part, ref=f"{EXAMPLE}/other")
+
+
+def test_catalog_containers_use_definition_uris():
+    uri = f"{EXAMPLE}/part"
+    part = design.Part(name="Part")
+    carrier = design.Plasmid(features=(design.Feature(part), design.Feature(ref=uri)))
+    anonymous = design.Part(name="Anonymous")
+    kit = PartKit(
+        name="Catalog",
+        components=(part, carrier, anonymous),
+        identities={part: uri},
+    )
+
+    assert kit.containers(design.Part(identity=uri)) == (carrier,)
+    assert kit.containers(design.Part(identity=f"{EXAMPLE}/other/part")) == ()
+    assert kit.containers(design.Part(name="Part")) == ()
+
+
+@pytest.mark.parametrize("unresolved", [False, True])
+def test_export_preserves_recorded_precedence(unresolved: bool):
+    first = design.Feature(design.Part(name="First"))
+    second = design.Feature(design.Part(name="Second"))
+    missing = f"{EXAMPLE}/absent"
+    unit = design.TranscriptionUnit(
+        "Unit", first, second, precedence=((missing, second),) if unresolved else None
+    )
+
+    unit = replace(unit, name="Renamed")
+    output = sbol.Writer(namespace=EXAMPLE).write_design(unit)
+    restored = sbol.Reader(output.document).read_design(output.objective_uri)
+
+    if unresolved:
+        assert restored.order is design.Order.UNRESOLVED
+        assert restored.precedes == ((missing, output.bindings[second].identity),)
+    else:
+        assert restored.order is design.Order.UNSPECIFIED
+        assert restored.precedes == ()
+
+
+def test_export_preserves_annotation_precedence_without_ordering_parts():
+    first = design.Feature(design.Part(name="First"))
+    second = design.Feature(design.Part(name="Second"))
+    note = design.Annotation(name="Note")
+    unit = design.TranscriptionUnit(
+        "Unit", first, second, annotations=(note,), precedence=((note, first),)
+    )
+
+    output = sbol.Writer(namespace=EXAMPLE).write_design(unit)
+    restored = sbol.Reader(output.document).read_design(output.objective_uri)
+
+    assert restored.order is design.Order.UNSPECIFIED
+    assert restored.precedes == (
+        (output.bindings[note].identity, output.bindings[first].identity),
+    )
+
+
+def test_reader_walk_handles_cycles_independent_of_read_order():
+    left = sbol3.Component(f"{EXAMPLE}/left", sbol3.SBO_DNA)
+    right = sbol3.Component(f"{EXAMPLE}/right", sbol3.SBO_DNA)
+    left.features.append(sbol3.SubComponent(right))
+    right.features.append(sbol3.SubComponent(left))
+    document = sbol3.Document()
+    document.add([left, right])
+
+    for first, second in ((left, right), (right, left)):
+        reader = sbol.Reader(document)
+        reader.read_design(first.identity)
+        nodes = tuple(reader.walk(second.identity))
+        assert [(node.definition_uri, node.resolution) for node in nodes] == [
+            (second.identity, "resolved"),
+            (first.identity, "resolved"),
+            (second.identity, "cycle"),
+        ]
+        assert nodes[-1].definition is nodes[0].definition
+
+    reader = sbol.Reader(document)
+    assert [
+        (node.definition_uri, node.resolution) for node in reader.walk(right.identity)
+    ] == [
+        (right.identity, "resolved"),
+        (left.identity, "resolved"),
+        (right.identity, "cycle"),
+    ]
+
+
 def test_reexport_preserves_location_metadata_through_source_bindings():
     source = sbol3.Document.open(FIXTURES / "ExampleLvl2_design.ttl")
     reader = sbol.Reader(source)
     model = reader.read_design(toplevel_component(source))
+    with pytest.raises(ValueError, match="requires source bindings"):
+        sbol.Writer(namespace=EXAMPLE).write_design(model)
     output = sbol.Writer(namespace=EXAMPLE, bindings=reader.bindings).write_design(
         model
     )
@@ -227,3 +327,31 @@ def test_reexport_preserves_location_metadata_through_source_bindings():
         assert set(source.graph().triples((location, None, None))) == set(
             restored.triples((location, None, None))
         )
+
+
+def test_export_preserves_source_locations_on_placements():
+    sequence = sbol3.Sequence(
+        f"{EXAMPLE}/sequence", elements="a", encoding=sbol3.IUPAC_DNA_ENCODING
+    )
+    part = sbol3.Component(
+        f"{EXAMPLE}/part", sbol3.SBO_DNA, sequences=[sequence.identity]
+    )
+    root = sbol3.Component(f"{EXAMPLE}/root", sbol3.SBO_DNA)
+    root.features.append(
+        sbol3.SubComponent(part, source_locations=[sbol3.Range(sequence, 1, 1)])
+    )
+    document = sbol3.Document()
+    document.add([sequence, part, root])
+    reader = sbol.Reader(document)
+    model = reader.read_design(root.identity)
+    (placement,) = model.features
+    assert placement.source_locations
+    assert placement.locations == ()
+
+    with pytest.raises(ValueError, match="requires source bindings"):
+        sbol.Writer(namespace=EXAMPLE).write_design(model)
+    exported = sbol.Writer(namespace=EXAMPLE, bindings=reader.bindings).write_design(
+        model
+    )
+    restored = sbol.Reader(exported.document).read_design(root.identity)
+    assert restored.features[0].source_locations == placement.source_locations
