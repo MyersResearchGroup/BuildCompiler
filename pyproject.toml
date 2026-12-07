@@ -1,105 +1,75 @@
 [build-system]
-requires = ["setuptools>=40.8.0", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "synbio-buildcompiler"
+name = "build-planner"
 version = "0.0.1a1"
-description = "BuildCompiler is an open-source tool that bridges the Design and Build stages of the Synthetic Biology DBTL cycle"
+description = "Inventory-aware build planning and protocol export for genetic circuits, with SBOL3 support"
 readme = "README.md"
-requires-python = ">=3.10"
-license = {file = "LICENSE"}
-keywords = ["SBOL", "genetic", "automation", "build", "synthetic biology"]
+requires-python = ">=3.11,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["SBOL", "build planning", "genetic circuits", "inventory", "lab automation", "synthetic biology"]
 authors = [
+  { name="Mike Arpaia", email="mike.arpaia@colorado.edu" },
   { name="Gonzalo Vidal", email="gonzalo.vidalpena@colorado.edu" },
   { name="Ryan Greer", email="ryan.greer@colorado.edu" }
 ]
 maintainers = [
-  { name = "Ryan Greer", email = "ryan.greer@colorado.edu" }
+  { name = "Mike Arpaia", email = "mike.arpaia@colorado.edu" }
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Bio-Informatics",
 ]
 
 dependencies = [
-    "sbol2",
-    "biopython", 
-    "pydna"
+  "lab-compiler>=0.3.0,<0.4",
+  "rdflib>=6.3.2,<8",
+  "sbol3>=1.2.0.post0,<2",
 ]
 
 [project.optional-dependencies]
-test = [
-  "pytest>=7,<9",
-  "pytest-cov[all]"
-]
-dev = [
-  "pytest>=7,<9",
-  "pytest-cov[all]",
-  "ruff==0.16.8",
-  "build>=1.2",
-  "twine>=5.0",
-]
-automation = [
-  "opentrons==8.8.2 ; python_version == '3.10'",
-  "opentrons-shared-data==8.8.2",
-  "xlsxwriter>=3.2.5",
-  "SBOLInventory @ git+https://github.com/DRAGGON-Lab/SBOLInventory.git ; python_version >= '3.10'",
-]
-notebook = [
-  "jupyterlab>=4,<5",
-  "nbclient>=0.10,<1",
-  "nbformat>=5,<6",
-  "ipykernel>=6,<8",
-]
+test = ["pytest>=7,<9"]
+dev = ["pytest>=7,<9", "ruff==0.16.8"]
+
+[dependency-groups]
+conversion = ["sbol-utilities"]
 
 [project.urls]
 "Homepage" = "https://github.com/MyersResearchGroup/BuildCompiler"
 "Bug Tracker" = "https://github.com/MyersResearchGroup/BuildCompiler/issues"
 "Source" = "https://github.com/MyersResearchGroup/BuildCompiler"
 
+[tool.uv]
+# LabCompiler 0.3.0 pins the PyPI release. Use the typed pySBOL3 build for both packages.
+override-dependencies = ["sbol3==1.3.0"]
+
+[tool.uv.sources]
+sbol-utilities = { git = "https://github.com/SynBioDex/SBOL-utilities.git", rev = "fd19a6a5a3f1683887af5d39cf3fc96769468e57" }
+sbol3 = { git = "https://github.com/SynBioDex/pySBOL3.git", rev = "ccc8444040cfbd00655cf178d347165c79802ff2" }
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 include-package-data = true
 
+[tool.setuptools.package-data]
+"build_planner.kits.moclo" = ["*.ttl"]
+"build_planner.kits.basic" = ["*.ttl"]
+"build_planner.kits.loop" = ["*.ttl"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
-[dependency-groups]
-dev = [
-    "ruff==0.16.8",
-]
-
-[tool.ruff]
-required-version = "==0.16.8"
-
-[tool.ruff.lint.flake8-bugbear]
-# These frozen dataclasses contain immutable values and are safe shared defaults.
-extend-immutable-calls = [
-  "buildcompiler.protocols.AssemblyConfig",
-  "buildcompiler.protocols.OpentronsAssemblyProfile",
-  "buildcompiler.protocols.OpentronsPlatingProfile",
-  "buildcompiler.protocols.OpentronsTransformationProfile",
-  "buildcompiler.protocols.PlatingConfig",
-  "buildcompiler.protocols.TransformationConfig",
-  "buildcompiler.protocols.methods.assembly.AssemblyConfig",
-  "buildcompiler.protocols.methods.plating.PlatingConfig",
-  "buildcompiler.protocols.methods.transformation.TransformationConfig",
-  "buildcompiler.protocols.models.TemperatureProgram",
-  "buildcompiler.protocols.models.TemperatureStep",
-]
-
-
 [tool.pytest.ini_options]
-markers = [
-  "automation: optional/manual automation tests",
-  "notebook: executable notebook smoke tests",
-  "synbiohub: tests requiring network/SynBioHub credentials",
-  "legacy: old API or legacy behavior tests not part of required CI",
-]
+testpaths = ["tests"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"

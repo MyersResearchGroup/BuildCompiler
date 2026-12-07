@@ -1,0 +1,515 @@
+@prefix backport: <https://sbols.org/backport/2_3#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix ns1: <http://wiki.synbiohub.org/wiki/Terms/synbiohub#> .
+@prefix ns2: <http://purl.obolibrary.org/obo/> .
+@prefix ns3: <https://wiki.synbiohub.org/wiki/Terms/synbiohub#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sbol: <http://sbols.org/v3#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes> a sbol:Component ;
+    sbol:description "" ;
+    sbol:displayId "Two_genes" ;
+    sbol:hasConstraint <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Two_genes_SequenceConstraint> ;
+    sbol:hasFeature <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Gen1_Component>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Gen_Component> ;
+    sbol:hasInterface <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Interface1> ;
+    sbol:hasNamespace <https://www.sboldesigner.github.io/gonzalovidal> ;
+    sbol:hasSequence <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genesSequence> ;
+    sbol:role <https://identifiers.org/SO:0000804> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasGeneratedBy <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes_SBOLDesignerActivity> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Two_genes/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen> a sbol:Component ;
+    sbol:displayId "Gen" ;
+    sbol:hasConstraint <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Gen_SequenceConstraint>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Gen_SequenceConstraint1>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Gen_SequenceConstraint2> ;
+    sbol:hasFeature <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/CDS_Component>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Pro_Component>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/RBS_Component>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Ter_Component> ;
+    sbol:hasInterface <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Interface1> ;
+    sbol:hasNamespace <https://www.sboldesigner.github.io/gonzalovidal> ;
+    sbol:hasSequence <https://www.sboldesigner.github.io/gonzalovidal/1/GenSequence> ;
+    sbol:role <https://identifiers.org/SO:0000804> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasGeneratedBy <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes_SBOLDesignerActivity> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen/CDS_Component/Gen_SequenceAnnotation2_Range> a sbol:Range ;
+    sbol:displayId "Gen_SequenceAnnotation2_Range" ;
+    sbol:end "777" ;
+    sbol:hasSequence <https://www.sboldesigner.github.io/gonzalovidal/1/GenSequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "58" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceAnnotation2/Gen_SequenceAnnotation2_Range/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Gen_SequenceConstraint> a sbol:Constraint ;
+    sbol:displayId "Gen_SequenceConstraint" ;
+    sbol:object <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/RBS_Component> ;
+    sbol:restriction sbol:precedes ;
+    sbol:subject <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Pro_Component> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceConstraint/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Gen_SequenceConstraint1> a sbol:Constraint ;
+    sbol:displayId "Gen_SequenceConstraint1" ;
+    sbol:object <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/CDS_Component> ;
+    sbol:restriction sbol:precedes ;
+    sbol:subject <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/RBS_Component> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceConstraint1/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Gen_SequenceConstraint2> a sbol:Constraint ;
+    sbol:displayId "Gen_SequenceConstraint2" ;
+    sbol:object <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Ter_Component> ;
+    sbol:restriction sbol:precedes ;
+    sbol:subject <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/CDS_Component> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceConstraint2/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/CDS_Component>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Pro_Component>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/RBS_Component>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Ter_Component> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Pro_Component/Gen_SequenceAnnotation_Range> a sbol:Range ;
+    sbol:displayId "Gen_SequenceAnnotation_Range" ;
+    sbol:end "35" ;
+    sbol:hasSequence <https://www.sboldesigner.github.io/gonzalovidal/1/GenSequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "1" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceAnnotation/Gen_SequenceAnnotation_Range/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen/RBS_Component/Gen_SequenceAnnotation1_Range> a sbol:Range ;
+    sbol:displayId "Gen_SequenceAnnotation1_Range" ;
+    sbol:end "57" ;
+    sbol:hasSequence <https://www.sboldesigner.github.io/gonzalovidal/1/GenSequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "36" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceAnnotation1/Gen_SequenceAnnotation1_Range/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Ter_Component/Gen_SequenceAnnotation3_Range> a sbol:Range ;
+    sbol:displayId "Gen_SequenceAnnotation3_Range" ;
+    sbol:end "906" ;
+    sbol:hasSequence <https://www.sboldesigner.github.io/gonzalovidal/1/GenSequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "778" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceAnnotation3/Gen_SequenceAnnotation3_Range/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen1> a sbol:Component ;
+    sbol:displayId "Gen1" ;
+    sbol:hasConstraint <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Gen1_SequenceConstraint>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Gen1_SequenceConstraint1>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Gen1_SequenceConstraint2> ;
+    sbol:hasFeature <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/CDS1_Component>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Pro1_Component>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/RBS1_Component>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Ter1_Component> ;
+    sbol:hasInterface <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Interface1> ;
+    sbol:hasNamespace <https://www.sboldesigner.github.io/gonzalovidal> ;
+    sbol:hasSequence <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1Sequence> ;
+    sbol:role <https://identifiers.org/SO:0000804> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    prov:wasGeneratedBy <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes_SBOLDesignerActivity> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/CDS1_Component/Gen1_SequenceAnnotation2_Range> a sbol:Range ;
+    sbol:displayId "Gen1_SequenceAnnotation2_Range" ;
+    sbol:end "736" ;
+    sbol:hasSequence <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1Sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "56" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceAnnotation2/Gen1_SequenceAnnotation2_Range/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Gen1_SequenceConstraint> a sbol:Constraint ;
+    sbol:displayId "Gen1_SequenceConstraint" ;
+    sbol:object <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/RBS1_Component> ;
+    sbol:restriction sbol:precedes ;
+    sbol:subject <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Pro1_Component> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceConstraint/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Gen1_SequenceConstraint1> a sbol:Constraint ;
+    sbol:displayId "Gen1_SequenceConstraint1" ;
+    sbol:object <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/CDS1_Component> ;
+    sbol:restriction sbol:precedes ;
+    sbol:subject <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/RBS1_Component> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceConstraint1/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Gen1_SequenceConstraint2> a sbol:Constraint ;
+    sbol:displayId "Gen1_SequenceConstraint2" ;
+    sbol:object <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Ter1_Component> ;
+    sbol:restriction sbol:precedes ;
+    sbol:subject <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/CDS1_Component> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceConstraint2/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/CDS1_Component>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Pro1_Component>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/RBS1_Component>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Ter1_Component> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Pro1_Component/Gen1_SequenceAnnotation_Range> a sbol:Range ;
+    sbol:displayId "Gen1_SequenceAnnotation_Range" ;
+    sbol:end "35" ;
+    sbol:hasSequence <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1Sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "1" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceAnnotation/Gen1_SequenceAnnotation_Range/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/RBS1_Component/Gen1_SequenceAnnotation1_Range> a sbol:Range ;
+    sbol:displayId "Gen1_SequenceAnnotation1_Range" ;
+    sbol:end "55" ;
+    sbol:hasSequence <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1Sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "36" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceAnnotation1/Gen1_SequenceAnnotation1_Range/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Ter1_Component/Gen1_SequenceAnnotation3_Range> a sbol:Range ;
+    sbol:displayId "Gen1_SequenceAnnotation3_Range" ;
+    sbol:end "865" ;
+    sbol:hasSequence <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1Sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "737" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceAnnotation3/Gen1_SequenceAnnotation3_Range/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Gen1_Component/Two_genes_SequenceAnnotation1_Range> a sbol:Range ;
+    sbol:displayId "Two_genes_SequenceAnnotation1_Range" ;
+    sbol:end "1771" ;
+    sbol:hasSequence <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genesSequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "907" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Two_genes/Two_genes_SequenceAnnotation1/Two_genes_SequenceAnnotation1_Range/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Gen_Component/Two_genes_SequenceAnnotation_Range> a sbol:Range ;
+    sbol:displayId "Two_genes_SequenceAnnotation_Range" ;
+    sbol:end "906" ;
+    sbol:hasSequence <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genesSequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "1" ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Two_genes/Two_genes_SequenceAnnotation/Two_genes_SequenceAnnotation_Range/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Gen1_Component>,
+        <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Gen_Component> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Two_genes_SequenceConstraint> a sbol:Constraint ;
+    sbol:displayId "Two_genes_SequenceConstraint" ;
+    sbol:object <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Gen1_Component> ;
+    sbol:restriction sbol:precedes ;
+    sbol:subject <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Gen_Component> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Two_genes/Two_genes_SequenceConstraint/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes_SBOLDesignerActivity/Association> a sbol:Identified,
+        prov:Association ;
+    sbol:displayId "Association" ;
+    prov:agent <https://synbiohub.org/public/SBOL_Software/SBOLDesigner/3.0> ;
+    prov:hadRole <http://sbols.org/v2#sequenceEditor> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015_sequence> a sbol:Sequence ;
+    sbol:displayId "B0015_sequence" ;
+    sbol:elements "CCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCTACTAGAGTCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "B0015 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0015_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: RBS - Weiss RBS, medium strength. Modified from Bba_B0032 to adjust spacing in MC system." ;
+    sbol:displayId "B0032" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032_sequence> ;
+    sbol:name "B0032" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0032/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032_sequence> a sbol:Sequence ;
+    sbol:displayId "B0032_sequence" ;
+    sbol:elements "AGAGTCACACAGGAAAGTACTA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "B0032 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0032_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: RBS - Weiss RBS, low strength. Modified from Bba_B0033 to adjust spacing in MC system." ;
+    sbol:displayId "B0033" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033_sequence> ;
+    sbol:name "B0033" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0033/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033_sequence> a sbol:Sequence ;
+    sbol:displayId "B0033_sequence" ;
+    sbol:elements "AGAGTCACACAGGACTACTA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "B0033 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0033_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: CDS - Fluorescent protein. Green. Modified from Bba_E0040 to fix illegal site." ;
+    sbol:displayId "E0040m_gfp" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_sequence> ;
+    sbol:name "E0040m_gfp" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0040m_gfp/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_sequence> a sbol:Sequence ;
+    sbol:displayId "E0040m_gfp_sequence" ;
+    sbol:elements "ATGCGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGTGATGTTAATGGGCACAAATTTTCTGTCAGTGGAGAGGGTGAAGGTGATGCAACATACGGAAAACTTACCCTTAAATTTATTTGCACTACTGGAAAACTACCTGTTCCATGGCCAACACTTGTCACTACTTTCGGTTATGGTGTTCAATGCTTTGCGAGATACCCAGATCATATGAAACAGCATGACTTTTTCAAGAGTGCCATGCCCGAAGGTTATGTACAGGAAAGAACTATATTTTTCAAAGATGACGGGAACTACAAGACACGTGCTGAAGTCAAGTTTGAAGGTGATACCCTTGTTAATAGAATCGAGTTAAAAGGTATTGATTTTAAAGAAGATGGAAACATTCTTGGACACAAATTGGAATACAACTATAACTCACACAATGTATACATCATGGCAGACAAACAAAAGAATGGAATCAAAGTTAACTTCAAAATTAGACACAACATTGAAGATGGAAGCGTTCAACTAGCAGACCATTATCAACAAAATACTCCAATTGGCGATGGCCCTGTCCTTTTACCAGACAACCATTACCTGTCCACACAATCTGCCCTTTCGAAAGATCCCAACGAAAAGAGAGATCACATGGTCCTTCTTGAGTTTGTAACAGCTGCTGGGATTACACATGGCATGGATGAACTATACAAATAATAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E0040m_gfp Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0040m_gfp_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: CDS - Fluorescent protein. Red. Modified from Bba_E1010 to fix illegal sites." ;
+    sbol:displayId "E1010m_rfp" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_sequence> ;
+    sbol:name "E1010m_rfp" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E1010m_rfp/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_sequence> a sbol:Sequence ;
+    sbol:displayId "E1010m_rfp_sequence" ;
+    sbol:elements "ATGGCTTCCTCCGAGGATGTTATCAAAGAGTTCATGCGTTTCAAAGTTCGTATGGAAGGTTCCGTTAACGGTCACGAGTTCGAAATCGAAGGTGAAGGTGAAGGTCGTCCGTACGAAGGTACCCAGACCGCTAAACTGAAAGTTACCAAAGGTGGTCCGCTGCCGTTCGCTTGGGACATCCTGTCCCCGCAGTTCCAGTACGGTTCCAAAGCTTACGTTAAACACCCGGCTGACATCCCGGACTACCTGAAACTGTCCTTCCCGGAAGGTTTCAAATGGGAACGTGTTATGAACTTCGAAGATGGTGGTGTTGTTACCGTTACCCAGGACTCCTCCCTGCAAGACGGTGAGTTCATCTACAAAGTTAAACTGCGTGGTACCAACTTCCCGTCCGACGGTCCGGTTATGCAGAAAAAAACCATGGGTTGGGAAGCTTCCACCGAACGTATGTACCCGGAGGATGGTGCTCTGAAAGGTGAAATCAAAATGCGTCTGAAACTGAAAGACGGTGGTCACTACGACGCTGAAGTTAAAACCACCTACATGGCTAAAAAACCGGTTCAGCTGCCGGGTGCTTACAAAACCGACATCAAACTGGACATCACCTCCCACAACGAGGACTACACCATCGTTGAACAGTACGAACGTGCTGAAGGTCGTCACTCCACCGGTGCTTAATAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E1010m_rfp Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E1010m_rfp_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Constitutive promoter - Anderson series - high strength" ;
+    sbol:displayId "J23100" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100_sequence> ;
+    sbol:name "J23100" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23100/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100_sequence> a sbol:Sequence ;
+    sbol:displayId "J23100_sequence" ;
+    sbol:elements "TTGACGGCTAGCTCAGTCCTAGGTACAGTGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23100 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23100_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Constitutive promoter - Anderson series - low strength" ;
+    sbol:displayId "J23116" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116_sequence> ;
+    sbol:name "J23116" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23116/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116_sequence> a sbol:Sequence ;
+    sbol:displayId "J23116_sequence" ;
+    sbol:elements "TTGACAGCTAGCTCAGTCCTAGGGACTATGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23116 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23116_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Double terminator (B0010:B0012)" ;
+    sbol:displayId "B0015" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015_sequence> ;
+    sbol:name "B0015" ;
+    sbol:role <https://identifiers.org/SO:0000141> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0015/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Pro_Component> a sbol:SubComponent ;
+    sbol:displayId "Pro_Component" ;
+    sbol:hasLocation <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Pro_Component/Gen_SequenceAnnotation_Range> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceAnnotation/1> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceAnnotation/1>,
+        <https://www.sboldesigner.github.io/gonzalovidal/Gen/Pro_Component/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Ter_Component> a sbol:SubComponent ;
+    sbol:displayId "Ter_Component" ;
+    sbol:hasLocation <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/Ter_Component/Gen_SequenceAnnotation3_Range> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceAnnotation3/1> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceAnnotation3/1>,
+        <https://www.sboldesigner.github.io/gonzalovidal/Gen/Ter_Component/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Pro1_Component> a sbol:SubComponent ;
+    sbol:displayId "Pro1_Component" ;
+    sbol:hasLocation <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Pro1_Component/Gen1_SequenceAnnotation_Range> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceAnnotation/1> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceAnnotation/1>,
+        <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Pro1_Component/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Ter1_Component> a sbol:SubComponent ;
+    sbol:displayId "Ter1_Component" ;
+    sbol:hasLocation <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/Ter1_Component/Gen1_SequenceAnnotation3_Range> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceAnnotation3/1> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceAnnotation3/1>,
+        <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Ter1_Component/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Gen1_Component> a sbol:SubComponent ;
+    sbol:displayId "Gen1_Component" ;
+    sbol:hasLocation <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Gen1_Component/Two_genes_SequenceAnnotation1_Range> ;
+    sbol:instanceOf <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://www.sboldesigner.github.io/gonzalovidal/Two_genes/Two_genes_SequenceAnnotation1/1> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Two_genes/Gen1_Component/1>,
+        <https://www.sboldesigner.github.io/gonzalovidal/Two_genes/Two_genes_SequenceAnnotation1/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Gen_Component> a sbol:SubComponent ;
+    sbol:displayId "Gen_Component" ;
+    sbol:hasLocation <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes/Gen_Component/Two_genes_SequenceAnnotation_Range> ;
+    sbol:instanceOf <https://www.sboldesigner.github.io/gonzalovidal/1/Gen> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://www.sboldesigner.github.io/gonzalovidal/Two_genes/Two_genes_SequenceAnnotation/1> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Two_genes/Gen_Component/1>,
+        <https://www.sboldesigner.github.io/gonzalovidal/Two_genes/Two_genes_SequenceAnnotation/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Two_genesSequence> a sbol:Sequence ;
+    sbol:displayId "Two_genesSequence" ;
+    sbol:elements "TTGACGGCTAGCTCAGTCCTAGGTACAGTGCTAGCAGAGTCACACAGGAAAGTACTAATGCGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGTGATGTTAATGGGCACAAATTTTCTGTCAGTGGAGAGGGTGAAGGTGATGCAACATACGGAAAACTTACCCTTAAATTTATTTGCACTACTGGAAAACTACCTGTTCCATGGCCAACACTTGTCACTACTTTCGGTTATGGTGTTCAATGCTTTGCGAGATACCCAGATCATATGAAACAGCATGACTTTTTCAAGAGTGCCATGCCCGAAGGTTATGTACAGGAAAGAACTATATTTTTCAAAGATGACGGGAACTACAAGACACGTGCTGAAGTCAAGTTTGAAGGTGATACCCTTGTTAATAGAATCGAGTTAAAAGGTATTGATTTTAAAGAAGATGGAAACATTCTTGGACACAAATTGGAATACAACTATAACTCACACAATGTATACATCATGGCAGACAAACAAAAGAATGGAATCAAAGTTAACTTCAAAATTAGACACAACATTGAAGATGGAAGCGTTCAACTAGCAGACCATTATCAACAAAATACTCCAATTGGCGATGGCCCTGTCCTTTTACCAGACAACCATTACCTGTCCACACAATCTGCCCTTTCGAAAGATCCCAACGAAAAGAGAGATCACATGGTCCTTCTTGAGTTTGTAACAGCTGCTGGGATTACACATGGCATGGATGAACTATACAAATAATAACCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCTACTAGAGTCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATATTGACAGCTAGCTCAGTCCTAGGGACTATGCTAGCAGAGTCACACAGGACTACTAATGGCTTCCTCCGAGGATGTTATCAAAGAGTTCATGCGTTTCAAAGTTCGTATGGAAGGTTCCGTTAACGGTCACGAGTTCGAAATCGAAGGTGAAGGTGAAGGTCGTCCGTACGAAGGTACCCAGACCGCTAAACTGAAAGTTACCAAAGGTGGTCCGCTGCCGTTCGCTTGGGACATCCTGTCCCCGCAGTTCCAGTACGGTTCCAAAGCTTACGTTAAACACCCGGCTGACATCCCGGACTACCTGAAACTGTCCTTCCCGGAAGGTTTCAAATGGGAACGTGTTATGAACTTCGAAGATGGTGGTGTTGTTACCGTTACCCAGGACTCCTCCCTGCAAGACGGTGAGTTCATCTACAAAGTTAAACTGCGTGGTACCAACTTCCCGTCCGACGGTCCGGTTATGCAGAAAAAAACCATGGGTTGGGAAGCTTCCACCGAACGTATGTACCCGGAGGATGGTGCTCTGAAAGGTGAAATCAAAATGCGTCTGAAACTGAAAGACGGTGGTCACTACGACGCTGAAGTTAAAACCACCTACATGGCTAAAAAACCGGTTCAGCTGCCGGGTGCTTACAAAACCGACATCAAACTGGACATCACCTCCCACAACGAGGACTACACCATCGTTGAACAGTACGAACGTGCTGAAGGTCGTCACTCCACCGGTGCTTAATAACCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCTACTAGAGTCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://www.sboldesigner.github.io/gonzalovidal> ;
+    prov:wasGeneratedBy <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes_SBOLDesignerActivity> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Two_genesSequence/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen/CDS_Component> a sbol:SubComponent ;
+    sbol:displayId "CDS_Component" ;
+    sbol:hasLocation <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/CDS_Component/Gen_SequenceAnnotation2_Range> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceAnnotation2/1> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/CDS_Component/1>,
+        <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceAnnotation2/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen/RBS_Component> a sbol:SubComponent ;
+    sbol:displayId "RBS_Component" ;
+    sbol:hasLocation <https://www.sboldesigner.github.io/gonzalovidal/1/Gen/RBS_Component/Gen_SequenceAnnotation1_Range> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceAnnotation1/1> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen/Gen_SequenceAnnotation1/1>,
+        <https://www.sboldesigner.github.io/gonzalovidal/Gen/RBS_Component/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/CDS1_Component> a sbol:SubComponent ;
+    sbol:displayId "CDS1_Component" ;
+    sbol:hasLocation <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/CDS1_Component/Gen1_SequenceAnnotation2_Range> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceAnnotation2/1> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/CDS1_Component/1>,
+        <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceAnnotation2/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/RBS1_Component> a sbol:SubComponent ;
+    sbol:displayId "RBS1_Component" ;
+    sbol:hasLocation <https://www.sboldesigner.github.io/gonzalovidal/1/Gen1/RBS1_Component/Gen1_SequenceAnnotation1_Range> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceAnnotation1/1> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1/Gen1_SequenceAnnotation1/1>,
+        <https://www.sboldesigner.github.io/gonzalovidal/Gen1/RBS1_Component/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Gen1Sequence> a sbol:Sequence ;
+    sbol:displayId "Gen1Sequence" ;
+    sbol:elements "TTGACAGCTAGCTCAGTCCTAGGGACTATGCTAGCAGAGTCACACAGGACTACTAATGGCTTCCTCCGAGGATGTTATCAAAGAGTTCATGCGTTTCAAAGTTCGTATGGAAGGTTCCGTTAACGGTCACGAGTTCGAAATCGAAGGTGAAGGTGAAGGTCGTCCGTACGAAGGTACCCAGACCGCTAAACTGAAAGTTACCAAAGGTGGTCCGCTGCCGTTCGCTTGGGACATCCTGTCCCCGCAGTTCCAGTACGGTTCCAAAGCTTACGTTAAACACCCGGCTGACATCCCGGACTACCTGAAACTGTCCTTCCCGGAAGGTTTCAAATGGGAACGTGTTATGAACTTCGAAGATGGTGGTGTTGTTACCGTTACCCAGGACTCCTCCCTGCAAGACGGTGAGTTCATCTACAAAGTTAAACTGCGTGGTACCAACTTCCCGTCCGACGGTCCGGTTATGCAGAAAAAAACCATGGGTTGGGAAGCTTCCACCGAACGTATGTACCCGGAGGATGGTGCTCTGAAAGGTGAAATCAAAATGCGTCTGAAACTGAAAGACGGTGGTCACTACGACGCTGAAGTTAAAACCACCTACATGGCTAAAAAACCGGTTCAGCTGCCGGGTGCTTACAAAACCGACATCAAACTGGACATCACCTCCCACAACGAGGACTACACCATCGTTGAACAGTACGAACGTGCTGAAGGTCGTCACTCCACCGGTGCTTAATAACCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCTACTAGAGTCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://www.sboldesigner.github.io/gonzalovidal> ;
+    prov:wasGeneratedBy <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes_SBOLDesignerActivity> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/Gen1Sequence/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/GenSequence> a sbol:Sequence ;
+    sbol:displayId "GenSequence" ;
+    sbol:elements "TTGACGGCTAGCTCAGTCCTAGGTACAGTGCTAGCAGAGTCACACAGGAAAGTACTAATGCGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGTGATGTTAATGGGCACAAATTTTCTGTCAGTGGAGAGGGTGAAGGTGATGCAACATACGGAAAACTTACCCTTAAATTTATTTGCACTACTGGAAAACTACCTGTTCCATGGCCAACACTTGTCACTACTTTCGGTTATGGTGTTCAATGCTTTGCGAGATACCCAGATCATATGAAACAGCATGACTTTTTCAAGAGTGCCATGCCCGAAGGTTATGTACAGGAAAGAACTATATTTTTCAAAGATGACGGGAACTACAAGACACGTGCTGAAGTCAAGTTTGAAGGTGATACCCTTGTTAATAGAATCGAGTTAAAAGGTATTGATTTTAAAGAAGATGGAAACATTCTTGGACACAAATTGGAATACAACTATAACTCACACAATGTATACATCATGGCAGACAAACAAAAGAATGGAATCAAAGTTAACTTCAAAATTAGACACAACATTGAAGATGGAAGCGTTCAACTAGCAGACCATTATCAACAAAATACTCCAATTGGCGATGGCCCTGTCCTTTTACCAGACAACCATTACCTGTCCACACAATCTGCCCTTTCGAAAGATCCCAACGAAAAGAGAGATCACATGGTCCTTCTTGAGTTTGTAACAGCTGCTGGGATTACACATGGCATGGATGAACTATACAAATAATAACCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCTACTAGAGTCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://www.sboldesigner.github.io/gonzalovidal> ;
+    prov:wasGeneratedBy <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes_SBOLDesignerActivity> ;
+    backport:sbol2OriginalURI <https://www.sboldesigner.github.io/gonzalovidal/GenSequence/1> .
+
+<https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes_SBOLDesignerActivity> a sbol:TopLevel,
+        prov:Activity ;
+    dc:creator "Gonzalo Vidal" ;
+    sbol:displayId "Two_genes_SBOLDesignerActivity" ;
+    sbol:hasNamespace <https://www.sboldesigner.github.io/gonzalovidal> ;
+    prov:endedAtTime "2026-03-24T16:18:54.110000-06:00"^^xsd:dateTime ;
+    prov:qualifiedAssociation <https://www.sboldesigner.github.io/gonzalovidal/1/Two_genes_SBOLDesignerActivity/Association> .
+

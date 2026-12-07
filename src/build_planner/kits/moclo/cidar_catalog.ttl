@@ -1,0 +1,1808 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sbol: <http://sbols.org/v3#> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/CIDARMoCloParts_collection> a sbol:Collection ;
+    sbol:description "Collection of genetic parts from the CIDAR MoClo kit" ;
+    sbol:displayId "CIDARMoCloParts_collection" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:member <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Arabinose>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD12>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD8>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_LacI>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_TetR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_LuxR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_AraC>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C6_HSL>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/CRE>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_YFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_GFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_RFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_H>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/I13453_pBAD>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/IPTG>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23102>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23103>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23106>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23107>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0010_pLacI>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0040_pTet>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0063_pLuxR_pR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/aTc>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/amp_region>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/eBFP2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/kan_region>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_pSB1A2> ;
+    sbol:name "CIDAR MoClo Parts" ;
+    prov:wasDerivedFrom <https://doi.org/10.1021/acssynbio.5b00124> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/CIDARMoCloPlasmidsKit_collection> a sbol:Collection ;
+    sbol:description "Collection of plamids from the MoClo kit." ;
+    sbol:displayId "CIDARMoCloPlasmidsKit_collection" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:member <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_H>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23106>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/amp_region>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/kan_region>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_pSB1A2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AB>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_BC>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_CD>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DF>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DG>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DH>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_FB>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_GB>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_AE>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_EF>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_FG>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_GH>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/module1>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DF>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DG>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DH>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0032_BC>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0033_BC>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0040_CD>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE1010_CD>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_EB>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_FB>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_GB>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_AB>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_EB>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_FB>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_GB>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_AB>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_EB>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_FB>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_GB> ;
+    sbol:name "CIDAR MoClo Plasmids Kit" ;
+    prov:wasDerivedFrom <https://doi.org/10.1021/acssynbio.5b00124> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation> a sbol:Component ;
+    sbol:displayId "AraC_u43_Arabinose_complex_formation" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/Arabinose>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/C0080_AraC> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose> a sbol:SubComponent ;
+    sbol:displayId "AraC_u43_Arabinose" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/Arabinose> a sbol:SubComponent ;
+    sbol:displayId "Arabinose" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Arabinose> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/C0080_AraC> a sbol:SubComponent ;
+    sbol:displayId "C0080_AraC" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_AraC> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD12> a sbol:Component ;
+    sbol:displayId "BCD12" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "BCD12" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD2> a sbol:Component ;
+    sbol:displayId "BCD2" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "BCD2" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD8> a sbol:Component ;
+    sbol:displayId "BCD8" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "BCD8" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI> a sbol:Component ;
+    sbol:displayId "C0012m_laclI_C0012m_LacI" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_LacI>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_laclI> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_LacI> a sbol:SubComponent ;
+    sbol:displayId "C0012m_LacI" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_LacI> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_laclI> a sbol:SubComponent ;
+    sbol:displayId "C0012m_laclI" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR> a sbol:Component ;
+    sbol:displayId "C0040_tetR_C0040_TetR" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_TetR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_tetR> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_TetR> a sbol:SubComponent ;
+    sbol:displayId "C0040_TetR" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_TetR> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_tetR> a sbol:SubComponent ;
+    sbol:displayId "C0040_tetR" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR> a sbol:Component ;
+    sbol:displayId "C0062_luxR_C0062_LuxR" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_LuxR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_luxR> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_LuxR> a sbol:SubComponent ;
+    sbol:displayId "C0062_LuxR" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_LuxR> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_luxR> a sbol:SubComponent ;
+    sbol:displayId "C0062_luxR" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC> a sbol:Component ;
+    sbol:displayId "C0080_araC_C0080_AraC" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_AraC>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_araC> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_AraC> a sbol:SubComponent ;
+    sbol:displayId "C0080_AraC" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_AraC> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_araC> a sbol:SubComponent ;
+    sbol:displayId "C0080_araC" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP> a sbol:Component ;
+    sbol:displayId "E0030_yfp_E0030_YFP" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_YFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_yfp> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_YFP> a sbol:SubComponent ;
+    sbol:displayId "E0030_YFP" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_YFP> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_yfp> a sbol:SubComponent ;
+    sbol:displayId "E0030_yfp" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP> a sbol:Component ;
+    sbol:displayId "E0040m_gfp_E0040m_GFP" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_GFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_gfp> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_GFP> a sbol:SubComponent ;
+    sbol:displayId "E0040m_GFP" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_GFP> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_gfp> a sbol:SubComponent ;
+    sbol:displayId "E0040m_gfp" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP> a sbol:Component ;
+    sbol:displayId "E1010m_rfp_E1010m_RFP" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_RFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_rfp> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_RFP> a sbol:SubComponent ;
+    sbol:displayId "E1010m_RFP" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_RFP> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_rfp> a sbol:SubComponent ;
+    sbol:displayId "E1010m_rfp" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/I13453_pBAD> a sbol:Component ;
+    sbol:displayId "I13453_pBAD" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "I13453_pBAD" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23102> a sbol:Component ;
+    sbol:displayId "J23102" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23102" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23103> a sbol:Component ;
+    sbol:displayId "J23103" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23103" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23107> a sbol:Component ;
+    sbol:displayId "J23107" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23107" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation> a sbol:Component ;
+    sbol:displayId "LacI_u43_IPTG_complex_formation" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/C0012m_LacI>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/IPTG>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/C0012m_LacI> a sbol:SubComponent ;
+    sbol:displayId "C0012m_LacI" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_LacI> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/IPTG> a sbol:SubComponent ;
+    sbol:displayId "IPTG" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/IPTG> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG> a sbol:SubComponent ;
+    sbol:displayId "LacI_u43_IPTG" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation> a sbol:Component ;
+    sbol:displayId "LuxR_u43_C6_HSL_complex_formation" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/C0062_LuxR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/C6_HSL>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/C0062_LuxR> a sbol:SubComponent ;
+    sbol:displayId "C0062_LuxR" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_LuxR> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/C6_HSL> a sbol:SubComponent ;
+    sbol:displayId "C6_HSL" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C6_HSL> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL> a sbol:SubComponent ;
+    sbol:displayId "LuxR_u43_C6_HSL" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X> a sbol:Component ;
+    sbol:displayId "NfMLZo6X" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X/LacZ_cassette2_1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name " " ;
+    sbol:role <https://identifiers.org/SO:0000110> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X/LacZ_cassette2_1> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette2_1" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0010_pLacI> a sbol:Component ;
+    sbol:displayId "R0010_pLacI" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "R0010_pLacI" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0040_pTet> a sbol:Component ;
+    sbol:displayId "R0040_pTet" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "R0040_pTet" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0063_pLuxR_pR> a sbol:Component ;
+    sbol:displayId "R0063_pLuxR_pR" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "R0063_pLuxR-pR" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation> a sbol:Component ;
+    sbol:displayId "TetR_u43_aTc_complex_formation" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/C0040_TetR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/TetR_u43_aTc>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/aTc> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/C0040_TetR> a sbol:SubComponent ;
+    sbol:displayId "C0040_TetR" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_TetR> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/TetR_u43_aTc> a sbol:SubComponent ;
+    sbol:displayId "TetR_u43_aTc" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/aTc> a sbol:SubComponent ;
+    sbol:displayId "aTc" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/aTc> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE> a sbol:Component ;
+    sbol:displayId "cre_CRE" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/CRE>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/cre> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/CRE> a sbol:SubComponent ;
+    sbol:displayId "CRE" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/CRE> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/cre> a sbol:SubComponent ;
+    sbol:displayId "cre" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Component_amp> a sbol:SubComponent ;
+    sbol:displayId "Component_amp" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/amp_region> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Component_ori> a sbol:SubComponent ;
+    sbol:displayId "Component_ori" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_pSB1A2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_kan> a sbol:SubComponent ;
+    sbol:displayId "Component_kan" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/kan_region> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_ori> a sbol:SubComponent ;
+    sbol:displayId "Component_ori" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_pSB1A2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2> a sbol:Component ;
+    sbol:displayId "ebfp2_eBFP2" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/eBFP2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/ebfp2> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/eBFP2> a sbol:SubComponent ;
+    sbol:displayId "eBFP2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/eBFP2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/ebfp2> a sbol:SubComponent ;
+    sbol:displayId "ebfp2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AB> a sbol:Component ;
+    sbol:displayId "DVA_AB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AB/Fusion_Site_A_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AB/LacZ_cassette2_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name " DVA_AB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AB/Fusion_Site_A_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_A_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AB/LacZ_cassette2_3> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette2_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF> a sbol:Component ;
+    sbol:displayId "DVA_AF" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF/Fusion_Site_A_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF/Fusion_Site_F_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF/LacZ_cassette_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name " DVA_AF" ;
+    sbol:role <https://identifiers.org/SO:0000804>,
+        <https://identifiers.org/ncit/NCIT:C1919> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF/Fusion_Site_A_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_A_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF/Fusion_Site_F_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_F_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF/LacZ_cassette_3> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF2/Fusion_Site_A_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_A_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF2/Fusion_Site_F_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_F_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF2/LacZ_cassette2_3> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette2_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF2/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_BC> a sbol:Component ;
+    sbol:displayId "DVA_BC" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_BC/Fusion_Site_B_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_BC/Fusion_Site_C_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_BC/LacZ_cassette2_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_BC/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name " DVA_BC" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_BC/Fusion_Site_B_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_BC/Fusion_Site_C_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_C_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_BC/LacZ_cassette2_3> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette2_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_BC/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_CD> a sbol:Component ;
+    sbol:displayId "DVA_CD" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_CD/Fusion_Site_C_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_CD/Fusion_Site_D_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_CD/LacZ_cassette2_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_CD/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name " DVA_CD" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_CD/Fusion_Site_C_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_C_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_CD/Fusion_Site_D_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_D_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_CD/LacZ_cassette2_3> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette2_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_CD/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DF> a sbol:Component ;
+    sbol:displayId "DVA_DF" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DF/Fusion_Site_D_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DF/Fusion_Site_F_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DF/LacZ_cassette2_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DF/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name " DVA_DF" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DF/Fusion_Site_D_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_D_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DF/Fusion_Site_F_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_F_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DF/LacZ_cassette2_3> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette2_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DF/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DG> a sbol:Component ;
+    sbol:displayId "DVA_DG" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DG/Fusion_Site_D_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DG/Fusion_Site_G_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DG/LacZ_cassette2_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DG/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name " DVA_DG" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DG/Fusion_Site_D_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_D_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DG/Fusion_Site_G_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_G_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DG/LacZ_cassette2_3> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette2_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DG/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DH> a sbol:Component ;
+    sbol:displayId "DVA_DH" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DH/Fusion_Site_D_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DH/Fusion_Site_H_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DH/LacZ_cassette2_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DH/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name " DVA_DH" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DH/Fusion_Site_D_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_D_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DH/Fusion_Site_H_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_H_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_H> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DH/LacZ_cassette2_3> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette2_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DH/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_FB> a sbol:Component ;
+    sbol:displayId "DVA_FB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_FB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_FB/Fusion_Site_F_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_FB/LacZ_cassette2_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_FB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name " DVA_FB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_FB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_FB/Fusion_Site_F_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_F_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_FB/LacZ_cassette2_3> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette2_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_FB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_GB> a sbol:Component ;
+    sbol:displayId "DVA_GB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_GB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_GB/Fusion_Site_G_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_GB/LacZ_cassette2_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_GB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name " DVA_GB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_GB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_GB/Fusion_Site_G_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_G_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_GB/LacZ_cassette2_3> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette2_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_GB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_AE> a sbol:Component ;
+    sbol:displayId "DVK_AE" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_AE/Fusion_Site_A_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_AE/Fusion_Site_E_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_AE/LacZ_cassette_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_AE/dvk_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name " DVK_AE" ;
+    sbol:role <https://identifiers.org/SO:0000804>,
+        <https://identifiers.org/ncit/NCIT:C1919> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_AE/Fusion_Site_A_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_A_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_AE/Fusion_Site_E_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_E_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_AE/LacZ_cassette_3> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_AE/dvk_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dvk_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_EF> a sbol:Component ;
+    sbol:displayId "DVK_EF" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_EF/Fusion_Site_E_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_EF/Fusion_Site_F_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_EF/LacZ_cassette_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_EF/dvk_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "DVK_EF" ;
+    sbol:role <https://identifiers.org/SO:0000804>,
+        <https://identifiers.org/ncit/NCIT:C1919> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_EF/Fusion_Site_E_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_E_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_EF/Fusion_Site_F_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_F_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_EF/LacZ_cassette_3> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_EF/dvk_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dvk_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_FG> a sbol:Component ;
+    sbol:displayId "DVK_FG" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_FG/Fusion_Site_F_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_FG/Fusion_Site_G_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_FG/LacZ_cassette_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_FG/dvk_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "DVK_FG" ;
+    sbol:role <https://identifiers.org/SO:0000804>,
+        <https://identifiers.org/ncit/NCIT:C1919> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_FG/Fusion_Site_F_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_F_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_FG/Fusion_Site_G_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_G_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_FG/LacZ_cassette_3> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_FG/dvk_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dvk_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_GH> a sbol:Component ;
+    sbol:displayId "DVK_GH" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_GH/Fusion_Site_G_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_GH/Fusion_Site_H_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_GH/LacZ_cassette_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_GH/dvk_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "DVK_GH" ;
+    sbol:role <https://identifiers.org/SO:0000804>,
+        <https://identifiers.org/ncit/NCIT:C1919> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_GH/Fusion_Site_G_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_G_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_GH/Fusion_Site_H_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_H_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_H> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_GH/LacZ_cassette_3> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_GH/dvk_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dvk_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/module1> a sbol:Component ;
+    sbol:displayId "module1" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/module1/DVA_AF2_50> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:type <https://identifiers.org/SBO:0000241> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/module1/DVA_AF2_50> a sbol:SubComponent ;
+    sbol:displayId "DVA_AF2_50" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE> a sbol:Component ;
+    sbol:displayId "pB0015_DE" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE/B0015_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE/Fusion_Site_D_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE/Fusion_Site_E_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pB0015_DE" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE/B0015_3> a sbol:SubComponent ;
+    sbol:displayId "B0015_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE/Fusion_Site_D_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_D_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE/Fusion_Site_E_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_E_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DF> a sbol:Component ;
+    sbol:displayId "pB0015_DF" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DF/B0015_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DF/Fusion_Site_D_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DF/Fusion_Site_F_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DF/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pB0015_DF" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DF/B0015_3> a sbol:SubComponent ;
+    sbol:displayId "B0015_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DF/Fusion_Site_D_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_D_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DF/Fusion_Site_F_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_F_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DF/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DG> a sbol:Component ;
+    sbol:displayId "pB0015_DG" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DG/B0015_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DG/Fusion_Site_D_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DG/Fusion_Site_G_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DG/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pB0015_DG" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DG/B0015_3> a sbol:SubComponent ;
+    sbol:displayId "B0015_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DG/Fusion_Site_D_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_D_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DG/Fusion_Site_G_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_G_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DG/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DH> a sbol:Component ;
+    sbol:displayId "pB0015_DH" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DH/B0015_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DH/Fusion_Site_D_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DH/Fusion_Site_H_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DH/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pB0015_DH" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DH/B0015_3> a sbol:SubComponent ;
+    sbol:displayId "B0015_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DH/Fusion_Site_D_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_D_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DH/Fusion_Site_H_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_H_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_H> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DH/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0032_BC> a sbol:Component ;
+    sbol:displayId "pB0032_BC" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0032_BC/B0032_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0032_BC/Fusion_Site_B_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0032_BC/Fusion_Site_C_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0032_BC/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pB0032_BC" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0032_BC/B0032_3> a sbol:SubComponent ;
+    sbol:displayId "B0032_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0032_BC/Fusion_Site_B_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0032_BC/Fusion_Site_C_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_C_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0032_BC/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0033_BC> a sbol:Component ;
+    sbol:displayId "pB0033_BC" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0033_BC/B0033_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0033_BC/Fusion_Site_B_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0033_BC/Fusion_Site_C_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0033_BC/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pB0033_BC" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0033_BC/B0033_3> a sbol:SubComponent ;
+    sbol:displayId "B0033_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0033_BC/Fusion_Site_B_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0033_BC/Fusion_Site_C_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_C_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0033_BC/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC> a sbol:Component ;
+    sbol:displayId "pB0034_BC" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC/B0034_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC/Fusion_Site_B_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC/Fusion_Site_C_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pB0034_BC" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC/B0034_3> a sbol:SubComponent ;
+    sbol:displayId "B0034_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC/Fusion_Site_B_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC/Fusion_Site_C_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_C_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD> a sbol:Component ;
+    sbol:displayId "pE0030_CD" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD/E0030_yfp_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD/Fusion_Site_C_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD/Fusion_Site_D_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pE0030_CD" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD/E0030_yfp_3> a sbol:SubComponent ;
+    sbol:displayId "E0030_yfp_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD/Fusion_Site_C_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_C_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD/Fusion_Site_D_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_D_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0040_CD> a sbol:Component ;
+    sbol:displayId "pE0040_CD" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0040_CD/E0040m_gfp_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0040_CD/Fusion_Site_C_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0040_CD/Fusion_Site_D_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0040_CD/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pE0040_CD" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0040_CD/E0040m_gfp_3> a sbol:SubComponent ;
+    sbol:displayId "E0040m_gfp_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0040_CD/Fusion_Site_C_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_C_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0040_CD/Fusion_Site_D_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_D_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0040_CD/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE1010_CD> a sbol:Component ;
+    sbol:displayId "pE1010_CD" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE1010_CD/E1010m_rfp_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE1010_CD/Fusion_Site_C_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE1010_CD/Fusion_Site_D_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE1010_CD/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pE1010_CD" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE1010_CD/E1010m_rfp_3> a sbol:SubComponent ;
+    sbol:displayId "E1010m_rfp_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE1010_CD/Fusion_Site_C_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_C_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE1010_CD/Fusion_Site_D_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_D_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE1010_CD/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB> a sbol:Component ;
+    sbol:displayId "pJ23100_AB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB/Fusion_Site_A_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB/J23100_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pJ23100_AB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB/Fusion_Site_A_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_A_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB/J23100_3> a sbol:SubComponent ;
+    sbol:displayId "J23100_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_EB> a sbol:Component ;
+    sbol:displayId "pJ23100_EB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_EB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_EB/Fusion_Site_E_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_EB/J23100_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_EB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pJ23100_EB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_EB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_EB/Fusion_Site_E_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_E_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_EB/J23100_3> a sbol:SubComponent ;
+    sbol:displayId "J23100_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_EB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_FB> a sbol:Component ;
+    sbol:displayId "pJ23100_FB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_FB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_FB/Fusion_Site_F_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_FB/J23100_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_FB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pJ23100_FB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_FB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_FB/Fusion_Site_F_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_F_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_FB/J23100_3> a sbol:SubComponent ;
+    sbol:displayId "J23100_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_FB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_GB> a sbol:Component ;
+    sbol:displayId "pJ23100_GB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_GB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_GB/Fusion_Site_G_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_GB/J23100_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_GB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pJ23100_GB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_GB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_GB/Fusion_Site_G_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_G_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_GB/J23100_3> a sbol:SubComponent ;
+    sbol:displayId "J23100_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_GB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_AB> a sbol:Component ;
+    sbol:displayId "pJ23106_AB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_AB/Fusion_Site_A_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_AB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_AB/J23106_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_AB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pJ23106_AB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_AB/Fusion_Site_A_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_A_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_AB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_AB/J23106_3> a sbol:SubComponent ;
+    sbol:displayId "J23106_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23106> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_AB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_EB> a sbol:Component ;
+    sbol:displayId "pJ23106_EB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_EB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_EB/Fusion_Site_E_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_EB/J23106_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_EB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pJ23106_EB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_EB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_EB/Fusion_Site_E_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_E_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_EB/J23106_3> a sbol:SubComponent ;
+    sbol:displayId "J23106_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23106> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_EB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_FB> a sbol:Component ;
+    sbol:displayId "pJ23106_FB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_FB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_FB/Fusion_Site_F_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_FB/J23106_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_FB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pJ23106_FB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_FB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_FB/Fusion_Site_F_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_F_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_FB/J23106_3> a sbol:SubComponent ;
+    sbol:displayId "J23106_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23106> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_FB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_GB> a sbol:Component ;
+    sbol:displayId "pJ23106_GB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_GB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_GB/Fusion_Site_G_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_GB/J23106_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_GB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pJ23106_GB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_GB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_GB/Fusion_Site_G_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_G_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_GB/J23106_3> a sbol:SubComponent ;
+    sbol:displayId "J23106_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23106> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_GB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_AB> a sbol:Component ;
+    sbol:displayId "pJ23116_AB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_AB/Fusion_Site_A_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_AB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_AB/J23116_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_AB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pJ23116_AB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_AB/Fusion_Site_A_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_A_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_AB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_AB/J23116_3> a sbol:SubComponent ;
+    sbol:displayId "J23116_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_AB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_EB> a sbol:Component ;
+    sbol:displayId "pJ23116_EB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_EB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_EB/Fusion_Site_E_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_EB/J23116_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_EB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pJ23116_EB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_EB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_EB/Fusion_Site_E_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_E_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_EB/J23116_3> a sbol:SubComponent ;
+    sbol:displayId "J23116_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_EB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_FB> a sbol:Component ;
+    sbol:displayId "pJ23116_FB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_FB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_FB/Fusion_Site_F_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_FB/J23116_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_FB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pJ23116_FB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_FB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_FB/Fusion_Site_F_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_F_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_FB/J23116_3> a sbol:SubComponent ;
+    sbol:displayId "J23116_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_FB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_GB> a sbol:Component ;
+    sbol:displayId "pJ23116_GB" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_GB/Fusion_Site_B_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_GB/Fusion_Site_G_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_GB/J23116_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_GB/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name "pJ23116_GB" ;
+    sbol:role <https://identifiers.org/SO:0000637> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_GB/Fusion_Site_B_4> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_B_4" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_GB/Fusion_Site_G_2> a sbol:SubComponent ;
+    sbol:displayId "Fusion_Site_G_2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_GB/J23116_3> a sbol:SubComponent ;
+    sbol:displayId "J23116_3" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_GB/dva_backbone_core_5> a sbol:SubComponent ;
+    sbol:displayId "dva_backbone_core_5" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose> a sbol:Component ;
+    sbol:displayId "AraC_u43_Arabinose" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "AraC+Arabinose" ;
+    sbol:type <https://identifiers.org/SBO:0000253> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Arabinose> a sbol:Component ;
+    sbol:displayId "Arabinose" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Arabinose" ;
+    sbol:type <https://identifiers.org/SBO:0000247> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI> a sbol:Component ;
+    sbol:displayId "C0012m_laclI" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0012m_laclI" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR> a sbol:Component ;
+    sbol:displayId "C0040_tetR" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0040_tetR" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR> a sbol:Component ;
+    sbol:displayId "C0062_luxR" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0062_luxR" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC> a sbol:Component ;
+    sbol:displayId "C0080_araC" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0080_araC" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C6_HSL> a sbol:Component ;
+    sbol:displayId "C6_HSL" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C6_HSL" ;
+    sbol:type <https://identifiers.org/SBO:0000247> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/CRE> a sbol:Component ;
+    sbol:displayId "CRE" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "CRE" ;
+    sbol:type <https://identifiers.org/SBO:0000252> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_YFP> a sbol:Component ;
+    sbol:displayId "E0030_YFP" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E0030_YFP" ;
+    sbol:type <https://identifiers.org/SBO:0000252> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_GFP> a sbol:Component ;
+    sbol:displayId "E0040m_GFP" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E0040m_GFP" ;
+    sbol:type <https://identifiers.org/SBO:0000252> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_RFP> a sbol:Component ;
+    sbol:displayId "E1010m_RFP" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E1010m_RFP" ;
+    sbol:type <https://identifiers.org/SBO:0000252> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/IPTG> a sbol:Component ;
+    sbol:displayId "IPTG" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "IPTG" ;
+    sbol:type <https://identifiers.org/SBO:0000247> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG> a sbol:Component ;
+    sbol:displayId "LacI_u43_IPTG" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "LacI+IPTG" ;
+    sbol:type <https://identifiers.org/SBO:0000253> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL> a sbol:Component ;
+    sbol:displayId "LuxR_u43_C6_HSL" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "LuxR+C6_HSL" ;
+    sbol:type <https://identifiers.org/SBO:0000253> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc> a sbol:Component ;
+    sbol:displayId "TetR_u43_aTc" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "TetR+aTc" ;
+    sbol:type <https://identifiers.org/SBO:0000253> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/aTc> a sbol:Component ;
+    sbol:displayId "aTc" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "aTc" ;
+    sbol:type <https://identifiers.org/SBO:0000247> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre> a sbol:Component ;
+    sbol:displayId "cre" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "cre" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/eBFP2> a sbol:Component ;
+    sbol:displayId "eBFP2" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "eBFP2" ;
+    sbol:type <https://identifiers.org/SBO:0000252> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2> a sbol:Component ;
+    sbol:displayId "ebfp2" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "ebfp2" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF2> a sbol:Component ;
+    sbol:displayId "DVA_AF2" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF2/Fusion_Site_A_2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF2/Fusion_Site_F_4>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF2/LacZ_cassette2_3>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF2/dva_backbone_core_5> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit> ;
+    sbol:name " DVA_AF2" ;
+    sbol:role <https://identifiers.org/SO:0000804>,
+        <https://identifiers.org/ncit/NCIT:C1919> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032> a sbol:Component ;
+    sbol:displayId "B0032" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "B0032" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033> a sbol:Component ;
+    sbol:displayId "B0033" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "B0033" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034> a sbol:Component ;
+    sbol:displayId "B0034" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "B0034" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_LacI> a sbol:Component ;
+    sbol:displayId "C0012m_LacI" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0012m_LacI" ;
+    sbol:type <https://identifiers.org/SBO:0000252> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_TetR> a sbol:Component ;
+    sbol:displayId "C0040_TetR" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0040_TetR" ;
+    sbol:type <https://identifiers.org/SBO:0000252> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_LuxR> a sbol:Component ;
+    sbol:displayId "C0062_LuxR" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0062_LuxR" ;
+    sbol:type <https://identifiers.org/SBO:0000252> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_AraC> a sbol:Component ;
+    sbol:displayId "C0080_AraC" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0080_AraC" ;
+    sbol:type <https://identifiers.org/SBO:0000252> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/amp_region> a sbol:Component ;
+    sbol:displayId "amp_region" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:role <https://identifiers.org/SO:0000804>,
+        <https://identifiers.org/ncit/NCIT:C17449> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/kan_region> a sbol:Component ;
+    sbol:displayId "kan_region" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:role <https://identifiers.org/SO:0000804>,
+        <https://identifiers.org/ncit/NCIT:C17449> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp> a sbol:Component ;
+    sbol:displayId "E0030_yfp" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E0030_yfp" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp> a sbol:Component ;
+    sbol:displayId "E0040m_gfp" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E0040m_gfp" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp> a sbol:Component ;
+    sbol:displayId "E1010m_rfp" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E1010m_rfp" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_pSB1A2> a sbol:Component ;
+    sbol:displayId "origin_of_replication_pSB1A2" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:role <https://identifiers.org/SO:0000296> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_H> a sbol:Component ;
+    sbol:displayId "Fusion_Site_H" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_H" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> a sbol:Component ;
+    sbol:displayId "B0015" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "B0015" ;
+    sbol:role <https://identifiers.org/SO:0000141> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> a sbol:Component ;
+    sbol:displayId "J23100" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23100" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23106> a sbol:Component ;
+    sbol:displayId "J23106" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23106" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116> a sbol:Component ;
+    sbol:displayId "J23116" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23116" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> a sbol:Component ;
+    sbol:displayId "dvk_backbone_core" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_kan>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_ori> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:role <https://identifiers.org/SO:0000755> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette> a sbol:Component ;
+    sbol:displayId "LacZ_cassette" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "LacZ_cassette" ;
+    sbol:role <https://identifiers.org/SO:0000804> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E> a sbol:Component ;
+    sbol:displayId "Fusion_Site_E" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_E" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A> a sbol:Component ;
+    sbol:displayId "Fusion_Site_A" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_A" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> a sbol:Component ;
+    sbol:displayId "Fusion_Site_C" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_C" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G> a sbol:Component ;
+    sbol:displayId "Fusion_Site_G" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_G" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F> a sbol:Component ;
+    sbol:displayId "Fusion_Site_F" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_F" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> a sbol:Component ;
+    sbol:displayId "LacZ_cassette2" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "LacZ_cassette2" ;
+    sbol:role <https://identifiers.org/SO:0000804> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> a sbol:Component ;
+    sbol:displayId "Fusion_Site_D" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_D" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> a sbol:Component ;
+    sbol:displayId "Fusion_Site_B" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_B" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> a sbol:Component ;
+    sbol:displayId "dva_backbone_core" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Component_amp>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Component_ori> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:role <https://identifiers.org/SO:0000755> ;
+    sbol:type <https://identifiers.org/SBO:0000251> .
+

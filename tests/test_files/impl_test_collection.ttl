@@ -1,0 +1,373 @@
+@prefix backport: <https://sbols.org/backport/2_3#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <http://wiki.synbiohub.org/wiki/Terms/synbiohub#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sbol: <http://sbols.org/v3#> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/impl_test_collection> a sbol:Collection ;
+    dc:creator "Gonzalo Vidal" ;
+    dcterms:created "2026-02-04T21:47:15.481Z",
+        "2026-02-04T21:47:33.716Z",
+        "2026-02-04T21:47:42.298Z",
+        "2026-04-14T22:29:25.681Z",
+        "2026-05-14T00:08:59.904Z" ;
+    dcterms:modified "2026-05-07T17:11:50" ;
+    sbol:description "test implementations of moclo plasmids" ;
+    sbol:displayId "impl_test_collection" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    sbol:member <https://synbiohub.org/user/Gon/impl_test/1/DVA_AB_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/DVA_AF2_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/DVA_BC_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/DVA_CD_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/DVA_DF_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/DVA_DG_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/DVA_DH_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/DVA_FB_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/DVA_GB_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/DVK_AE_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/DVK_EF_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/DVK_FG_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/DVK_GH_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pB0015_DE_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pB0015_DF_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pB0015_DG_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pB0015_DH_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pB0032_BC_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pB0033_BC_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pB0034_BC_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pE0030_CD_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pE0040_CD_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pE1010_CD_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pJ23100_AB_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pJ23100_EB_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pJ23100_FB_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pJ23100_GB_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pJ23106_AB_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pJ23106_EB_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pJ23106_FB_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pJ23106_GB_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pJ23116_AB_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pJ23116_EB_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pJ23116_FB_impl>,
+        <https://synbiohub.org/user/Gon/impl_test/1/pJ23116_GB_impl> ;
+    sbol:name "implementations_collection" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/impl_test_collection> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/impl_test_collection/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/DVA_AB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AB> ;
+    sbol:displayId "DVA_AB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/DVA_AB_impl> ;
+    prov:wasGeneratedBy <http://buildcompiler.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/DVA_AB_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/DVA_AF2_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AF2> ;
+    sbol:displayId "DVA_AF2_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/DVA_AF2_impl> ;
+    prov:wasGeneratedBy <http://buildcompiler.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/DVA_AF2_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/DVA_BC_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_BC> ;
+    sbol:displayId "DVA_BC_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/DVA_BC_impl> ;
+    prov:wasGeneratedBy <http://buildcompiler.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/DVA_BC_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/DVA_CD_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_CD> ;
+    sbol:displayId "DVA_CD_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/DVA_CD_impl> ;
+    prov:wasGeneratedBy <http://buildcompiler.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/DVA_CD_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/DVA_DF_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DF> ;
+    sbol:displayId "DVA_DF_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/DVA_DF_impl> ;
+    prov:wasGeneratedBy <http://buildcompiler.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/DVA_DF_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/DVA_DG_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DG> ;
+    sbol:displayId "DVA_DG_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/DVA_DG_impl> ;
+    prov:wasGeneratedBy <http://buildcompiler.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/DVA_DG_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/DVA_DH_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DH> ;
+    sbol:displayId "DVA_DH_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/DVA_DH_impl> ;
+    prov:wasGeneratedBy <http://buildcompiler.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/DVA_DH_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/DVA_FB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_FB> ;
+    sbol:displayId "DVA_FB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/DVA_FB_impl> ;
+    prov:wasGeneratedBy <http://buildcompiler.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/DVA_FB_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/DVA_GB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_GB> ;
+    sbol:displayId "DVA_GB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/DVA_GB_impl> ;
+    prov:wasGeneratedBy <http://buildcompiler.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/DVA_GB_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/DVK_AE_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_AE> ;
+    sbol:displayId "DVK_AE_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/DVK_AE_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/DVK_AE_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/DVK_EF_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_EF> ;
+    sbol:displayId "DVK_EF_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/DVK_EF_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/DVK_EF_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/DVK_FG_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_FG> ;
+    sbol:displayId "DVK_FG_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/DVK_FG_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/DVK_FG_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/DVK_GH_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVK_GH> ;
+    sbol:displayId "DVK_GH_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/DVK_GH_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/DVK_GH_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pB0015_DE_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE> ;
+    sbol:displayId "pB0015_DE_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pB0015_DE_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pB0015_DE_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pB0015_DF_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DF> ;
+    sbol:displayId "pB0015_DF_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pB0015_DF_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pB0015_DF_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pB0015_DG_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DG> ;
+    sbol:displayId "pB0015_DG_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pB0015_DG_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pB0015_DG_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pB0015_DH_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DH> ;
+    sbol:displayId "pB0015_DH_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pB0015_DH_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pB0015_DH_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pB0032_BC_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0032_BC> ;
+    sbol:displayId "pB0032_BC_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pB0032_BC_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pB0032_BC_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pB0033_BC_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0033_BC> ;
+    sbol:displayId "pB0033_BC_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pB0033_BC_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pB0033_BC_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pB0034_BC_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC> ;
+    sbol:displayId "pB0034_BC_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pB0034_BC_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pB0034_BC_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pE0030_CD_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD> ;
+    sbol:displayId "pE0030_CD_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pE0030_CD_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pE0030_CD_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pE0040_CD_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0040_CD> ;
+    sbol:displayId "pE0040_CD_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pE0040_CD_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pE0040_CD_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pE1010_CD_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE1010_CD> ;
+    sbol:displayId "pE1010_CD_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pE1010_CD_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pE1010_CD_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pJ23100_AB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB> ;
+    sbol:displayId "pJ23100_AB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pJ23100_AB_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pJ23100_AB_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pJ23100_EB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_EB> ;
+    sbol:displayId "pJ23100_EB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pJ23100_EB_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pJ23100_EB_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pJ23100_FB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_FB> ;
+    sbol:displayId "pJ23100_FB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pJ23100_FB_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pJ23100_FB_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pJ23100_GB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_GB> ;
+    sbol:displayId "pJ23100_GB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pJ23100_GB_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pJ23100_GB_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pJ23106_AB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_AB> ;
+    sbol:displayId "pJ23106_AB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pJ23106_AB_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pJ23106_AB_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pJ23106_EB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_EB> ;
+    sbol:displayId "pJ23106_EB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pJ23106_EB_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pJ23106_EB_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pJ23106_FB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_FB> ;
+    sbol:displayId "pJ23106_FB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pJ23106_FB_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pJ23106_FB_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pJ23106_GB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_GB> ;
+    sbol:displayId "pJ23106_GB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pJ23106_GB_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pJ23106_GB_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pJ23116_AB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_AB> ;
+    sbol:displayId "pJ23116_AB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pJ23116_AB_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pJ23116_AB_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pJ23116_EB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_EB> ;
+    sbol:displayId "pJ23116_EB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pJ23116_EB_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pJ23116_EB_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pJ23116_FB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_FB> ;
+    sbol:displayId "pJ23116_FB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pJ23116_FB_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pJ23116_FB_impl/1> .
+
+<https://synbiohub.org/user/Gon/impl_test/1/pJ23116_GB_impl> a sbol:Implementation ;
+    sbol:built <https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_GB> ;
+    sbol:displayId "pJ23116_GB_impl" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/impl_test> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/impl_test/1/pJ23116_GB_impl> ;
+    prov:wasGeneratedBy <https://SBOL2Build.org/plasmid_dna_extraction/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/impl_test/pJ23116_GB_impl/1> .
+

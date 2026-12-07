@@ -1,0 +1,2597 @@
+@prefix backport: <https://sbols.org/backport/2_3#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ns1: <http://wiki.synbiohub.org/wiki/Terms/synbiohub#> .
+@prefix ns2: <http://purl.obolibrary.org/obo/> .
+@prefix ns3: <https://wiki.synbiohub.org/wiki/Terms/synbiohub#> .
+@prefix ns4: <https://sbolcanvas.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sbol: <http://sbols.org/v3#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_complex_formation> a sbol:Interaction ;
+    sbol:displayId "AraC_u43_Arabinose_complex_formation" ;
+    sbol:hasParticipation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_product>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_complex_formation/Arabinose_reactor>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_complex_formation/C0080_AraC_reactor> ;
+    sbol:type <https://identifiers.org/SBO:0000177> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_complex_formation/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_product> a sbol:Participation ;
+    sbol:displayId "AraC_u43_Arabinose_product" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_product/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_complex_formation/Arabinose_reactor> a sbol:Participation ;
+    sbol:displayId "Arabinose_reactor" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/Arabinose> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_complex_formation/Arabinose_reactor/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_complex_formation/C0080_AraC_reactor> a sbol:Participation ;
+    sbol:displayId "C0080_AraC_reactor" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/C0080_AraC> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_complex_formation/C0080_AraC_reactor/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/Arabinose>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/C0080_AraC> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_LacI_production> a sbol:Interaction ;
+    sbol:displayId "C0012m_LacI_production" ;
+    sbol:hasParticipation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_LacI_production/C0012m_LacI_product>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_LacI_production/C0012m_laclI_template> ;
+    sbol:type <https://identifiers.org/SBO:0000589> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0012m_laclI_C0012m_LacI/C0012m_LacI_production/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_LacI_production/C0012m_LacI_product> a sbol:Participation ;
+    sbol:displayId "C0012m_LacI_product" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_LacI> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0012m_laclI_C0012m_LacI/C0012m_LacI_production/C0012m_LacI_product/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_LacI_production/C0012m_laclI_template> a sbol:Participation ;
+    sbol:displayId "C0012m_laclI_template" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_laclI> ;
+    sbol:role <http://sbols.org/v2#template> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0012m_laclI_C0012m_LacI/C0012m_LacI_production/C0012m_laclI_template/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_LacI>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_laclI> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_TetR_production> a sbol:Interaction ;
+    sbol:displayId "C0040_TetR_production" ;
+    sbol:hasParticipation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_TetR_production/C0040_TetR_product>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_TetR_production/C0040_tetR_template> ;
+    sbol:type <https://identifiers.org/SBO:0000589> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0040_tetR_C0040_TetR/C0040_TetR_production/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_TetR_production/C0040_TetR_product> a sbol:Participation ;
+    sbol:displayId "C0040_TetR_product" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_TetR> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0040_tetR_C0040_TetR/C0040_TetR_production/C0040_TetR_product/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_TetR_production/C0040_tetR_template> a sbol:Participation ;
+    sbol:displayId "C0040_tetR_template" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_tetR> ;
+    sbol:role <http://sbols.org/v2#template> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0040_tetR_C0040_TetR/C0040_TetR_production/C0040_tetR_template/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_TetR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_tetR> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_LuxR_production> a sbol:Interaction ;
+    sbol:displayId "C0062_LuxR_production" ;
+    sbol:hasParticipation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_LuxR_production/C0062_LuxR_product>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_LuxR_production/C0062_luxR_template> ;
+    sbol:type <https://identifiers.org/SBO:0000589> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0062_luxR_C0062_LuxR/C0062_LuxR_production/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_LuxR_production/C0062_LuxR_product> a sbol:Participation ;
+    sbol:displayId "C0062_LuxR_product" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_LuxR> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0062_luxR_C0062_LuxR/C0062_LuxR_production/C0062_LuxR_product/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_LuxR_production/C0062_luxR_template> a sbol:Participation ;
+    sbol:displayId "C0062_luxR_template" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_luxR> ;
+    sbol:role <http://sbols.org/v2#template> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0062_luxR_C0062_LuxR/C0062_LuxR_production/C0062_luxR_template/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_LuxR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_luxR> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_AraC_production> a sbol:Interaction ;
+    sbol:displayId "C0080_AraC_production" ;
+    sbol:hasParticipation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_AraC_production/C0080_AraC_product>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_AraC_production/C0080_araC_template> ;
+    sbol:type <https://identifiers.org/SBO:0000589> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0080_araC_C0080_AraC/C0080_AraC_production/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_AraC_production/C0080_AraC_product> a sbol:Participation ;
+    sbol:displayId "C0080_AraC_product" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_AraC> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0080_araC_C0080_AraC/C0080_AraC_production/C0080_AraC_product/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_AraC_production/C0080_araC_template> a sbol:Participation ;
+    sbol:displayId "C0080_araC_template" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_araC> ;
+    sbol:role <http://sbols.org/v2#template> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0080_araC_C0080_AraC/C0080_AraC_production/C0080_araC_template/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_AraC>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_araC> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/CIDARMoCloParts_collection> a sbol:Collection ;
+    ns2:OBI_0001617 "26479688" ;
+    dc:creator "Gonzalo Vidal" ;
+    dcterms:created "2025-10-22T02:22:33.481Z",
+        "2025-10-22T02:23:04.013Z",
+        "2026-04-30T18:48:21.998Z" ;
+    sbol:description "Collection of genetic parts from the CIDAR MoClo kit" ;
+    sbol:displayId "CIDARMoCloParts_collection" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:member <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Arabinose>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD12>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD12_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD2_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD8>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD8_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_LacI>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_LacI_proteinSequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_TetR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_TetR_proteinSequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_LuxR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_LuxR_proteinSequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_AraC>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_AraC_proteinSequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C6_HSL>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/CRE>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/CRE_proteinSequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_YFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_YFP_proteinSequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_GFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_GFP_proteinSequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_RFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_RFP_proteinSequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_H>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_H_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/I13453_pBAD>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/I13453_pBAD_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/IPTG>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23102>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23102_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23103>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23103_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23106>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23106_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23107>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23107_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2_Layout>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X_Layout>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0010_pLacI>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0010_pLacI_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0040_pTet>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0040_pTet_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0063_pLuxR_pR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0063_pLuxR_pR_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/aTc>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/amp_region>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/amp_region_seq>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core_seq>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core_seq>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/eBFP2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/eBFP2_proteinSequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_sequence>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/kan_region>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/kan_region_seq>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_pSB1A2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_seq> ;
+    sbol:name "CIDAR MoClo Parts" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/CIDARMoCloParts_collection> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/CIDARMoCloParts_collection/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_YFP_production> a sbol:Interaction ;
+    sbol:displayId "E0030_YFP_production" ;
+    sbol:hasParticipation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_YFP_production/E0030_YFP_product>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_YFP_production/E0030_yfp_template> ;
+    sbol:type <https://identifiers.org/SBO:0000589> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0030_yfp_E0030_YFP/E0030_YFP_production/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_YFP_production/E0030_YFP_product> a sbol:Participation ;
+    sbol:displayId "E0030_YFP_product" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_YFP> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0030_yfp_E0030_YFP/E0030_YFP_production/E0030_YFP_product/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_YFP_production/E0030_yfp_template> a sbol:Participation ;
+    sbol:displayId "E0030_yfp_template" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_yfp> ;
+    sbol:role <http://sbols.org/v2#template> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0030_yfp_E0030_YFP/E0030_YFP_production/E0030_yfp_template/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_YFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_yfp> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_GFP_production> a sbol:Interaction ;
+    sbol:displayId "E0040m_GFP_production" ;
+    sbol:hasParticipation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_GFP_production/E0040m_GFP_product>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_GFP_production/E0040m_gfp_template> ;
+    sbol:type <https://identifiers.org/SBO:0000589> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0040m_gfp_E0040m_GFP/E0040m_GFP_production/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_GFP_production/E0040m_GFP_product> a sbol:Participation ;
+    sbol:displayId "E0040m_GFP_product" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_GFP> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0040m_gfp_E0040m_GFP/E0040m_GFP_production/E0040m_GFP_product/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_GFP_production/E0040m_gfp_template> a sbol:Participation ;
+    sbol:displayId "E0040m_gfp_template" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_gfp> ;
+    sbol:role <http://sbols.org/v2#template> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0040m_gfp_E0040m_GFP/E0040m_GFP_production/E0040m_gfp_template/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_GFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_gfp> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_RFP_production> a sbol:Interaction ;
+    sbol:displayId "E1010m_RFP_production" ;
+    sbol:hasParticipation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_RFP_production/E1010m_RFP_product>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_RFP_production/E1010m_rfp_template> ;
+    sbol:type <https://identifiers.org/SBO:0000589> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E1010m_rfp_E1010m_RFP/E1010m_RFP_production/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_RFP_production/E1010m_RFP_product> a sbol:Participation ;
+    sbol:displayId "E1010m_RFP_product" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_RFP> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E1010m_rfp_E1010m_RFP/E1010m_RFP_production/E1010m_RFP_product/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_RFP_production/E1010m_rfp_template> a sbol:Participation ;
+    sbol:displayId "E1010m_rfp_template" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_rfp> ;
+    sbol:role <http://sbols.org/v2#template> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E1010m_rfp_E1010m_RFP/E1010m_RFP_production/E1010m_rfp_template/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_RFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_rfp> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/C0012m_LacI>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/IPTG>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_complex_formation> a sbol:Interaction ;
+    sbol:displayId "LacI_u43_IPTG_complex_formation" ;
+    sbol:hasParticipation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_complex_formation/C0012m_LacI_reactor>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_complex_formation/IPTG_reactor>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_product> ;
+    sbol:type <https://identifiers.org/SBO:0000177> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_complex_formation/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_complex_formation/C0012m_LacI_reactor> a sbol:Participation ;
+    sbol:displayId "C0012m_LacI_reactor" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/C0012m_LacI> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_complex_formation/C0012m_LacI_reactor/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_complex_formation/IPTG_reactor> a sbol:Participation ;
+    sbol:displayId "IPTG_reactor" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/IPTG> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_complex_formation/IPTG_reactor/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_product> a sbol:Participation ;
+    sbol:displayId "LacI_u43_IPTG_product" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_product/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/C0062_LuxR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/C6_HSL>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_complex_formation> a sbol:Interaction ;
+    sbol:displayId "LuxR_u43_C6_HSL_complex_formation" ;
+    sbol:hasParticipation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_complex_formation/C0062_LuxR_reactor>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_complex_formation/C6_HSL_reactor>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_product> ;
+    sbol:type <https://identifiers.org/SBO:0000177> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_complex_formation/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_complex_formation/C0062_LuxR_reactor> a sbol:Participation ;
+    sbol:displayId "C0062_LuxR_reactor" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/C0062_LuxR> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_complex_formation/C0062_LuxR_reactor/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_complex_formation/C6_HSL_reactor> a sbol:Participation ;
+    sbol:displayId "C6_HSL_reactor" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/C6_HSL> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_complex_formation/C6_HSL_reactor/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_product> a sbol:Participation ;
+    sbol:displayId "LuxR_u43_C6_HSL_product" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_product/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X/LacZ_cassette2_1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X/LacZ_cassette2_1/location0> a sbol:Range ;
+    sbol:displayId "location0" ;
+    sbol:end "498" ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X_sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start "1" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X> ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/NfMLZo6X/NfMLZo6XAnnotation0/location0/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/C0040_TetR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/TetR_u43_aTc>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/aTc> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/TetR_u43_aTc_complex_formation> a sbol:Interaction ;
+    sbol:displayId "TetR_u43_aTc_complex_formation" ;
+    sbol:hasParticipation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/TetR_u43_aTc_complex_formation/C0040_TetR_reactor>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/TetR_u43_aTc_complex_formation/TetR_u43_aTc_product>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/TetR_u43_aTc_complex_formation/aTc_reactor> ;
+    sbol:type <https://identifiers.org/SBO:0000177> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/TetR_u43_aTc_complex_formation/TetR_u43_aTc_complex_formation/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/TetR_u43_aTc_complex_formation/C0040_TetR_reactor> a sbol:Participation ;
+    sbol:displayId "C0040_TetR_reactor" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/C0040_TetR> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/TetR_u43_aTc_complex_formation/TetR_u43_aTc_complex_formation/C0040_TetR_reactor/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/TetR_u43_aTc_complex_formation/TetR_u43_aTc_product> a sbol:Participation ;
+    sbol:displayId "TetR_u43_aTc_product" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/TetR_u43_aTc> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/TetR_u43_aTc_complex_formation/TetR_u43_aTc_complex_formation/TetR_u43_aTc_product/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/TetR_u43_aTc_complex_formation/aTc_reactor> a sbol:Participation ;
+    sbol:displayId "aTc_reactor" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/aTc> ;
+    sbol:role <https://identifiers.org/SBO:0000010> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/TetR_u43_aTc_complex_formation/TetR_u43_aTc_complex_formation/aTc_reactor/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/CRE_production> a sbol:Interaction ;
+    sbol:displayId "CRE_production" ;
+    sbol:hasParticipation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/CRE_production/CRE_product>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/CRE_production/cre_template> ;
+    sbol:type <https://identifiers.org/SBO:0000589> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/cre_CRE/CRE_production/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/CRE_production/CRE_product> a sbol:Participation ;
+    sbol:displayId "CRE_product" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/CRE> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/cre_CRE/CRE_production/CRE_product/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/CRE_production/cre_template> a sbol:Participation ;
+    sbol:displayId "cre_template" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/cre> ;
+    sbol:role <http://sbols.org/v2#template> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/cre_CRE/CRE_production/cre_template/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/CRE>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/cre> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Component_amp/amp> a sbol:Range ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "amp" ;
+    sbol:end "1996" ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start "1031" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dva_backbone_core/amp_region_annotation/amp/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Component_ori/ori> a sbol:Range ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "ori" ;
+    sbol:end "860" ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start "272" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dva_backbone_core/origin_of_replication_pSB1A2_annotation/ori/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Component_amp>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Component_ori> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_kan/kan> a sbol:Range ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "kan" ;
+    sbol:end "1929" ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start "1103" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/kan_region_annotation/kan/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_ori/ori> a sbol:Range ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "ori" ;
+    sbol:end "870" ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core_seq> ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start "282" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> ;
+    backport:sbol2LocationSequenceNull true ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/origin_of_replication_pSB1A2_annotation/ori/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_kan>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_ori> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/Interface1> a sbol:Interface ;
+    sbol:displayId "Interface1" ;
+    sbol:nondirectional <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/eBFP2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/ebfp2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/eBFP2_production> a sbol:Interaction ;
+    sbol:displayId "eBFP2_production" ;
+    sbol:hasParticipation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/eBFP2_production/eBFP2_product>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/eBFP2_production/ebfp2_template> ;
+    sbol:type <https://identifiers.org/SBO:0000589> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/ebfp2_eBFP2/eBFP2_production/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/eBFP2_production/eBFP2_product> a sbol:Participation ;
+    sbol:displayId "eBFP2_product" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/eBFP2> ;
+    sbol:role <https://identifiers.org/SBO:0000011> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/ebfp2_eBFP2/eBFP2_production/eBFP2_product/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/eBFP2_production/ebfp2_template> a sbol:Participation ;
+    sbol:displayId "ebfp2_template" ;
+    sbol:participant <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/ebfp2> ;
+    sbol:role <http://sbols.org/v2#template> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/ebfp2_eBFP2/eBFP2_production/ebfp2_template/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/NfMLZo6X_Layout_NodeGlyph_11/1> a ns4:NodeGlyph ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X_Layout> ;
+    ns4:displayId "container" ;
+    ns4:height "100.0" ;
+    ns4:width "50.0" ;
+    ns4:x "501.0" ;
+    ns4:y "428.5" .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/NfMLZo6X_Layout_NodeGlyph_12/1> a ns4:NodeGlyph ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X_Layout> ;
+    ns4:displayId "backbone" ;
+    ns4:height "1.0" ;
+    ns4:width "50.0" ;
+    ns4:x "0.0" ;
+    ns4:y "50.0" .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/NfMLZo6X_Layout_NodeGlyph_13/1> a ns4:NodeGlyph ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X_Layout> ;
+    ns4:displayId "LacZ_cassette2_1" ;
+    ns4:height "100.0" ;
+    ns4:width "50.0" ;
+    ns4:x "0.0" ;
+    ns4:y "0.0" .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Double terminator (B0010:B0012)" ;
+    sbol:displayId "B0015" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015_sequence> ;
+    sbol:name "B0015" ;
+    sbol:role <https://identifiers.org/SO:0000141> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0015/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: RBS - Weiss RBS, medium strength. Modified from Bba_B0032 to adjust spacing in MC system." ;
+    sbol:displayId "B0032" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032_sequence> ;
+    sbol:name "B0032" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0032/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: RBS - Weiss RBS, low strength. Modified from Bba_B0033 to adjust spacing in MC system." ;
+    sbol:displayId "B0033" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033_sequence> ;
+    sbol:name "B0033" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0033/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: RBS - Weiss RBS, high strength. Modified from Bba_B0034 to adjust spacing in MC system." ;
+    sbol:displayId "B0034" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034_sequence> ;
+    sbol:name "B0034" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0034/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD12> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: RBS - BiCistronic Design, medium strength (RBS part type, actually contains a small transcriptional unit and second RBS)" ;
+    sbol:displayId "BCD12" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD12_sequence> ;
+    sbol:name "BCD12" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD12> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/BCD12/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD2> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: RBS - BiCistronic Design, high strength (RBS part type, actually contains a small transcriptional unit and second RBS)" ;
+    sbol:displayId "BCD2" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD2_sequence> ;
+    sbol:name "BCD2" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD2> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/BCD2/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD8> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: RBS - BiCistronic Design, low strength (RBS part type, actually contains a small transcriptional unit and second RBS)" ;
+    sbol:displayId "BCD8" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD8_sequence> ;
+    sbol:name "BCD8" ;
+    sbol:role <https://identifiers.org/SO:0000139> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD8> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/BCD8/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo standard fusion site A" ;
+    sbol:displayId "Fusion_Site_A" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A_sequence> ;
+    sbol:name "Fusion_Site_A" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_A/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo standard fusion site B" ;
+    sbol:displayId "Fusion_Site_B" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B_sequence> ;
+    sbol:name "Fusion_Site_B" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_B/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo standard fusion site C" ;
+    sbol:displayId "Fusion_Site_C" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C_sequence> ;
+    sbol:name "Fusion_Site_C" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_C/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo standard fusion site D" ;
+    sbol:displayId "Fusion_Site_D" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D_sequence> ;
+    sbol:name "Fusion_Site_D" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_D/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo standard fusion site E" ;
+    sbol:displayId "Fusion_Site_E" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E_sequence> ;
+    sbol:name "Fusion_Site_E" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_E/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo standard fusion site F" ;
+    sbol:displayId "Fusion_Site_F" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F_sequence> ;
+    sbol:name "Fusion_Site_F" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_F/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo standard fusion site G" ;
+    sbol:displayId "Fusion_Site_G" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G_sequence> ;
+    sbol:name "Fusion_Site_G" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_G/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_H> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo standard fusion site H" ;
+    sbol:displayId "Fusion_Site_H" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_H_sequence> ;
+    sbol:name "Fusion_Site_H" ;
+    sbol:role <https://identifiers.org/SO:0001953> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_H> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_H/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/I13453_pBAD> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Controllable promoter - pBAD - araC regulated (pBAD promoter, inducible by expression of AraC, C0080)" ;
+    sbol:displayId "I13453_pBAD" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/I13453_pBAD_sequence> ;
+    sbol:name "I13453_pBAD" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/I13453_pBAD> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/I13453_pBAD/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Constitutive promoter - Anderson series - high strength" ;
+    sbol:displayId "J23100" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100_sequence> ;
+    sbol:name "J23100" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23100/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23102> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Constitutive promoter - Anderson series - high strength" ;
+    sbol:displayId "J23102" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23102_sequence> ;
+    sbol:name "J23102" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23102> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23102/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23103> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Constitutive promoter - Anderson series - low strength" ;
+    sbol:displayId "J23103" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23103_sequence> ;
+    sbol:name "J23103" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23103> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23103/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23106> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Constitutive promoter - Anderson series - medium strength" ;
+    sbol:displayId "J23106" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23106_sequence> ;
+    sbol:name "J23106" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23106> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23106/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23107> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Constitutive promoter - Anderson series - medium strength" ;
+    sbol:displayId "J23107" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23107_sequence> ;
+    sbol:name "J23107" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23107> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23107/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Constitutive promoter - Anderson series - low strength" ;
+    sbol:displayId "J23116" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116_sequence> ;
+    sbol:name "J23116" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23116/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    dcterms:modified "2026-04-30T18:50:31" ;
+    sbol:description "MoClo IPTG inducible LacZ alpha subunit" ;
+    sbol:displayId "LacZ_cassette" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette_sequence> ;
+    sbol:name "LacZ_cassette" ;
+    sbol:role <https://identifiers.org/SO:0000804> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LacZ_cassette/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X/LacZ_cassette2_1> a sbol:SubComponent ;
+    sbol:displayId "LacZ_cassette2_1" ;
+    sbol:hasLocation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X/LacZ_cassette2_1/location0> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/NfMLZo6X/NfMLZo6XAnnotation0/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/NfMLZo6X/LacZ_cassette2_1/1>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/NfMLZo6X/NfMLZo6XAnnotation0/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0010_pLacI> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Controllable promoter - pLacI - lacI regulated (repressed by LacI+CAP. LacI, C0012, inhibited by IPTG)" ;
+    sbol:displayId "R0010_pLacI" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0010_pLacI_sequence> ;
+    sbol:name "R0010_pLacI" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0010_pLacI> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/R0010_pLacI/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0040_pTet> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Controllable promoter - pTet - tetR regulated (strong constitutive promoter repressed by tetR, C0040, which can itself be inhibited by tetracycline or aTc)" ;
+    sbol:displayId "R0040_pTet" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0040_pTet_sequence> ;
+    sbol:name "R0040_pTet" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0040_pTet> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/R0040_pTet/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0063_pLuxR_pR> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: Controllable promoter - pLuxR(pR) - luxR regulated (right promoter, weak constitutive down regulated by LuxR, C0062 in combination with homoserine lactone (HSL))" ;
+    sbol:displayId "R0063_pLuxR_pR" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0063_pLuxR_pR_sequence> ;
+    sbol:name "R0063_pLuxR-pR" ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0063_pLuxR_pR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/R0063_pLuxR_pR/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Component_amp> a sbol:SubComponent ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "Component_amp" ;
+    sbol:hasLocation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Component_amp/amp> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/amp_region> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dva_backbone_core/amp_region_annotation/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dva_backbone_core/Component_amp/1>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/dva_backbone_core/amp_region_annotation/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Component_ori> a sbol:SubComponent ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "Component_ori" ;
+    sbol:hasLocation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Component_ori/ori> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_pSB1A2> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dva_backbone_core/origin_of_replication_pSB1A2_annotation/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dva_backbone_core/Component_ori/1>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/dva_backbone_core/origin_of_replication_pSB1A2_annotation/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_kan> a sbol:SubComponent ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "Component_kan" ;
+    sbol:hasLocation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_kan/kan> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/kan_region> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/kan_region_annotation/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/Component_kan/1>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/kan_region_annotation/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_ori> a sbol:SubComponent ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "Component_ori" ;
+    sbol:hasLocation <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_ori/ori> ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_pSB1A2> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> ;
+    backport:sbol2OriginalSequenceAnnotationURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/origin_of_replication_pSB1A2_annotation/1> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/Component_ori/1>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/origin_of_replication_pSB1A2_annotation/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose> a sbol:Component ;
+    sbol:displayId "AraC_u43_Arabinose" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "AraC+Arabinose" ;
+    sbol:type <https://identifiers.org/SBO:0000253> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/AraC_u43_Arabinose/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose> a sbol:SubComponent ;
+    sbol:displayId "AraC_u43_Arabinose" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/Arabinose> a sbol:SubComponent ;
+    sbol:displayId "Arabinose" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Arabinose> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/AraC_u43_Arabinose_complex_formation/Arabinose/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/C0080_AraC> a sbol:SubComponent ;
+    sbol:displayId "C0080_AraC" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_AraC> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/AraC_u43_Arabinose_complex_formation/C0080_AraC/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Arabinose> a sbol:Component ;
+    sbol:description "L-arabinopyranose is the six-membered ring form of L-arabinose. It has a role as an Escherichia coli metabolite and a mouse metabolite." ;
+    sbol:displayId "Arabinose" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Arabinose" ;
+    sbol:type <https://identifiers.org/SBO:0000247> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Arabinose> ;
+    prov:wasDerivedFrom <https://pubchem.ncbi.nlm.nih.gov/compound/439195> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Arabinose/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015_sequence> a sbol:Sequence ;
+    sbol:displayId "B0015_sequence" ;
+    sbol:elements "CCAGGCATCAAATAAAACGAAAGGCTCAGTCGAAAGACTGGGCCTTTCGTTTTATCTGTTGTTTGTCGGTGAACGCTCTCTACTAGAGTCACACTGGCTCACCTTCGGGTGGGCCTTTCTGCGTTTATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "B0015 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0015_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0015_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032_sequence> a sbol:Sequence ;
+    sbol:displayId "B0032_sequence" ;
+    sbol:elements "AGAGTCACACAGGAAAGTACTA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "B0032 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0032_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0032_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033_sequence> a sbol:Sequence ;
+    sbol:displayId "B0033_sequence" ;
+    sbol:elements "AGAGTCACACAGGACTACTA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "B0033 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0033_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0033_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034_sequence> a sbol:Sequence ;
+    sbol:displayId "B0034_sequence" ;
+    sbol:elements "AGAGAAAGAGGAGAAATACTA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "B0034 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/B0034_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/B0034_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD12_sequence> a sbol:Sequence ;
+    sbol:displayId "BCD12_sequence" ;
+    sbol:elements "GGGCCCAAGTTCACTTAAAAAGGAGATCAACAATGAAAGCAATTTTCGTACTGAAACATCTTAATCATGCTGCGGAGGGTTTCT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "BCD12 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD12_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/BCD12_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD2_sequence> a sbol:Sequence ;
+    sbol:displayId "BCD2_sequence" ;
+    sbol:elements "GGGCCCAAGTTCACTTAAAAAGGAGATCAACAATGAAAGCAATTTTCGTACTGAAACATCTTAATCATGCTAAGGAGGTTTTCT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "BCD2 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD2_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/BCD2_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD8_sequence> a sbol:Sequence ;
+    sbol:displayId "BCD8_sequence" ;
+    sbol:elements "GGGCCCAAGTTCACTTAAAAAGGAGATCAACAATGAAAGCAATTTTCGTACTGAAACATCTTAATCATGCATCGGACCGTTTCT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "BCD8 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/BCD8_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/BCD8_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_LacI_proteinSequence> a sbol:Sequence ;
+    sbol:displayId "C0012m_LacI_proteinSequence" ;
+    sbol:elements "MVNVKPVTLYDVAEYAGVSYQTVSRVVNQASHVSAKTREKVEAAMAELNYIPNRVAQQLAGKQSLLIGVATSSLALHAPSQIVAAIKSRADQLGASVVVSMVERSGVEACKAAVHNLLAQRVSGLIINYPLDDQDAIAVEAACTNVPALFLDVSDQTPINSIIFSHEDGTRLGVEHLVALGHQQIALLAGPLSSVSARLRLAGWHKYLTRNQIQPIAEREGDWSAMSGFQQTMQMLNEGIVPTAMLVANDQMALGAMRAITESGLRVGADISVVGYDDTEDSSCYIPPLTTIKQDFRLLGQTSVDRLLQLSQGQAVKGNQLLPVSLVKRKTTLAPNTQTASPRALADSLMQLARQVSRLESGQAANDENYALVA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0012m_LacI Protein Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_LacI_proteinSequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0012m_LacI_proteinSequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: CDS - Controller protein, lacI repressor (in concert with CAP, represses pLacI, R0010). Modified to fix illegal site." ;
+    sbol:displayId "C0012m_laclI" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_sequence> ;
+    sbol:name "C0012m_laclI" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0012m_laclI/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_LacI> a sbol:SubComponent ;
+    sbol:displayId "C0012m_LacI" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_LacI> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0012m_laclI_C0012m_LacI/C0012m_LacI/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_laclI> a sbol:SubComponent ;
+    sbol:displayId "C0012m_laclI" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0012m_laclI_C0012m_LacI/C0012m_laclI/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_sequence> a sbol:Sequence ;
+    sbol:displayId "C0012m_laclI_sequence" ;
+    sbol:elements "ATGGTGAATGTGAAACCAGTAACGTTATACGATGTCGCAGAGTATGCCGGTGTCTCTTATCAGACCGTTTCCCGCGTGGTGAACCAGGCCAGCCACGTTTCTGCGAAAACGCGGGAAAAAGTGGAAGCGGCGATGGCGGAGCTGAATTACATTCCCAACCGCGTGGCACAACAACTGGCGGGCAAACAGTCGTTGCTGATTGGCGTTGCCACCTCCAGTCTGGCCCTGCACGCGCCGTCGCAAATTGTCGCGGCGATTAAATCTCGCGCCGATCAACTGGGTGCCAGCGTGGTGGTGTCGATGGTAGAACGAAGCGGCGTCGAAGCCTGTAAAGCGGCGGTGCACAATCTTCTCGCGCAACGCGTCAGTGGGCTGATCATTAACTATCCGCTGGATGACCAGGATGCCATTGCTGTGGAAGCTGCCTGCACTAATGTTCCGGCGTTATTTCTTGATGTCTCTGACCAGACACCCATCAACAGTATTATTTTCTCCCATGAGGACGGTACGCGACTGGGCGTGGAGCATCTGGTCGCATTGGGTCACCAGCAAATCGCGCTGTTAGCGGGCCCATTAAGTTCTGTCTCGGCGCGTCTGCGTCTGGCTGGCTGGCATAAATATCTCACTCGCAATCAAATTCAGCCGATAGCGGAACGGGAAGGCGACTGGAGTGCCATGTCCGGTTTTCAACAAACCATGCAAATGCTGAATGAGGGCATCGTTCCCACTGCGATGCTGGTTGCCAACGATCAGATGGCGCTGGGCGCAATGCGCGCCATTACCGAGTCCGGGCTGCGCGTTGGTGCGGATATCTCGGTAGTGGGATACGACGATACCGAAGATAGCTCATGTTATATCCCGCCGTTAACCACCATCAAACAGGATTTTCGCCTGCTGGGGCAAACCAGCGTGGACCGCTTGCTGCAACTCTCTCAGGGCCAGGCGGTGAAGGGCAATCAGCTGTTGCCCGTCTCACTGGTGAAAAGAAAAACCACCCTGGCGCCCAATACGCAAACCGCCTCTCCCCGCGCGTTGGCCGATTCATTAATGCAGCTGGCACGACAGGTTTCCCGACTGGAAAGCGGGCAGGCTGCAAACGACGAAAACTACGCTTTAGTAGCTTAATAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0012m_laclI Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0012m_laclI_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_TetR_proteinSequence> a sbol:Sequence ;
+    sbol:displayId "C0040_TetR_proteinSequence" ;
+    sbol:elements "SRLDKSKVINSALELLNEVGIEGLTTRKLAQKLGVEQPTLYWHVKNKRALLDALAIEMLDRHHTHFCPLEGESWQDFLRNNAKSFRCALLSHRDGAKVHLGTRPTEKQYETLENQLAFLCQQGFSLENALYALSAVGHFTLGCVLEDQEHQVAKEERETPTTDSMPPLLRQAIELFDHQGAEPAFLFGLELIICGLEKQLKCESGSAANDENYALVA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0040_TetR Protein Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_TetR_proteinSequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0040_TetR_proteinSequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: CDS - Controller protein, tetR repressor (represses pTet, C0040. can be inhibited by tetracyclin or aTc)" ;
+    sbol:displayId "C0040_tetR" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_sequence> ;
+    sbol:name "C0040_tetR" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0040_tetR/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_TetR> a sbol:SubComponent ;
+    sbol:displayId "C0040_TetR" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_TetR> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0040_tetR_C0040_TetR/C0040_TetR/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_tetR> a sbol:SubComponent ;
+    sbol:displayId "C0040_tetR" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0040_tetR_C0040_TetR/C0040_tetR/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_sequence> a sbol:Sequence ;
+    sbol:displayId "C0040_tetR_sequence" ;
+    sbol:elements "TCCAGATTAGATAAAAGTAAAGTGATTAACAGCGCATTAGAGCTGCTTAATGAGGTCGGAATCGAAGGTTTAACAACCCGTAAACTCGCCCAGAAGCTAGGTGTAGAGCAGCCTACATTGTATTGGCATGTAAAAAATAAGCGGGCTTTGCTCGACGCCTTAGCCATTGAGATGTTAGATAGGCACCATACTCACTTTTGCCCTTTAGAAGGGGAAAGCTGGCAAGATTTTTTACGTAATAACGCTAAAAGTTTTAGATGTGCTTTACTAAGTCATCGCGATGGAGCAAAAGTACATTTAGGTACACGGCCTACAGAAAAACAGTATGAAACTCTCGAAAATCAATTAGCCTTTTTATGCCAACAAGGTTTTTCACTAGAGAATGCATTATATGCACTCAGCGCTGTGGGGCATTTTACTTTAGGTTGCGTATTGGAAGATCAAGAGCATCAAGTCGCTAAAGAAGAAAGGGAAACACCTACTACTGATAGTATGCCGCCATTATTACGACAAGCTATCGAATTATTTGATCACCAAGGTGCAGAGCCAGCCTTCTTATTCGGCCTTGAATTGATCATATGCGGATTAGAAAAACAACTTAAATGTGAAAGTGGGTCCGCTGCAAACGACGAAAACTACGCTTTAGTAGCTTAATAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0040_tetR Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0040_tetR_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_LuxR_proteinSequence> a sbol:Sequence ;
+    sbol:displayId "C0062_LuxR_proteinSequence" ;
+    sbol:elements "MKNINADDTYRIINKIKACRSNNDINQCLSDMTKMVHCEYYLLAIIYPHSMVKSDISILDNYPKKWRQYYDDANLIKYDPIVDYSNSNHSPINWNIFENNAVNKKSPNVIKEAKTSGLITGFSFPIHTANNGFGMLSFAHSEKDNYIDSLFLHACMNIPLIVPSLVDNYRKINIANNKSNNDLTKREKECLAWACEGKSSWDISKILGCSERTVTFHLTNAQMKLNTTNRCQSISKAILTGAIDCPYFKN" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0062_LuxR Protein Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_LuxR_proteinSequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0062_LuxR_proteinSequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: CDS - Controller protein, luxR repressor/activator (in concert with HSL, represses pLuxR(pR) R0063. Also up-regulates pLuxR(pL) R0062)" ;
+    sbol:displayId "C0062_luxR" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_sequence> ;
+    sbol:name "C0062_luxR" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0062_luxR/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_LuxR> a sbol:SubComponent ;
+    sbol:displayId "C0062_LuxR" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_LuxR> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0062_luxR_C0062_LuxR/C0062_LuxR/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_luxR> a sbol:SubComponent ;
+    sbol:displayId "C0062_luxR" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0062_luxR_C0062_LuxR/C0062_luxR/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_sequence> a sbol:Sequence ;
+    sbol:displayId "C0062_luxR_sequence" ;
+    sbol:elements "ATGAAAAACATAAATGCCGACGACACATACAGAATAATTAATAAAATTAAAGCTTGTAGAAGCAATAATGATATTAATCAATGCTTATCTGATATGACTAAAATGGTACATTGTGAATATTATTTACTCGCGATCATTTATCCTCATTCTATGGTTAAATCTGATATTTCAATCCTAGATAATTACCCTAAAAAATGGAGGCAATATTATGATGACGCTAATTTAATAAAATATGATCCTATAGTAGATTATTCTAACTCCAATCATTCACCAATTAATTGGAATATATTTGAAAACAATGCTGTAAATAAAAAATCTCCAAATGTAATTAAAGAAGCGAAAACATCAGGTCTTATCACTGGGTTTAGTTTCCCTATTCATACGGCTAACAATGGCTTCGGAATGCTTAGTTTTGCACATTCAGAAAAAGACAACTATATAGATAGTTTATTTTTACATGCGTGTATGAACATACCATTAATTGTTCCTTCTCTAGTTGATAATTATCGAAAAATAAATATAGCAAATAATAAATCAAACAACGATTTAACCAAAAGAGAAAAAGAATGTTTAGCGTGGGCATGCGAAGGAAAAAGCTCTTGGGATATTTCAAAAATATTAGGTTGCAGTGAGCGTACTGTCACTTTCCATTTAACCAATGCGCAAATGAAACTCAATACAACAAACCGCTGCCAAAGTATTTCTAAAGCAATTTTAACAGGAGCAATTGATTGCCCATACTTTAAAAATTAATAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0062_luxR Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0062_luxR_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_AraC_proteinSequence> a sbol:Sequence ;
+    sbol:displayId "C0080_AraC_proteinSequence" ;
+    sbol:elements "MAEAQNDPLLPGYSFNAHLVAGLTPIEANGYLDFFIDRPLGMKGYILNLTIRGQGVVKNQGREFVCRPGDILLFPPGEIHHYGRHPEAREWYHQWVYFRPRAYWHEWLNWPSIFANTGFFRPDEAHQPHFSDLFGQIINAGQGEGRYSELLAINLLEQLLLRRMEAINESLHPPMDNRVREACQYISDHLADSNFDIASVAQHVCLSPSRLSHLFRQQLGISVLSWREDQRISQAKLLLSTTRMPIATVGRNVGFDDQLYFSRVFKKCTGASPSEFRAGCEEKVNDVAVKLSAANDENYALVA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0080_AraC Protein Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_AraC_proteinSequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0080_AraC_proteinSequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: CDS - Controller protein, araC repressor/activator (activates pBAD, I13453)" ;
+    sbol:displayId "C0080_araC" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_sequence> ;
+    sbol:name "C0080_araC" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0080_araC/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_AraC> a sbol:SubComponent ;
+    sbol:displayId "C0080_AraC" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_AraC> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0080_araC_C0080_AraC/C0080_AraC/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_araC> a sbol:SubComponent ;
+    sbol:displayId "C0080_araC" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0080_araC_C0080_AraC/C0080_araC/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_sequence> a sbol:Sequence ;
+    sbol:displayId "C0080_araC_sequence" ;
+    sbol:elements "ATGGCTGAAGCGCAAAATGATCCCCTGCTGCCGGGATACTCGTTTAACGCCCATCTGGTGGCGGGTTTAACGCCGATTGAGGCCAATGGTTATCTCGATTTTTTTATCGACCGACCGCTGGGAATGAAAGGTTATATTCTCAATCTCACCATTCGCGGTCAGGGGGTGGTGAAAAATCAGGGACGAGAATTTGTCTGCCGACCGGGTGATATTTTGCTGTTCCCGCCAGGAGAGATTCATCACTACGGTCGTCATCCGGAGGCTCGCGAATGGTATCACCAGTGGGTTTACTTTCGTCCGCGCGCCTACTGGCATGAATGGCTTAACTGGCCGTCAATATTTGCCAATACGGGTTTCTTTCGCCCGGATGAAGCGCACCAGCCGCATTTCAGCGACCTGTTTGGGCAAATCATTAACGCCGGGCAAGGGGAAGGGCGCTATTCGGAGCTGCTGGCGATAAATCTGCTTGAGCAATTGTTACTGCGGCGCATGGAAGCGATTAACGAGTCGCTCCATCCACCGATGGATAATCGGGTACGCGAGGCTTGTCAGTACATCAGCGATCACCTGGCAGACAGCAATTTTGATATCGCCAGCGTCGCACAGCATGTTTGCCTGTCGCCGTCGCGTCTGTCACATCTTTTCCGCCAGCAGTTAGGGATTAGCGTCTTAAGCTGGCGCGAGGACCAACGCATCAGCCAGGCGAAGCTGCTTTTGAGCACTACCCGGATGCCTATCGCCACCGTCGGTCGCAATGTTGGTTTTGACGATCAACTCTATTTCTCGCGAGTATTTAAAAAATGCACCGGGGCCAGCCCGAGCGAGTTCCGTGCCGGTTGTGAAGAAAAAGTGAATGATGTAGCCGTCAAGTTGTCAGCTGCAAACGACGAAAACTACGCTTTAGTAGCTTAATAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C0080_araC Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0080_araC_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C6_HSL> a sbol:Component ;
+    sbol:description "N-[(3s)-2-Oxotetrahydrofuran-3-Yl]hexanamide is a N-acyl-amino acid." ;
+    sbol:displayId "C6_HSL" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "C6_HSL" ;
+    sbol:type <https://identifiers.org/SBO:0000247> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C6_HSL> ;
+    prov:wasDerivedFrom <https://pubchem.ncbi.nlm.nih.gov/compound/10058590> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C6_HSL/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/CRE> a sbol:Component ;
+    sbol:description "CRE recombinase (recombines DNA at loxP sites)" ;
+    sbol:displayId "CRE" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/CRE_proteinSequence> ;
+    sbol:name "CRE" ;
+    sbol:type <https://identifiers.org/SBO:0000252> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/CRE> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/CRE/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/CRE_proteinSequence> a sbol:Sequence ;
+    sbol:displayId "CRE_proteinSequence" ;
+    sbol:elements "SNLLTVHQNLPALPVDATSDEVRKNLMDMFRDRQAFSEHTWKMLLSVCRSWAAWCKLNNRKWFPAEPEDVRDYLLYLQARGLAVKTIQQHLGQLNMLHRRSGLPRPSDSNAVSLVMRRIRKENVDAGERAKQALAFERTDFDQVRSLMENSDRCQDIRNLAFLGIAYNTLLRIAEIARIRVKDISRTDGGRMLIHIGRTKTLVSTAGVEKALSLGVTKLVERWISVSGVADDPNNYLFCRVRKNGVAAPSATSQLSTRALEGIFEATHRLIYGAKDDSGQKYLAWSGHSARVGAARDMARAGVSIPEIMQAGGWTNVNIVMNYIRNLDSETGAMVRLLEDGD" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "CRE Protein Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/CRE_proteinSequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/CRE_proteinSequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_YFP> a sbol:Component ;
+    sbol:description "Fluorescent protein. Yellow." ;
+    sbol:displayId "E0030_YFP" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_YFP_proteinSequence> ;
+    sbol:name "E0030_YFP" ;
+    sbol:type <https://identifiers.org/SBO:0000252> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_YFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0030_YFP/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_YFP_proteinSequence> a sbol:Sequence ;
+    sbol:displayId "E0030_YFP_proteinSequence" ;
+    sbol:elements "MVSKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFGYGLQCFARYPDHMKLHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSYQSALSKDPNEKRDHMVLLEFVTAAGITLGMDELYK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E0030_YFP Protein Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_YFP_proteinSequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0030_YFP_proteinSequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: CDS - Fluorescent protein. Yellow." ;
+    sbol:displayId "E0030_yfp" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_sequence> ;
+    sbol:name "E0030_yfp" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0030_yfp/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_YFP> a sbol:SubComponent ;
+    sbol:displayId "E0030_YFP" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_YFP> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0030_yfp_E0030_YFP/E0030_YFP/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_yfp> a sbol:SubComponent ;
+    sbol:displayId "E0030_yfp" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0030_yfp_E0030_YFP/E0030_yfp/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_sequence> a sbol:Sequence ;
+    sbol:displayId "E0030_yfp_sequence" ;
+    sbol:elements "ATGGTGAGCAAGGGCGAGGAGCTGTTCACCGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAAGTTCAGCGTGTCCGGCGAGGGCGAGGGCGATGCCACCTACGGCAAGCTGACCCTGAAGTTCATCTGCACCACCGGCAAGCTGCCCGTGCCCTGGCCCACCCTCGTGACCACCTTCGGCTACGGCCTGCAATGCTTCGCCCGCTACCCCGACCACATGAAGCTGCACGACTTCTTCAAGTCCGCCATGCCCGAAGGCTACGTCCAGGAGCGCACCATCTTCTTCAAGGACGACGGCAACTACAAGACCCGCGCCGAGGTGAAGTTCGAGGGCGACACCCTGGTGAACCGCATCGAGCTGAAGGGCATCGACTTCAAGGAGGACGGCAACATCCTGGGGCACAAGCTGGAGTACAACTACAACAGCCACAACGTCTATATCATGGCCGACAAGCAGAAGAACGGCATCAAGGTGAACTTCAAGATCCGCCACAACATCGAGGACGGCAGCGTGCAGCTCGCCGACCACTACCAGCAGAACACCCCCATCGGCGACGGCCCCGTGCTGCTGCCCGACAACCACTACCTGAGCTACCAGTCCGCCCTGAGCAAAGACCCCAACGAGAAGCGCGATCACATGGTCCTGCTGGAGTTCGTGACCGCCGCCGGGATCACTCTCGGCATGGACGAGCTGTACAAGTAATAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E0030_yfp Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0030_yfp_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_GFP> a sbol:Component ;
+    sbol:description "Fluorescent protein. Green. Modified from Bba_E0040 to fix illegal site." ;
+    sbol:displayId "E0040m_GFP" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_GFP_proteinSequence> ;
+    sbol:name "E0040m_GFP" ;
+    sbol:type <https://identifiers.org/SBO:0000252> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_GFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0040m_GFP/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_GFP_proteinSequence> a sbol:Sequence ;
+    sbol:displayId "E0040m_GFP_proteinSequence" ;
+    sbol:elements "MRKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFGYGVQCFARYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E0040m_GFP Protein Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_GFP_proteinSequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0040m_GFP_proteinSequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: CDS - Fluorescent protein. Green. Modified from Bba_E0040 to fix illegal site." ;
+    sbol:displayId "E0040m_gfp" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_sequence> ;
+    sbol:name "E0040m_gfp" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0040m_gfp/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_GFP> a sbol:SubComponent ;
+    sbol:displayId "E0040m_GFP" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_GFP> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0040m_gfp_E0040m_GFP/E0040m_GFP/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_gfp> a sbol:SubComponent ;
+    sbol:displayId "E0040m_gfp" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0040m_gfp_E0040m_GFP/E0040m_gfp/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_sequence> a sbol:Sequence ;
+    sbol:displayId "E0040m_gfp_sequence" ;
+    sbol:elements "ATGCGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGTGATGTTAATGGGCACAAATTTTCTGTCAGTGGAGAGGGTGAAGGTGATGCAACATACGGAAAACTTACCCTTAAATTTATTTGCACTACTGGAAAACTACCTGTTCCATGGCCAACACTTGTCACTACTTTCGGTTATGGTGTTCAATGCTTTGCGAGATACCCAGATCATATGAAACAGCATGACTTTTTCAAGAGTGCCATGCCCGAAGGTTATGTACAGGAAAGAACTATATTTTTCAAAGATGACGGGAACTACAAGACACGTGCTGAAGTCAAGTTTGAAGGTGATACCCTTGTTAATAGAATCGAGTTAAAAGGTATTGATTTTAAAGAAGATGGAAACATTCTTGGACACAAATTGGAATACAACTATAACTCACACAATGTATACATCATGGCAGACAAACAAAAGAATGGAATCAAAGTTAACTTCAAAATTAGACACAACATTGAAGATGGAAGCGTTCAACTAGCAGACCATTATCAACAAAATACTCCAATTGGCGATGGCCCTGTCCTTTTACCAGACAACCATTACCTGTCCACACAATCTGCCCTTTCGAAAGATCCCAACGAAAAGAGAGATCACATGGTCCTTCTTGAGTTTGTAACAGCTGCTGGGATTACACATGGCATGGATGAACTATACAAATAATAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E0040m_gfp Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0040m_gfp_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_RFP> a sbol:Component ;
+    sbol:description "Fluorescent protein. Red. Modified from Bba_E1010 to fix illegal sites." ;
+    sbol:displayId "E1010m_RFP" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_RFP_proteinSequence> ;
+    sbol:name "E1010m_RFP" ;
+    sbol:type <https://identifiers.org/SBO:0000252> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_RFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E1010m_RFP/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_RFP_proteinSequence> a sbol:Sequence ;
+    sbol:displayId "E1010m_RFP_proteinSequence" ;
+    sbol:elements "MASSEDVIKEFMRFKVRMEGSVNGHEFEIEGEGEGRPYEGTQTAKLKVTKGGPLPFAWDILSPQFQYGSKAYVKHPADIPDYLKLSFPEGFKWERVMNFEDGGVVTVTQDSSLQDGEFIYKVKLRGTNFPSDGPVMQKKTMGWEASTERMYPEDGALKGEIKMRLKLKDGGHYDAEVKTTYMAKKPVQLPGAYKTDIKLDITSHNEDYTIVEQYERAEGRHSTGA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E1010m_RFP Protein Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_RFP_proteinSequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E1010m_RFP_proteinSequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: CDS - Fluorescent protein. Red. Modified from Bba_E1010 to fix illegal sites." ;
+    sbol:displayId "E1010m_rfp" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_sequence> ;
+    sbol:name "E1010m_rfp" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E1010m_rfp/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_RFP> a sbol:SubComponent ;
+    sbol:displayId "E1010m_RFP" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_RFP> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E1010m_rfp_E1010m_RFP/E1010m_RFP/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_rfp> a sbol:SubComponent ;
+    sbol:displayId "E1010m_rfp" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E1010m_rfp_E1010m_RFP/E1010m_rfp/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_sequence> a sbol:Sequence ;
+    sbol:displayId "E1010m_rfp_sequence" ;
+    sbol:elements "ATGGCTTCCTCCGAGGATGTTATCAAAGAGTTCATGCGTTTCAAAGTTCGTATGGAAGGTTCCGTTAACGGTCACGAGTTCGAAATCGAAGGTGAAGGTGAAGGTCGTCCGTACGAAGGTACCCAGACCGCTAAACTGAAAGTTACCAAAGGTGGTCCGCTGCCGTTCGCTTGGGACATCCTGTCCCCGCAGTTCCAGTACGGTTCCAAAGCTTACGTTAAACACCCGGCTGACATCCCGGACTACCTGAAACTGTCCTTCCCGGAAGGTTTCAAATGGGAACGTGTTATGAACTTCGAAGATGGTGGTGTTGTTACCGTTACCCAGGACTCCTCCCTGCAAGACGGTGAGTTCATCTACAAAGTTAAACTGCGTGGTACCAACTTCCCGTCCGACGGTCCGGTTATGCAGAAAAAAACCATGGGTTGGGAAGCTTCCACCGAACGTATGTACCCGGAGGATGGTGCTCTGAAAGGTGAAATCAAAATGCGTCTGAAACTGAAAGACGGTGGTCACTACGACGCTGAAGTTAAAACCACCTACATGGCTAAAAAACCGGTTCAGCTGCCGGGTGCTTACAAAACCGACATCAAACTGGACATCACCTCCCACAACGAGGACTACACCATCGTTGAACAGTACGAACGTGCTGAAGGTCGTCACTCCACCGGTGCTTAATAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "E1010m_rfp Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E1010m_rfp_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A_sequence> a sbol:Sequence ;
+    sbol:displayId "Fusion_Site_A_sequence" ;
+    sbol:elements "GGAG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_A Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_A_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_A_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B_sequence> a sbol:Sequence ;
+    sbol:displayId "Fusion_Site_B_sequence" ;
+    sbol:elements "TACT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_B Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_B_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_B_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C_sequence> a sbol:Sequence ;
+    sbol:displayId "Fusion_Site_C_sequence" ;
+    sbol:elements "AATG" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_C Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_C_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_C_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D_sequence> a sbol:Sequence ;
+    sbol:displayId "Fusion_Site_D_sequence" ;
+    sbol:elements "AGGT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_D Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_D_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_D_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E_sequence> a sbol:Sequence ;
+    sbol:displayId "Fusion_Site_E_sequence" ;
+    sbol:elements "GCTT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_E Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_E_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_E_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F_sequence> a sbol:Sequence ;
+    sbol:displayId "Fusion_Site_F_sequence" ;
+    sbol:elements "CGCT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_F Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_F_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_F_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G_sequence> a sbol:Sequence ;
+    sbol:displayId "Fusion_Site_G_sequence" ;
+    sbol:elements "TGCC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_G Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_G_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_G_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_H_sequence> a sbol:Sequence ;
+    sbol:displayId "Fusion_Site_H_sequence" ;
+    sbol:elements "ACTA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "Fusion_Site_H Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/Fusion_Site_H_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/Fusion_Site_H_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/I13453_pBAD_sequence> a sbol:Sequence ;
+    sbol:displayId "I13453_pBAD_sequence" ;
+    sbol:elements "ACATTGATTATTTGCACGGCGTCACACTTTGCTATGCCATAGCATTTTTATCCATAAGATTAGCGGATCCTACCTGACGCTTTTTATCGCAACTCTCTACTGTTTCTCCATACCGTTTTTTTGGGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "I13453_pBAD Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/I13453_pBAD_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/I13453_pBAD_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/IPTG> a sbol:Component ;
+    sbol:description "Isopropyl beta-D-thiogalactopyranoside is an S-glycosyl compound consisting of beta-D-1-thiogalactose having an isopropyl group attached to the anomeric sulfur." ;
+    sbol:displayId "IPTG" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "IPTG" ;
+    sbol:type <https://identifiers.org/SBO:0000247> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/IPTG> ;
+    prov:wasDerivedFrom <https://pubchem.ncbi.nlm.nih.gov/compound/656894> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/IPTG/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100_sequence> a sbol:Sequence ;
+    sbol:displayId "J23100_sequence" ;
+    sbol:elements "TTGACGGCTAGCTCAGTCCTAGGTACAGTGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23100 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23100_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23100_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23102_sequence> a sbol:Sequence ;
+    sbol:displayId "J23102_sequence" ;
+    sbol:elements "TTGACAGCTAGCTCAGTCCTAGGTACTGTGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23102 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23102_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23102_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23103_sequence> a sbol:Sequence ;
+    sbol:displayId "J23103_sequence" ;
+    sbol:elements "CTGATAGCTAGCTCAGTCCTAGGGATTATGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23103 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23103_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23103_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23106_sequence> a sbol:Sequence ;
+    sbol:displayId "J23106_sequence" ;
+    sbol:elements "TTTACGGCTAGCTCAGTCCTAGGTATAGTGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23106 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23106_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23106_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23107_sequence> a sbol:Sequence ;
+    sbol:displayId "J23107_sequence" ;
+    sbol:elements "TTTACGGCTAGCTCAGCCCTAGGTATTATGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23107 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23107_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23107_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116_sequence> a sbol:Sequence ;
+    sbol:displayId "J23116_sequence" ;
+    sbol:elements "TTGACAGCTAGCTCAGTCCTAGGGACTATGCTAGC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "J23116 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/J23116_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/J23116_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG> a sbol:Component ;
+    sbol:displayId "LacI_u43_IPTG" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "LacI+IPTG" ;
+    sbol:type <https://identifiers.org/SBO:0000253> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LacI_u43_IPTG/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/C0012m_LacI> a sbol:SubComponent ;
+    sbol:displayId "C0012m_LacI" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_LacI> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LacI_u43_IPTG_complex_formation/C0012m_LacI/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/IPTG> a sbol:SubComponent ;
+    sbol:displayId "IPTG" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/IPTG> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LacI_u43_IPTG_complex_formation/IPTG/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG> a sbol:SubComponent ;
+    sbol:displayId "LacI_u43_IPTG" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2_Layout> a sbol:TopLevel,
+        ns4:Layout ;
+    sbol:displayId "LacZ_cassette2_Layout" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2_Layout> ;
+    ns4:objectRef <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2_sequence> a sbol:Sequence ;
+    sbol:displayId "LacZ_cassette2_sequence" ;
+    sbol:elements "atgtcttctgcaccatatgcggtgtgaaataccgcacagatgcgtaaggagaaaataccgcatcaggcgccattcgccattcaggctgcgcaactgttgggaagggcgatcggtgcgggcctcttcgctattacgccagctggcgaaagggggatgtgctgcaaggcgattaagttgggtaacgccagggttttcccagtcacgacgttgtaaaacgacggccagtgaattcgagctcggtacccggggatcctctagagtcgacctgcaggcatgcaagcttggcgtaatcatggtcatagctgtttcctgtgtgaaattgttatccgctcacaattccacacaacatacgagccggaagcataaagtgtaaagcctggggtgcctaatgagtgagctaactcacattaattgcgttgcgctcactgcccgctttccagtcgggaaacctgtcgtgccagctgcattaatgaatcggccaacgcgcggggaagacgt" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LacZ_cassette2_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette_sequence> a sbol:Sequence ;
+    sbol:displayId "LacZ_cassette_sequence" ;
+    sbol:elements "AGAGACCTGCACCATATGCGGTGTGAAATACCGCACAGATGCGTAAGGAGAAAATACCGCATCAGGCGCCATTCGCCATTCAGGCTGCGCAACTGTTGGGAAGGGCGATCGGTGCGGGCCTCTTCGCTATTACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGTTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGATCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATAGCTGTTTCCTGTGTGAAATTGTTATCCGCTCACAATTCCACACAACATACGAGCCGGAAGCATAAAGTGTAAAGCCTGGGGTGCCTAATGAGTGAGCTAACTCACATTAATTGCGTTGCGCTCACTGCCCGCTTTCCAGTCGGGAAACCTGTCGTGCCAGCTGCATTAATGAATCGGCCAACGCGCGGGGGTCTCT" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "LacZ_cassette Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LacZ_cassette_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL> a sbol:Component ;
+    sbol:displayId "LuxR_u43_C6_HSL" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "LuxR+C6_HSL" ;
+    sbol:type <https://identifiers.org/SBO:0000253> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LuxR_u43_C6_HSL/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/C0062_LuxR> a sbol:SubComponent ;
+    sbol:displayId "C0062_LuxR" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_LuxR> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LuxR_u43_C6_HSL_complex_formation/C0062_LuxR/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/C6_HSL> a sbol:SubComponent ;
+    sbol:displayId "C6_HSL" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C6_HSL> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LuxR_u43_C6_HSL_complex_formation/C6_HSL/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL> a sbol:SubComponent ;
+    sbol:displayId "LuxR_u43_C6_HSL" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0010_pLacI_sequence> a sbol:Sequence ;
+    sbol:displayId "R0010_pLacI_sequence" ;
+    sbol:elements "CAATACGCAAACCGCCTCTCCCCGCGCGTTGGCCGATTCATTAATGCAGCTGGCACGACAGGTTTCCCGACTGGAAAGCGGGCAGTGAGCGCAACGCAATTAATGTGAGTTAGCTCACTCATTAGGCACCCCAGGCTTTACACTTTATGCTTCCGGCTCGTATGTTGTGTGGAATTGTGAGCGGATAACAATTTCACACA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "R0010_pLacI Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0010_pLacI_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/R0010_pLacI_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0040_pTet_sequence> a sbol:Sequence ;
+    sbol:displayId "R0040_pTet_sequence" ;
+    sbol:elements "TCCCTATCAGTGATAGAGATTGACATCCCTATCAGTGATAGAGATACTGAGCAC" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "R0040_pTet Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0040_pTet_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/R0040_pTet_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0063_pLuxR_pR_sequence> a sbol:Sequence ;
+    sbol:displayId "R0063_pLuxR_pR_sequence" ;
+    sbol:elements "ACCTGTACGATCCTACAGGTGCTTATGTTAAGTAATTGTATTCCCAGCGATACAATAGTGTGACAAAAATCCAATTTATTAGAATCAAATGTCAATCCATTACCGTTTTAATGATATATAACACGCAAAACTTGCGACAAACAATAGGTAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "R0063_pLuxR-pR Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/R0063_pLuxR_pR_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/R0063_pLuxR_pR_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc> a sbol:Component ;
+    sbol:displayId "TetR_u43_aTc" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "TetR+aTc" ;
+    sbol:type <https://identifiers.org/SBO:0000253> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/TetR_u43_aTc/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/C0040_TetR> a sbol:SubComponent ;
+    sbol:displayId "C0040_TetR" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_TetR> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/TetR_u43_aTc_complex_formation/C0040_TetR/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/TetR_u43_aTc> a sbol:SubComponent ;
+    sbol:displayId "TetR_u43_aTc" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/TetR_u43_aTc_complex_formation/TetR_u43_aTc/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/aTc> a sbol:SubComponent ;
+    sbol:displayId "aTc" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/aTc> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/TetR_u43_aTc_complex_formation/aTc/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/aTc> a sbol:Component ;
+    sbol:description "Anhydrotetracycline is a tertiary alpha-hydroxy ketone and a member of tetracyclines. It is a tautomer of an anhydrotetracycline zwitterion." ;
+    sbol:displayId "aTc" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "aTc" ;
+    sbol:type <https://identifiers.org/SBO:0000247> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/aTc> ;
+    prov:wasDerivedFrom <https://pubchem.ncbi.nlm.nih.gov/compound/54675758> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/aTc/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/amp_region> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    dcterms:modified "2026-02-05T23:21:12" ;
+    sbol:description "Ampicillin resistance gene from the pSB1A2 plasmid." ;
+    sbol:displayId "amp_region" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/amp_region_seq> ;
+    sbol:role <https://identifiers.org/SO:0000804>,
+        <https://identifiers.org/ncit/NCIT:C17449> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/amp_region> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/amp_region/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/amp_region_seq> a sbol:Sequence ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "amp_region_seq" ;
+    sbol:elements "cgcggaacccctatttgtttatttttctaaatacattcaaatatgtatccgctcatgagacaataaccctgataaatgcttcaataatattgaaaaaggaagagtatgagtattcaacatttccgtgtcgcccttattcccttttttgcggcattttgccttcctgtttttgctcacccagaaacgctggtgaaagtaaaagatgctgaagatcagttgggtgcacgagtgggttacatcgaactggatctcaacagcggtaagatccttgagagttttcgccccgaagaacgttttccaatgatgagcacttttaaagttctgctatgtggcgcggtattatcccgtattgacgccgggcaagagcaactcggtcgccgcatacactattctcagaatgacttggttgagtactcaccagtcacagaaaagcatcttacggatggcatgacagtaagagaattatgcagtgctgccataaccatgagtgataacactgcggccaacttacttctgacaacgatcggaggaccgaaggagctaaccgcttttttgcacaacatgggggatcatgtaactcgccttgatcgttgggaaccggagctgaatgaagccataccaaacgacgagcgtgacaccacgatgcctgtagcaatggcaacaacgttgcgcaaactattaactggcgaactacttactctagcttcccggcaacaattaatagactggatggaggcggataaagttgcaggaccacttctgcgctcggcccttccggctggctggtttattgctgataaatctggagccggtgagcgtgggtcgcgcggtatcattgcagcactggggccagatggtaagccctcccgtatcgtagttatctacacgacggggagtcaggcaactatggatgaacgaaatagacagatcgctgagataggtgcctcactgattaagcattggtaa" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/amp_region_seq> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/amp_region_seq/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: CDS - cre recombinase (recombines DNA at loxP sites)" ;
+    sbol:displayId "cre" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_sequence> ;
+    sbol:name "cre" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/cre/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/CRE> a sbol:SubComponent ;
+    sbol:displayId "CRE" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/CRE> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/cre_CRE/CRE/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/cre> a sbol:SubComponent ;
+    sbol:displayId "cre" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/cre_CRE/cre/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_sequence> a sbol:Sequence ;
+    sbol:displayId "cre_sequence" ;
+    sbol:elements "TCCAATTTACTGACCGTACACCAAAATTTGCCTGCATTACCGGTCGATGCAACGAGTGATGAGGTTCGCAAGAACCTGATGGACATGTTCAGGGATCGCCAGGCGTTTTCTGAGCATACCTGGAAAATGCTTCTGTCCGTTTGCCGGTCGTGGGCGGCATGGTGCAAGTTGAATAACCGGAAATGGTTTCCCGCAGAACCTGAAGATGTTCGCGATTATCTTCTATATCTTCAGGCGCGCGGTCTGGCAGTAAAAACTATCCAGCAACATTTGGGCCAGCTAAACATGCTTCATCGTCGGTCCGGGCTGCCACGACCAAGTGACAGCAATGCTGTTTCACTGGTTATGCGGCGAATCCGAAAAGAAAACGTTGATGCCGGTGAACGTGCAAAACAGGCTCTAGCGTTCGAACGCACTGATTTCGACCAGGTTCGTTCACTCATGGAAAATAGCGATCGCTGCCAGGATATACGTAATCTGGCATTTCTGGGGATTGCTTATAACACCCTGTTACGTATAGCCGAAATTGCCAGGATCAGGGTTAAAGATATCTCACGTACTGACGGTGGGAGAATGTTAATCCATATTGGCAGAACGAAAACGCTGGTTAGCACCGCAGGTGTAGAGAAGGCACTTAGCCTGGGGGTAACTAAACTGGTCGAGCGATGGATTTCCGTCTCTGGTGTAGCTGATGATCCGAATAACTACCTGTTTTGCCGGGTCAGAAAAAATGGTGTTGCCGCGCCATCTGCCACCAGCCAGCTATCAACTCGCGCCCTGGAAGGGATTTTTGAAGCAACTCATCGATTGATTTACGGCGCTAAGGATGACTCTGGTCAGAAATACCTGGCCTGGTCTGGACACAGTGCCCGTGTCGGAGCCGCGCGAGATATGGCCCGCGCTGGAGTTTCAATACCGGAGATCATGCAAGCTGGTGGCTGGACCAATGTAAATATTGTCATGAACTATATCCGTAACCTGGATAGTGAAACAGGGGCAATGGTGCGCCTGCTGGAAGATGGCGATTAATA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "cre Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/cre_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/eBFP2> a sbol:Component ;
+    sbol:description "Fluorescent protein. Blue. Derived from Addgene#14891." ;
+    sbol:displayId "eBFP2" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/eBFP2_proteinSequence> ;
+    sbol:name "eBFP2" ;
+    sbol:type <https://identifiers.org/SBO:0000252> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/eBFP2> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/eBFP2/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/eBFP2_proteinSequence> a sbol:Sequence ;
+    sbol:displayId "eBFP2_proteinSequence" ;
+    sbol:elements "MVSKGEELFTGVVPILVELDGDVNGHKFSVRGEGEGDATNGKLTLKFICTTGKLPVPWPTLVTTLSHGVQCFARYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGTYKTRAEVKFEGDTLVNRIELKGVDFKEDGNILGHKLEYNFNSHNIYIMAVKQKNGIKVNFKIRHNVEDGSVQLADHYQQNTPIGDGPVLLPDSHYLSTQSVLSKDPNEKRDHMVLLEFRTAAGITLGMDELYK" ;
+    sbol:encoding <https://identifiers.org/edam:format_1208> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "eBFP2 Protein Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/eBFP2_proteinSequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/eBFP2_proteinSequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "MoClo Basic Part: CDS - Fluorescent protein. Blue. Derived from Addgene#14891." ;
+    sbol:displayId "ebfp2" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_sequence> ;
+    sbol:name "ebfp2" ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/ebfp2/1> ;
+    ns3:sourceOrganism ns2:NCBITaxon_562 .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/eBFP2> a sbol:SubComponent ;
+    sbol:displayId "eBFP2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/eBFP2> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/ebfp2_eBFP2/eBFP2/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/ebfp2> a sbol:SubComponent ;
+    sbol:displayId "ebfp2" ;
+    sbol:instanceOf <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/ebfp2_eBFP2/ebfp2/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_sequence> a sbol:Sequence ;
+    sbol:displayId "ebfp2_sequence" ;
+    sbol:elements "ATGGTGAGCAAGGGCGAGGAGCTGTTCACCGGGGTGGTGCCCATCCTGGTCGAGCTGGACGGCGACGTAAACGGCCACAAGTTCAGCGTGAGGGGCGAGGGCGAGGGCGATGCCACCAACGGCAAGCTGACCCTGAAGTTCATCTGCACCACCGGCAAGCTGCCCGTGCCCTGGCCCACCCTCGTGACCACCCTGAGCCACGGCGTGCAGTGCTTCGCCCGCTACCCCGACCACATGAAGCAGCACGACTTCTTCAAGTCCGCCATGCCCGAAGGCTACGTCCAGGAGCGCACCATCTTCTTCAAGGACGACGGCACCTACAAGACCCGCGCCGAGGTGAAGTTCGAGGGCGACACCCTGGTGAACCGCATCGAGCTGAAGGGCGTCGACTTCAAGGAGGACGGCAACATCCTGGGGCACAAGCTGGAGTACAACTTCAACAGCCACAACATCTATATCATGGCCGTCAAGCAGAAGAACGGCATCAAGGTGAACTTCAAGATCCGCCACAACGTGGAGGACGGCAGCGTGCAGCTCGCCGACCACTACCAGCAGAACACCCCCATCGGCGACGGCCCCGTGCTGCTGCCCGACAGCCACTACCTGAGCACCCAGTCCGTGCTGAGCAAAGACCCCAACGAGAAGCGCGATCACATGGTCCTGCTGGAGTTCCGCACCGCCGCCGGGATCACTCTCGGCATGGACGAGCTGTACAAGTAA" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:name "ebfp2 Sequence" ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/ebfp2_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/kan_region> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    dcterms:modified "2026-04-16T22:44:18" ;
+    sbol:description "Kanamycin resistance gene from the pSB1K3 plasmid." ;
+    sbol:displayId "kan_region" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/kan_region_seq> ;
+    sbol:role <https://identifiers.org/SO:0000804>,
+        <https://identifiers.org/ncit/NCIT:C17449> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/kan_region> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/kan_region/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/kan_region_seq> a sbol:Sequence ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "kan_region_seq" ;
+    sbol:elements "caaggggtgttatgagccatattcaacgggaaacgtcttgctccaggccgcgattaaattccaacatggatgctgatttatatgggtataaatgggctcgcgataatgtcgggcaatcaggtgcgacaatctatcgattgtatgggaagcccgatgcgccagagttgtttctgaaacatggcaaaggtagcgttgccaatgatgttacagatgagatggtcagactaaactggctgacggaatttatgcctcttccgaccatcaagcattttatccgtactcctgatgatgcatggttactcaccactgcgatccccgggaaaacagcattccaggtattagaagaatatcctgattcaggtgaaaatattgttgatgcgctggcagtgttcctgcgccggttgcattcgattcctgtttgtaattgtccttttaacagcgatcgcgtatttcgtctcgctcaggcgcaatcacgaatgaataacggtttggttgatgcgagtgattttgatgacgagcgtaatggctggcctgttgaacaagtctggaaagaaatgcataagcttttgccattctcaccggattcagtcgtcactcatggtgatttctcacttgataaccttatttttgacgaggggaaattaataggttgtattgatgttggacgagtcggaatcgcagaccgataccaggatcttgccatcctatggaactgcctcggtgagttttctccttcattacagaaacggctttttcaaaaatatggtattgataatcctgatatgaataaattgcagtttcatttgatgctcgatgagtttttctaa" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/kan_region_seq> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/kan_region_seq/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_seq> a sbol:Sequence ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "origin_of_replication_seq" ;
+    sbol:elements "ttgagatcctttttttctgcgcgtaatctgctgcttgcaaacaaaaaaaccaccgctaccagcggtggtttgtttgccggatcaagagctaccaactctttttccgaaggtaactggcttcagcagagcgcagataccaaatactgttcttctagtgtagccgtagttaggccaccacttcaagaactctgtagcaccgcctacatacctcgctctgctaatcctgttaccagtggctgctgccagtggcgataagtcgtgtcttaccgggttggactcaagacgatagttaccggataaggcgcagcggtcgggctgaacggggggttcgtgcacacagcccagcttggagcgaacgacctacaccgaactgagatacctacagcgtgagctatgagaaagcgccacgcttcccgaagggagaaaggcggacaggtatccggtaagcggcagggtcggaacaggagagcgcacgagggagcttccagggggaaacgcctggtatctttatagtcctgtcgggtttcgccacctctgacttgagcgtcgatttttgtgatgctcgtcaggggggcggagcctgtggaaa" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_seq> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/origin_of_replication_seq/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_LacI> a sbol:Component ;
+    sbol:description "Controller protein, lacI repressor (in concert with CAP, represses pLacI, R0010). Modified to fix illegal site." ;
+    sbol:displayId "C0012m_LacI" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_LacI_proteinSequence> ;
+    sbol:name "C0012m_LacI" ;
+    sbol:type <https://identifiers.org/SBO:0000252> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_LacI> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0012m_LacI/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_TetR> a sbol:Component ;
+    sbol:description "Controller protein, tetR repressor (represses pTet, C0040. can be inhibited by tetracyclin or aTc)" ;
+    sbol:displayId "C0040_TetR" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_TetR_proteinSequence> ;
+    sbol:name "C0040_TetR" ;
+    sbol:type <https://identifiers.org/SBO:0000252> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_TetR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0040_TetR/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_LuxR> a sbol:Component ;
+    sbol:description "Controller protein, luxR repressor/activator (in concert with HSL, represses pLuxR(pR) R0063. Also up-regulates pLuxR(pL) R0062)" ;
+    sbol:displayId "C0062_LuxR" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_LuxR_proteinSequence> ;
+    sbol:name "C0062_LuxR" ;
+    sbol:type <https://identifiers.org/SBO:0000252> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_LuxR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0062_LuxR/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_AraC> a sbol:Component ;
+    sbol:description "Controller protein, araC repressor/activator (activates pBAD, I13453)" ;
+    sbol:displayId "C0080_AraC" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_AraC_proteinSequence> ;
+    sbol:name "C0080_AraC" ;
+    sbol:type <https://identifiers.org/SBO:0000252> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_AraC> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0080_AraC/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> a sbol:Component ;
+    dcterms:modified "2026-04-30T18:50:11" ;
+    sbol:description "Dropout with BbsI recognition sites" ;
+    sbol:displayId "LacZ_cassette2" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2_sequence> ;
+    sbol:name "LacZ_cassette2" ;
+    sbol:role <https://identifiers.org/SO:0000804> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LacZ_cassette2/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X_sequence> a sbol:Sequence ;
+    sbol:displayId "NfMLZo6X_sequence" ;
+    sbol:elements "ggagatgtcttctgcaccatatgcggtgtgaaataccgcacagatgcgtaaggagaaaataccgcatcaggcgccattcgccattcaggctgcgcaactgttgggaagggcgatcggtgcgggcctcttcgctattacgccagctggcgaaagggggatgtgctgcaaggcgattaagttgggtaacgccagggttttcccagtcacgacgttgtaaaacgacggccagtgaattcgagctcggtacccggggatcctctagagtcgacctgcaggcatgcaagcttggcgtaatcatggtcatagctgtttcctgtgtgaaattgttatccgctcacaattccacacaacatacgagccggaagcataaagtgtaaagcctggggtgcctaatgagtgagctaactcacattaattgcgttgcgctcactgcccgctttccagtcgggaaacctgtcgtgccagctgcattaatgaatcggccaacgcgcggggaagacgt" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X_sequence> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/NfMLZo6X_sequence/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_pSB1A2> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    dcterms:modified "2026-04-16T22:42:31" ;
+    sbol:description "Origin of replication from the pSB1A2/pSB1K3 plasmid. pSB1A2 is a high copy number plasmid. The replication origin is a pUC19-derived pMB1 (copy number of 100-300 per cell" ;
+    sbol:displayId "origin_of_replication_pSB1A2" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_seq> ;
+    sbol:role <https://identifiers.org/SO:0000296> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/origin_of_replication_pSB1A2> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/origin_of_replication_pSB1A2/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X> a sbol:Component ;
+    sbol:displayId "NfMLZo6X" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X/LacZ_cassette2_1> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X_sequence> ;
+    sbol:name " " ;
+    sbol:role <https://identifiers.org/SO:0000110> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/NfMLZo6X/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X_Layout> a sbol:TopLevel,
+        ns4:Layout ;
+    sbol:displayId "NfMLZo6X_Layout" ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X_Layout> ;
+    ns4:LacZ_cassette2_Reference <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacZ_cassette2_Layout> ;
+    ns4:nodeGlyph <https://synbiohub.org/user/Gon/CIDARMoCloParts/NfMLZo6X_Layout_NodeGlyph_11/1>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/NfMLZo6X_Layout_NodeGlyph_12/1>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/NfMLZo6X_Layout_NodeGlyph_13/1> ;
+    ns4:objectRef <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/NfMLZo6X> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core_seq> a sbol:Sequence ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "dva_backbone_core_seq" ;
+    sbol:elements "agagacctactagtagcggccgctgcaggcttcctcgctcactgactcgctgcgctcggtcgttcggctgcggcgagcggtatcagctcactcaaaggcggtaatacggttatccacagaatcaggggataacgcaggaaagaacatgtgagcaaaaggccagcaaaaggccaggaaccgtaaaaaggccgcgttgctggcgtttttccacaggctccgcccccctgacgagcatcacaaaaatcgacgctcaagtcagaggtggcgaaacccgacaggactataaagataccaggcgtttccccctggaagctccctcgtgcgctctcctgttccgaccctgccgcttaccggatacctgtccgcctttctcccttcgggaagcgtggcgctttctcatagctcacgctgtaggtatctcagttcggtgtaggtcgttcgctccaagctgggctgtgtgcacgaaccccccgttcagcccgaccgctgcgccttatccggtaactatcgtcttgagtccaacccggtaagacacgacttatcgccactggcagcagccactggtaacaggattagcagagcgaggtatgtaggcggtgctacagagttcttgaagtggtggcctaactacggctacactagaagaacagtatttggtatctgcgctctgctgaagccagttaccttcggaaaaagagttggtagctcttgatccggcaaacaaaccaccgctggtagcggtggtttttttgtttgcaagcagcagattacgcgcagaaaaaaaggatctcaagaagatcctttgatcttttctacggggtctgacgctcagtggaacgaaaactcacgttaagggattttggtcatgagattatcaaaaaggatcttcacctagatccttttaaattaaaaatgaagttttaaatcaatctaaagtatatatgagtaaacttggtctgacagttaccaatgcttaatcagtgaggcacctatctcagcgatctgtctatttcgttcatccatagttgcctgactccccgtcgtgtagataactacgatacgggagggcttaccatctggccccagtgctgcaatgataccgcgcgacccacgctcaccggctccagatttatcagcaataaaccagccagccggaagggccgagcgcagaagtggtcctgcaactttatccgcctccatccagtctattaattgttgccgggaagctagagtaagtagttcgccagttaatagtttgcgcaacgttgttgccattgctacaggcatcgtggtgtcacgctcgtcgtttggtatggcttcattcagctccggttcccaacgatcaaggcgagttacatgatcccccatgttgtgcaaaaaagcggttagctccttcggtcctccgatcgttgtcagaagtaagttggccgcagtgttatcactcatggttatggcagcactgcataattctcttactgtcatgccatccgtaagatgcttttctgtgactggtgagtactcaaccaagtcattctgagaatagtgtatgcggcgaccgagttgctcttgcccggcgtcaatacgggataataccgcgccacatagcagaactttaaaagtgctcatcattggaaaacgttcttcggggcgaaaactctcaaggatcttaccgctgttgagatccagttcgatgtaacccactcgtgcacccaactgatcttcagcatcttttactttcaccagcgtttctgggtgagcaaaaacaggaaggcaaaatgccgcaaaaaagggaataagggcgacacggaaatgttgaatactcatactcttcctttttcaatattattgaagcatttatcagggttattgtctcatgagcggatacatatttgaatgtatttagaaaaataaacaaataggggttccgcgcacatttccccgaaaagtgccacctgacgtctaagaaaccattattatcatgacattaacctataaaaataggcgtatcacgaggcagaatttcagataaaaaaaatccttagctttcgctaaggatgatttctggaattcgcggccgcttctagagactagtgggtctca" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core_seq> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dva_backbone_core_seq/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core_seq> a sbol:Sequence ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:displayId "dvk_backbone_core_seq" ;
+    sbol:elements "atgtcttctactagtagcggccgctgcagtccggcaaaaaagggcaaggtgtcaccaccctgccctttttctttaaaaccgaaaagattacttcgcgttatgcaggcttcctcgctcactgactcgctgcgctcggtcgttcggctgcggcgagcggtatcagctcactcaaaggcggtaatacggttatccacagaatcaggggataacgcaggaaagaacatgtgagcaaaaggccagcaaaaggccaggaaccgtaaaaaggccgcgttgctggcgtttttccacaggctccgcccccctgacgagcatcacaaaaatcgacgctcaagtcagaggtggcgaaacccgacaggactataaagataccaggcgtttccccctggaagctccctcgtgcgctctcctgttccgaccctgccgcttaccggatacctgtccgcctttctcccttcgggaagcgtggcgctttctcatagctcacgctgtaggtatctcagttcggtgtaggtcgttcgctccaagctgggctgtgtgcacgaaccccccgttcagcccgaccgctgcgccttatccggtaactatcgtcttgagtccaacccggtaagacacgacttatcgccactggcagcagccactggtaacaggattagcagagcgaggtatgtaggcggtgctacagagttcttgaagtggtggcctaactacggctacactagaagaacagtatttggtatctgcgctctgctgaagccagttaccttcggaaaaagagttggtagctcttgatccggcaaacaaaccaccgctggtagcggtggtttttttgtttgcaagcagcagattacgcgcagaaaaaaaggatctcaagaagatcctttgatcttttctacggggtctgacgctcagtggaacgaaaactcacgttaagggattttggtcatgagattatcaaaaaggatcttcacctagatccttttaaattaaaaatgaagttttaaatcaatctaaagtatatatgagtaaacttggtctgacagctcgagtcccgtcaagtcagcgtaatgctctgccagtgttacaaccaattaaccaattctgattagaaaaactcatcgagcatcaaatgaaactgcaatttattcatatcaggattatcaataccatatttttgaaaaagccgtttctgtaatgaaggagaaaactcaccgaggcagttccataggatggcaagatcctggtatcggtctgcgattccgactcgtccaacatcaatacaacctattaatttcccctcgtcaaaaataaggttatcaagtgagaaatcaccatgagtgacgactgaatccggtgagaatggcaaaagcttatgcatttctttccagacttgttcaacaggccagccattacgctcgtcatcaaaatcactcgcatcaaccaaaccgttattcattcgtgattgcgcctgagcgagacgaaatacgcgatcgctgttaaaaggacaattacaaacaggaatcgaatgcaaccggcgcaggaacactgccagcgcatcaacaatattttcacctgaatcaggatattcttctaatacctggaatgctgttttcccggggatcgcagtggtgagtaaccatgcatcatcaggagtacggataaaatgcttgatggtcggaagaggcataaattccgtcagccagtttagtctgaccatctcatctgtaacatcattggcaacgctacctttgccatgtttcagaaacaactctggcgcatcgggcttcccatacaatcgatagattgtcgcacctgattgcccgacattatcgcgagcccatttatacccatataaatcagcatccatgttggaatttaatcgcggcctggagcaagacgtttcccgttgaatatggctcataacaccccttgtattactgtttatgtaagcagacagttttattgttcatgatgatatatttttatcttgtgcaatgtaacatcagagattttgagacacaacgtggctttgttgaataaatcgaacttttgctgagttgaaggatcagctcgagtgccacctgacgtctaagaaaccattattatcatgacattaacctataaaaataggcgtatcacgaggcagaatttcagataaaaaaaatccttagctttcgctaaggatgatttctggaattcgcggccgcttctagagactagtggaagacat" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core_seq> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core_seq/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "This is the backbone core for Destination Vector Ampicillin (DVA) plasmids. Based on the pSB1A2 plasmid and contains an ampicillin resistance gene and a high copy number origin of replication." ;
+    sbol:displayId "dva_backbone_core" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Component_amp>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Component_ori> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core_seq> ;
+    sbol:role <https://identifiers.org/SO:0000755> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dva_backbone_core> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dva_backbone_core/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> a sbol:Component ;
+    ns2:OBI_0001617 "26479688" ;
+    sbol:description "This is the backbone core for Destination Vector Kanamycin (DVK) plasmids. Based on the pSB1K3 plasmid and contains kanamycin gene and a high copy number origin of replication." ;
+    sbol:displayId "dvk_backbone_core" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_kan>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Component_ori> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:hasSequence <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core_seq> ;
+    sbol:role <https://identifiers.org/SO:0000755> ;
+    sbol:type <https://identifiers.org/SBO:0000251> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/dvk_backbone_core> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/dvk_backbone_core/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI> a sbol:Component ;
+    sbol:displayId "C0012m_laclI_C0012m_LacI" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_LacI>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_laclI> ;
+    sbol:hasInteraction <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/C0012m_LacI_production> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0012m_laclI_C0012m_LacI/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR> a sbol:Component ;
+    sbol:displayId "C0040_tetR_C0040_TetR" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_TetR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_tetR> ;
+    sbol:hasInteraction <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/C0040_TetR_production> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0040_tetR_C0040_TetR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0040_tetR_C0040_TetR/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR> a sbol:Component ;
+    sbol:displayId "C0062_luxR_C0062_LuxR" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_LuxR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_luxR> ;
+    sbol:hasInteraction <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/C0062_LuxR_production> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0062_luxR_C0062_LuxR> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0062_luxR_C0062_LuxR/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC> a sbol:Component ;
+    sbol:displayId "C0080_araC_C0080_AraC" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_AraC>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_araC> ;
+    sbol:hasInteraction <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/C0080_AraC_production> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0080_araC_C0080_AraC> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/C0080_araC_C0080_AraC/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP> a sbol:Component ;
+    sbol:displayId "E0030_yfp_E0030_YFP" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_YFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_yfp> ;
+    sbol:hasInteraction <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/E0030_YFP_production> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0030_yfp_E0030_YFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0030_yfp_E0030_YFP/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP> a sbol:Component ;
+    sbol:displayId "E0040m_gfp_E0040m_GFP" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_GFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_gfp> ;
+    sbol:hasInteraction <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/E0040m_GFP_production> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E0040m_gfp_E0040m_GFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E0040m_gfp_E0040m_GFP/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP> a sbol:Component ;
+    sbol:displayId "E1010m_rfp_E1010m_RFP" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_RFP>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_rfp> ;
+    sbol:hasInteraction <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/E1010m_RFP_production> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/E1010m_rfp_E1010m_RFP> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/E1010m_rfp_E1010m_RFP/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE> a sbol:Component ;
+    sbol:displayId "cre_CRE" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/CRE>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/cre> ;
+    sbol:hasInteraction <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/CRE_production> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/cre_CRE> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/cre_CRE/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2> a sbol:Component ;
+    sbol:displayId "ebfp2_eBFP2" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/eBFP2>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/ebfp2> ;
+    sbol:hasInteraction <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/eBFP2_production> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/ebfp2_eBFP2> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/ebfp2_eBFP2/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation> a sbol:Component ;
+    sbol:displayId "AraC_u43_Arabinose_complex_formation" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/Arabinose>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/C0080_AraC> ;
+    sbol:hasInteraction <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/AraC_u43_Arabinose_complex_formation> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/AraC_u43_Arabinose_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/AraC_u43_Arabinose_complex_formation/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation> a sbol:Component ;
+    sbol:displayId "LacI_u43_IPTG_complex_formation" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/C0012m_LacI>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/IPTG>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG> ;
+    sbol:hasInteraction <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/LacI_u43_IPTG_complex_formation> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LacI_u43_IPTG_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LacI_u43_IPTG_complex_formation/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation> a sbol:Component ;
+    sbol:displayId "LuxR_u43_C6_HSL_complex_formation" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/C0062_LuxR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/C6_HSL>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL> ;
+    sbol:hasInteraction <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/LuxR_u43_C6_HSL_complex_formation> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/LuxR_u43_C6_HSL_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/LuxR_u43_C6_HSL_complex_formation/1> .
+
+<https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation> a sbol:Component ;
+    sbol:displayId "TetR_u43_aTc_complex_formation" ;
+    sbol:hasFeature <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/C0040_TetR>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/TetR_u43_aTc>,
+        <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/aTc> ;
+    sbol:hasInteraction <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/TetR_u43_aTc_complex_formation> ;
+    sbol:hasInterface <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation/Interface1> ;
+    sbol:hasNamespace <https://synbiohub.org/user/Gon/CIDARMoCloParts> ;
+    sbol:type <https://identifiers.org/SBO:0000241> ;
+    ns1:ownedBy <https://synbiohub.org/user/Gon>,
+        <https://synbiohub.org/user/Kerem> ;
+    ns1:topLevel <https://synbiohub.org/user/Gon/CIDARMoCloParts/1/TetR_u43_aTc_complex_formation> ;
+    backport:sbol2OriginalURI <https://synbiohub.org/user/Gon/CIDARMoCloParts/TetR_u43_aTc_complex_formation/1> .
+

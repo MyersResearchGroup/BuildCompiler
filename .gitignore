@@ -8,7 +8,6 @@ __pycache__/
 dist/
 build/
 *.egg-info/
-src/sbol2build.egg-info/
 docs/_build/
 
 *.pyc

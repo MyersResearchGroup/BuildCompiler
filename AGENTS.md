@@ -1,61 +1,9 @@
 # Developer Guide for AI Agents
 
-## 🧠 Mental Model
+BuildPlanner reads SBOL 3 records. Keep the three entry points independently testable with local documents.
 
-BuildCompiler is a **workflow orchestrator**.
+- `index_collections` indexes kit membership, definitions, and implementation links. A `KitPreset` selects SBOL collections. `PartKit` holds catalog objects. `CollectionIndex.match_definitions` looks up identities in that index.
+- `Reader.read_design` reads design structure into the same part, unit, and circuit objects used for authoring.
+- `trace_process` follows recorded activity, input, and derivation links.
 
-Each function:
-- Receives structured input
-- Produces structured output
-- Does not rely on hidden state
-
----
-
-## 🔑 Core Entry Points
-
-- `index_collections`
-- `domestication`
-- `assembly_lvl1`
-- `assembly_lvl2`
-- `transformation`
-- `plating`
-- `full_build`
-
----
-
-## 📦 Contracts
-
-Each function should:
-
-INPUT:
-- SBOL or JSON
-
-OUTPUT:
-- SBOL
-- JSON
-- Protocol files
-
----
-
-## ⚠️ Constraints
-
-- No hidden side effects
-- Deterministic outputs
-- Explicit file outputs
-
----
-
-## 🧪 Testing Expectations
-
-Each module must:
-- Work independently
-- Be testable with mock SBOL
-- Validate outputs
-
----
-
-## 🎯 Goals for Contributions
-
-- Improve modularity
-- Maintain pipeline clarity
-- Avoid coupling biology logic with execution logic
+Accept explicit SBOL inputs and return deterministic dataclass records. Preserve unresolved URIs and use full identities for joins. Keep serialization, file I/O, and network I/O at the caller boundary.
