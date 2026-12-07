@@ -12,6 +12,57 @@ FIXTURES = Path(__file__).parent / "test_files"
 EXAMPLE = "https://example.org/domain"
 
 
+def test_transcription_unit_keeps_an_authored_part_series():
+    terminator = design.Part.terminator("B0015")
+    unit = design.TranscriptionUnit(
+        name="Unit",
+        parts=(
+            design.Part.promoter("J23100"),
+            design.Part.rbs("B0034"),
+            design.Part.cds("E0040m_gfp"),
+            terminator,
+            terminator,
+            design.Part(
+                name="Fusion_Site_A",
+                roles=("https://identifiers.org/SO:0001953",),
+            ),
+        ),
+    )
+
+    assert [part.component.name for part in unit.parts if part.component] == [
+        "J23100",
+        "B0034",
+        "E0040m_gfp",
+        "B0015",
+        "B0015",
+        "Fusion_Site_A",
+    ]
+    assert unit.parts[3].component is terminator
+    assert unit.parts[4].component is terminator
+    assert unit.promoter is not None and unit.promoter.name == "J23100"
+    assert unit.terminator is None
+
+    exported = sbol.Writer(namespace=EXAMPLE).write_design(unit)
+    restored_document = sbol3.Document()
+    restored_document.read_string(
+        exported.document.write_string(sbol3.TURTLE), sbol3.TURTLE
+    )
+    restored = sbol.Reader(restored_document).read_design(exported.objective_uri)
+
+    assert isinstance(restored, design.TranscriptionUnit)
+    assert [part.component.name for part in restored.parts if part.component] == [
+        "J23100",
+        "B0034",
+        "E0040m_gfp",
+        "B0015",
+        "B0015",
+        "Fusion_Site_A",
+    ]
+    assert restored.parts[3].component is restored.parts[4].component
+    assert restored.promoter is not None and restored.promoter.name == "J23100"
+    assert restored.terminator is None
+
+
 def test_python_circuit_round_trips_shared_parts_and_occurrences():
     sequence = design.Sequence(elements="N", encoding=sbol3.IUPAC_DNA_ENCODING)
     part = design.Part(name="Shared", sequences=(sequence,))
@@ -36,8 +87,8 @@ def test_python_circuit_round_trips_shared_parts_and_occurrences():
 
     assert isinstance(restored, design.Circuit)
     (restored_unit,) = restored.transcription_units
-    assert isinstance(restored_unit.component, design.TranscriptionUnit)
-    left, right, third = restored_unit.component.parts
+    assert isinstance(restored_unit, design.TranscriptionUnit)
+    left, right, third = restored_unit.parts
     assert [item.name for item in (left, right, third)] == [
         "First",
         "Repeated",

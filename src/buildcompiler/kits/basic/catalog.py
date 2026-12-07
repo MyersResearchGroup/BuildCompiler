@@ -3,7 +3,7 @@
 from typing import Final
 
 from ...design import Catalog, Component, PartKit
-from . import plasmids
+from . import parts, plasmids
 from .sbol import SBOL_BINDINGS
 
 CATALOG: Final = Catalog(
@@ -46,4 +46,12 @@ BASIC_SEVA: Final = PartKit(
     name="BASIC SEVA",
     components=tuple(item for item in SBOL_BINDINGS if isinstance(item, Component)),
     catalogs=(CATALOG,),
+)
+
+PARTS_CATALOG: Final = Catalog(name="BASIC parts", members=parts.PARTS)
+
+BASIC: Final = PartKit(
+    name="BASIC",
+    components=(*parts.PARTS, *BASIC_SEVA.components),
+    catalogs=(PARTS_CATALOG, CATALOG),
 )

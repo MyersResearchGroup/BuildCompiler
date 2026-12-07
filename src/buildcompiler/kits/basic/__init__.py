@@ -1,9 +1,11 @@
 """BASIC SEVA kit."""
 
-from . import plasmids
+from . import parts, plasmids
 from .catalog import (
+    BASIC,
     BASIC_SEVA,
     CATALOG,
+    PARTS_CATALOG,
 )
 from .plasmids import (
     BASIC_SEVA_16_10,
@@ -45,6 +47,7 @@ from .sbol import (
 )
 
 __all__ = [
+    "BASIC",
     "BASIC_SEVA",
     "BASIC_SEVA_16_10",
     "BASIC_SEVA_17_10",
@@ -63,6 +66,7 @@ __all__ = [
     "BASIC_SEVA_69_11",
     "CATALOG",
     "CATALOG_COLLECTION",
+    "PARTS_CATALOG",
     "SBOL_BINDINGS",
     "SBOL_PRESET",
     "BASIC_SEVA_5a5a_10",
@@ -81,5 +85,6 @@ __all__ = [
     "BASIC_SEVA_65a_10",
     "BASIC_SEVA_67_pKD46_10",
     "load_catalog",
+    "parts",
     "plasmids",
 ]

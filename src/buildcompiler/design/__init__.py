@@ -1,6 +1,6 @@
 """Python objects for designs and inventory."""
 
-from .inventory import Catalog, Implementation, Inventory, PartKit
+from .inventory import Catalog, Implementation, Inventory, PartKit, Stock
 from .structure import (
     Annotation,
     Circuit,
@@ -26,5 +26,6 @@ __all__ = [
     "PartKit",
     "Plasmid",
     "Sequence",
+    "Stock",
     "TranscriptionUnit",
 ]

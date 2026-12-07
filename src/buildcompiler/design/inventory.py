@@ -32,6 +32,22 @@ class Implementation:
     name: str | None = None
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Stock:
+    """How much of one kit part is left."""
+
+    component: Component
+    amount: int
+
+    def __post_init__(self) -> None:
+        if self.amount < 0:
+            raise ValueError("A stock amount is zero or greater")
+
+
 @dataclass(frozen=True, slots=True)
 class Inventory:
-    implementations: tuple[Implementation, ...]
+    """Kits on hand, counted stocks, and built implementation records."""
+
+    implementations: tuple[Implementation, ...] = ()
+    kits: tuple[PartKit, ...] = ()
+    stocks: tuple[Stock, ...] = ()
