@@ -136,10 +136,11 @@ def _acceptor_at(
         positional = held[min(level, len(held)) - 1]
         if not resistances:
             return positional
+        lower_items = (at(lower) for lower in range(1, level))
         spent = {
             marker
-            for lower in range(1, level)
-            if (marker := resistances.get(at(lower))) is not None
+            for item in lower_items
+            if item is not None and (marker := resistances.get(item)) is not None
         }
         return next(
             (item for item in held if resistances.get(item) not in spent), positional

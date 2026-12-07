@@ -1,9 +1,10 @@
 """BASIC SEVA catalog membership."""
 
+from collections.abc import Mapping
 from typing import Final
 
 from ...catalog import Catalog, PartKit, component_identities
-from ...design import Plasmid, is_component
+from ...design import DesignComponent, Plasmid, is_component
 from . import parts, plasmids
 from .sbol import SBOL_BINDINGS
 
@@ -66,7 +67,7 @@ def _resistance(name: str) -> str | None:
     return None
 
 
-_RESISTANCES: Final = {
+_RESISTANCES: Final[Mapping[DesignComponent, str]] = {
     item: antibiotic
     for item in _ACCEPTORS
     if (antibiotic := _resistance(item.name or "")) is not None

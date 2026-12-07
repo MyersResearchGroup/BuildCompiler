@@ -1,9 +1,10 @@
 """CIDAR MoClo catalog membership."""
 
+from collections.abc import Mapping
 from typing import Final
 
 from ...catalog import Catalog, PartKit, component_identities
-from ...design import is_component
+from ...design import DesignComponent, is_component
 from . import parts, plasmids
 from .sbol import SBOL_BINDINGS
 
@@ -153,7 +154,7 @@ PLASMIDS_CATALOG: Final = Catalog(
     ),
 )
 
-_RESISTANCES: Final = {
+_RESISTANCES: Final[Mapping[DesignComponent, str]] = {
     parts.dva_backbone_core: "ampicillin",
     parts.dvk_backbone_core: "kanamycin",
 }

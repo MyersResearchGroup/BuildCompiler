@@ -13,7 +13,7 @@ from buildplanner.design import (
 )
 from buildplanner.inventory import CompetentCells, Holding, Inventory
 from buildplanner.kits import basic, moclo
-from buildplanner.planner import BuildPlanner, IssueKind, PlanError
+from buildplanner.planner import BuildPlanner, IssueKind, Plan, PlanError
 
 
 def _unit(*parts: Part, name: str = "Unit") -> TranscriptionUnit:
@@ -353,7 +353,7 @@ def _reporter_circuit() -> Circuit:
     )
 
 
-def _markers(plan) -> list[str | None]:
+def _markers(plan: Plan) -> list[str | None]:
     kit = plan.catalog
     assert kit is not None
     return [kit.resistances.get(entry.backbone) for entry in plan.assemblies]
