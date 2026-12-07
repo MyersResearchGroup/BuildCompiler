@@ -18,7 +18,7 @@ from ..inventory import Holding
 
 SBOL = Namespace(sbol3.SBOL3_NS)
 COMPONENT_KIND = URIRef(
-    "https://github.com/MyersResearchGroup/BuildCompiler/vocab/componentKind"
+    "https://github.com/MyersResearchGroup/BuildPlanner/vocab/componentKind"
 )
 COMPONENT_KINDS: dict[str, type[design.DesignComponent]] = {
     "part": design.Part,

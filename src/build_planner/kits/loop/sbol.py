@@ -11,14 +11,14 @@ from ...sbol.records import Binding, DomainObject, catalog_bindings
 from .. import KitPreset, load_catalog_resource
 from . import plasmids
 
-_NAMESPACE = "https://github.com/MyersResearchGroup/BuildCompiler/kits/loop"
+_NAMESPACE = "https://github.com/MyersResearchGroup/BuildPlanner/kits/loop"
 
 _VERSION_URI = f"{_NAMESPACE}/1"
 
 CATALOG_COLLECTION: Final = f"{_VERSION_URI}/openplant_loop"
 
 SBOL_PRESET: Final = KitPreset(
-    "https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/openplant_loop",
+    "https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/openplant_loop",
     (CATALOG_COLLECTION,),
     "https://doi.org/10.1111/nph.15625",
 )

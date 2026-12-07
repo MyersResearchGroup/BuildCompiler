@@ -1,277 +1,277 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix sbol: <http://sbols.org/v3#> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/basic_seva> a sbol:Collection ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/basic_seva> a sbol:Collection ;
     sbol:displayId "basic_seva" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
-    sbol:member <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178913>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178914>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178915>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178916>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178917>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178918>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178919>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178920>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178921>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178922>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178923>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178924>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178925>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178926>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178927>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178928>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178929>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178930>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178931>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178932>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178933>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178934>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178935>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178936>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178937>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178938>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178940>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178942>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_194213>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_194214> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
+    sbol:member <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178913>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178914>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178915>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178916>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178917>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178918>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178919>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178920>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178921>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178922>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178923>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178924>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178925>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178926>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178927>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178928>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178929>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178930>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178931>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178932>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178933>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178934>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178935>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178936>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178937>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178938>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178940>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178942>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_194213>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_194214> ;
     sbol:name "BASIC SEVA" ;
     prov:wasDerivedFrom <https://www.addgene.org/browse/article/28233266/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178913> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178913> a sbol:Component ;
     sbol:displayId "addgene_178913" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_15a.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178913/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178914> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178914> a sbol:Component ;
     sbol:displayId "addgene_178914" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_16.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178914/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178915> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178915> a sbol:Component ;
     sbol:displayId "addgene_178915" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_17.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178915/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178916> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178916> a sbol:Component ;
     sbol:displayId "addgene_178916" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_19.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178916/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178917> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178917> a sbol:Component ;
     sbol:displayId "addgene_178917" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_17_pKD46.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178917/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178918> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178918> a sbol:Component ;
     sbol:displayId "addgene_178918" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_25a.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178918/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178919> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178919> a sbol:Component ;
     sbol:displayId "addgene_178919" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_26.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178919/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178920> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178920> a sbol:Component ;
     sbol:displayId "addgene_178920" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_27.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178920/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178921> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178921> a sbol:Component ;
     sbol:displayId "addgene_178921" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_29.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178921/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178922> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178922> a sbol:Component ;
     sbol:displayId "addgene_178922" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_27_pKD46.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178922/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178923> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178923> a sbol:Component ;
     sbol:displayId "addgene_178923" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_35a.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178923/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178924> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178924> a sbol:Component ;
     sbol:displayId "addgene_178924" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_36.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178924/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178925> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178925> a sbol:Component ;
     sbol:displayId "addgene_178925" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_37.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178925/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178926> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178926> a sbol:Component ;
     sbol:displayId "addgene_178926" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_39.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178926/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178927> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178927> a sbol:Component ;
     sbol:displayId "addgene_178927" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_37_pKD46.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178927/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178928> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178928> a sbol:Component ;
     sbol:displayId "addgene_178928" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_45a.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178928/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178929> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178929> a sbol:Component ;
     sbol:displayId "addgene_178929" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_46.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178929/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178930> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178930> a sbol:Component ;
     sbol:displayId "addgene_178930" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_47.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178930/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178931> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178931> a sbol:Component ;
     sbol:displayId "addgene_178931" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_49.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178931/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178932> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178932> a sbol:Component ;
     sbol:displayId "addgene_178932" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_47_pKD46.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178932/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178933> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178933> a sbol:Component ;
     sbol:displayId "addgene_178933" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_5a5a.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178933/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178934> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178934> a sbol:Component ;
     sbol:displayId "addgene_178934" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_5a6.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178934/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178935> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178935> a sbol:Component ;
     sbol:displayId "addgene_178935" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_5a7.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178935/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178936> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178936> a sbol:Component ;
     sbol:displayId "addgene_178936" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_5a9.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178936/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178937> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178937> a sbol:Component ;
     sbol:displayId "addgene_178937" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_5a7_pKD46.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178937/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178938> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178938> a sbol:Component ;
     sbol:displayId "addgene_178938" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_65a.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178938/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178940> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178940> a sbol:Component ;
     sbol:displayId "addgene_178940" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_67.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178940/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_178942> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_178942> a sbol:Component ;
     sbol:displayId "addgene_178942" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_67_pKD46.10" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/178942/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_194213> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_194213> a sbol:Component ;
     sbol:displayId "addgene_194213" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_66.11" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://www.addgene.org/194213/> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/basic/1/addgene_194214> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/basic/1/addgene_194214> a sbol:Component ;
     sbol:displayId "addgene_194214" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/basic> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/basic> ;
     sbol:name "BASIC_SEVA_69.11" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;

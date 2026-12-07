@@ -24,7 +24,7 @@ PARTS_COLLECTION: Final = f"{_PARTS_URI}/CIDARMoCloParts_collection"
 PLASMIDS_COLLECTION: Final = f"{_PLASMIDS_URI}/CIDARMoCloPlasmidsKit_collection"
 
 SBOL_PRESET: Final = KitPreset(
-    "https://github.com/MyersResearchGroup/BuildCompiler/kits/moclo/cidar_moclo",
+    "https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar_moclo",
     (
         PARTS_COLLECTION,
         PLASMIDS_COLLECTION,

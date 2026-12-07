@@ -42,9 +42,9 @@ dev = ["pytest>=7,<9", "ruff==0.16.8"]
 conversion = ["sbol-utilities"]
 
 [project.urls]
-"Homepage" = "https://github.com/MyersResearchGroup/BuildCompiler"
-"Bug Tracker" = "https://github.com/MyersResearchGroup/BuildCompiler/issues"
-"Source" = "https://github.com/MyersResearchGroup/BuildCompiler"
+"Homepage" = "https://github.com/MyersResearchGroup/BuildPlanner"
+"Bug Tracker" = "https://github.com/MyersResearchGroup/BuildPlanner/issues"
+"Source" = "https://github.com/MyersResearchGroup/BuildPlanner"
 
 [tool.uv]
 # LabCompiler 0.3.0 pins the PyPI release. Use the typed pySBOL3 build for both packages.
