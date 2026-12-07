@@ -7,8 +7,10 @@ from lab.experiments.cloning import assembly_deck
 from lab.labware import PLATE_96, ContainerSpec
 from pytest import MonkeyPatch
 
-from buildcompiler.design import Part, PartKit
-from buildcompiler.planner import BuildPlan, PlannedProtocol
+from buildcompiler.catalog import PartKit
+from buildcompiler.compile import PlannedProtocol
+from buildcompiler.design import Part
+from buildcompiler.planner import Plan
 
 
 def test_build_plan_pairs_each_protocol_with_its_deck():
@@ -16,9 +18,9 @@ def test_build_plan_pairs_each_protocol_with_its_deck():
     checked = Deck(containers=(ContainerSpec(id="checked", labware=PLATE_96),))
     record = Protocol("Record incoming inventory")
     review = Protocol("Check inventory records")
-    plan = BuildPlan(
+    plan = Plan(
         objective=Part(),
-        kit=PartKit(name="Catalog", components=()),
+        catalog=PartKit(name="Catalog", components=()),
         protocols=(
             PlannedProtocol(protocol=record, deck=incoming, level=1),
             PlannedProtocol(protocol=review, deck=checked, level=2),
@@ -35,8 +37,9 @@ def test_build_plan_compiles_each_protocol_with_its_deck(
 ) -> None:
     incoming = Deck(containers=(ContainerSpec(id="incoming", labware=PLATE_96),))
     record = Protocol("Record incoming inventory")
-    plan = BuildPlan(
+    plan = Plan(
         objective=Part(),
+        catalog=None,
         protocols=(PlannedProtocol(protocol=record, deck=incoming),),
     )
     calls: list[tuple[Protocol, Deck, LiquidHandler, Path]] = []
@@ -51,7 +54,7 @@ def test_build_plan_compiles_each_protocol_with_its_deck(
         calls.append((protocol, deck, liquid_handler, to))
         return protocol
 
-    monkeypatch.setattr("buildcompiler.planner.compile_protocol", compile_protocol)
+    monkeypatch.setattr("buildcompiler.compile.compile_protocol", compile_protocol)
     monkeypatch.setenv("LAB_HOME", "/tmp/buildcompiler-lab")
 
     assert plan.compile(LiquidHandler.OT2) == (record,)
@@ -70,9 +73,9 @@ def test_build_plan_lowers_a_thermal_deck_for_star_without_changing_ot2(
 ) -> None:
     logical = assembly_deck()
     record = Protocol("Level 1 assembly of GFP")
-    plan = BuildPlan(
+    plan = Plan(
         objective=Part(name="GFP"),
-        kit=PartKit(name="BASIC", components=()),
+        catalog=PartKit(name="BASIC", components=()),
         protocols=(PlannedProtocol(protocol=record, deck=logical),),
     )
     calls: list[tuple[Deck, LiquidHandler, Path]] = []
@@ -87,7 +90,7 @@ def test_build_plan_lowers_a_thermal_deck_for_star_without_changing_ot2(
         calls.append((deck, liquid_handler, to))
         return protocol
 
-    monkeypatch.setattr("buildcompiler.planner.compile_protocol", compile_protocol)
+    monkeypatch.setattr("buildcompiler.compile.compile_protocol", compile_protocol)
     monkeypatch.setenv("LAB_HOME", "/tmp/buildcompiler-lab")
 
     assert plan.compile(LiquidHandler.OT2) == (record,)
@@ -113,9 +116,9 @@ def test_build_plan_lowers_a_thermal_deck_for_star_without_changing_ot2(
 
 def test_build_plan_compiles_a_manual_worksheet(monkeypatch: MonkeyPatch) -> None:
     record = Protocol("Level 1 assembly of GFP")
-    plan = BuildPlan(
+    plan = Plan(
         objective=Part(name="GFP"),
-        kit=PartKit(name="BASIC", components=()),
+        catalog=PartKit(name="BASIC", components=()),
         protocols=(PlannedProtocol(protocol=record, deck=assembly_deck()),),
     )
     calls: list[tuple[Protocol, Path]] = []
@@ -124,7 +127,7 @@ def test_build_plan_compiles_a_manual_worksheet(monkeypatch: MonkeyPatch) -> Non
         calls.append((protocol, to))
         return protocol
 
-    monkeypatch.setattr("buildcompiler.planner.compile_protocol", compile_protocol)
+    monkeypatch.setattr("buildcompiler.compile.compile_protocol", compile_protocol)
     monkeypatch.setenv("LAB_HOME", "/tmp/buildcompiler-lab")
 
     assert plan.compile(None) == (record,)

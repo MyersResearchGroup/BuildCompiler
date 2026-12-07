@@ -133,7 +133,10 @@ def _read_record(obj: TopLevel, outputs: list[str]) -> ProcessRecord:
                 )
                 for association in sorted(obj.association, key=identity_of)
             ),
-            informed_by=sorted_uris(obj.informed_by),
+            informed_by=sorted_uris(
+                item.identity if isinstance(item, sbol3.Identified) else item
+                for item in obj.informed_by
+            ),
         )
     if isinstance(obj, sbol3.Component):
         return ComponentRecord(

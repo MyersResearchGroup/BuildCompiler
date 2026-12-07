@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from itertools import pairwise
 from typing import cast
@@ -13,7 +13,14 @@ import sbol3
 from rdflib import RDF, Graph, URIRef
 from rdflib import Literal as RdfLiteral
 
-from .. import design
+from ..design import (
+    Annotation,
+    DesignComponent,
+    Feature,
+    Sequence,
+    annotations_of,
+    features_of,
+)
 from .records import (
     COMPONENT_KIND,
     COMPONENT_KINDS,
@@ -23,6 +30,8 @@ from .records import (
     identity_of,
     sorted_uris,
 )
+
+_Placed = Feature | Annotation
 
 
 @dataclass(frozen=True, slots=True)
@@ -45,7 +54,7 @@ class Writer:
         self._namespace = namespace
         self._bindings = dict(bindings or {})
 
-    def write_design(self, objective: design.Component) -> ExportedDesign:
+    def write_design(self, objective: DesignComponent) -> ExportedDesign:
         """Return a fresh SBOL document and the identities assigned to its objects."""
         namespace = self._namespace
         bindings = self._bindings
@@ -54,6 +63,16 @@ class Writer:
         reserved = {binding.identity for binding in bindings.values()}
         owners: dict[str, DomainObject] = {}
         source_graphs: dict[sbol3.Document, Graph] = {}
+        components = tuple(_components(objective))
+        for component in components:
+            for node in (
+                component,
+                *component.features,
+                *component.annotations,
+                *component.sequences,
+            ):
+                if node.identity is not None:
+                    reserved.add(node.identity)
 
         def mint(prefix: str, name: str) -> str:
             base = f"{prefix}/{name}"
@@ -70,7 +89,12 @@ class Writer:
         ) -> URIRef:
             binding = bindings.get(model)
             if binding is None:
+                identity = getattr(model, "identity", None)
+                if isinstance(identity, str):
+                    binding = Binding(identity)
+            if binding is None:
                 binding = Binding(mint(prefix, name), namespace)
+            reserved.add(binding.identity)
             if owners.setdefault(binding.identity, model) is not model:
                 raise ValueError(
                     f"Multiple Python objects claim SBOL identity {binding.identity}"
@@ -79,7 +103,7 @@ class Writer:
             return URIRef(binding.identity)
 
         def add_top_level(
-            model: design.Component | design.Sequence, default_name: str
+            model: DesignComponent | Sequence, default_name: str
         ) -> URIRef:
             binding = written.get(model)
             if binding is not None:
@@ -99,7 +123,7 @@ class Writer:
                 graph.add((subject, SBOL.name, RdfLiteral(model.name)))
             return subject
 
-        def add_sequence(sequence: design.Sequence) -> URIRef:
+        def add_sequence(sequence: Sequence) -> URIRef:
             subject = add_top_level(sequence, "sequence")
             graph.add((subject, RDF.type, SBOL.Sequence))
             if sequence.elements is not None:
@@ -108,7 +132,7 @@ class Writer:
                 graph.add((subject, SBOL.encoding, URIRef(sequence.encoding)))
             return subject
 
-        def add_component(component: design.Component) -> list[design.Component]:
+        def add_component(component: DesignComponent) -> None:
             owner = add_top_level(component, "component")
             graph.add((owner, RDF.type, SBOL.Component))
             types = component.types or (
@@ -127,20 +151,19 @@ class Writer:
             for sequence in component.sequences:
                 graph.add((owner, SBOL.hasSequence, add_sequence(sequence)))
 
-            children: list[design.Component] = []
-            feature_uris: dict[design.Occurrence[design.Component], URIRef] = {}
-            for index, occurrence in enumerate(component.occurrences, start=1):
-                target = occurrence.component
+            feature_uris: dict[Feature, URIRef] = {}
+            for index, feature in enumerate(features_of(component), start=1):
+                target = feature.part
                 if target is None:
                     raise ValueError(f"Cannot export unresolved occurrence in {owner}")
-                feature = add_annotation(owner, occurrence, index)
-                feature_uris[occurrence] = feature
-                graph.add((feature, RDF.type, SBOL.SubComponent))
+                feature_uri = add_annotation(owner, feature, index)
+                feature_uris[feature] = feature_uri
+                graph.add((feature_uri, RDF.type, SBOL.SubComponent))
                 graph.add(
-                    (feature, SBOL.instanceOf, add_top_level(target, "component"))
+                    (feature_uri, SBOL.instanceOf, add_top_level(target, "component"))
                 )
-                if occurrence.roles:
-                    original = written[occurrence].source
+                if feature.roles:
+                    original = written[feature].source
                     integration = (
                         original.role_integration
                         if isinstance(original, sbol3.SubComponent)
@@ -148,40 +171,39 @@ class Writer:
                     )
                     graph.add(
                         (
-                            feature,
+                            feature_uri,
                             SBOL.roleIntegration,
                             URIRef(integration or str(SBOL.overrideRoles)),
                         )
                     )
-                children.append(target)
             for index, annotation in enumerate(
-                component.annotations, start=len(feature_uris) + 1
+                annotations_of(component), start=len(feature_uris) + 1
             ):
-                feature = add_annotation(owner, annotation, index)
+                feature_uri = add_annotation(owner, annotation, index)
                 source = written[annotation].source
                 if isinstance(source, sbol3.SequenceFeature):
-                    graph.add((feature, RDF.type, SBOL.SequenceFeature))
+                    graph.add((feature_uri, RDF.type, SBOL.SequenceFeature))
                 elif source is None or isinstance(source, sbol3.LocalSubComponent):
-                    graph.add((feature, RDF.type, SBOL.LocalSubComponent))
+                    graph.add((feature_uri, RDF.type, SBOL.LocalSubComponent))
                     choices = (
                         sorted_uris(cast(Iterable[str], source.types))
                         if source is not None
                         else types[:1]
                     )
                     for type_uri in choices:
-                        graph.add((feature, SBOL.type, URIRef(type_uri)))
+                        graph.add((feature_uri, SBOL.type, URIRef(type_uri)))
                 else:
                     raise ValueError(
-                        f"Cannot export {type(source).__name__} feature {feature}"
+                        f"Cannot export {type(source).__name__} feature {feature_uri}"
                     )
 
-            edges = component.precedence
+            edges = component.constraints
             if edges is None:
-                edges = tuple(pairwise(component.occurrences))
+                edges = tuple(pairwise(features_of(component)))
             for index, (before, after) in enumerate(edges, start=1):
                 if before not in feature_uris or after not in feature_uris:
                     raise ValueError(
-                        f"Order at {owner} must reference its direct occurrences"
+                        f"Order at {owner} must reference its direct features"
                     )
                 constraint = URIRef(mint(str(owner), f"constraint_{index}"))
                 graph.add((owner, SBOL.hasConstraint, constraint))
@@ -189,14 +211,11 @@ class Writer:
                 graph.add((constraint, SBOL.restriction, SBOL.precedes))
                 graph.add((constraint, SBOL.subject, feature_uris[before]))
                 graph.add((constraint, SBOL.object, feature_uris[after]))
-            return children
 
-        def add_annotation(
-            owner: URIRef, model: design.Annotation, index: int
-        ) -> URIRef:
+        def add_annotation(owner: URIRef, model: _Placed, index: int) -> URIRef:
             if model in written:
                 raise ValueError(
-                    "Use a distinct occurrence or annotation object for each placement"
+                    "Use a distinct feature or annotation object for each placement"
                 )
             feature = claim(model, str(owner), f"feature_{index}")
             graph.add((owner, SBOL.hasFeature, feature))
@@ -222,16 +241,26 @@ class Writer:
             return feature
 
         objective_uri = add_top_level(objective, "component")
-        pending = [objective]
-        visited: set[design.Component] = set()
-        while pending:
-            component = pending.pop()
-            if component in visited:
-                continue
-            visited.add(component)
-            pending.extend(reversed(add_component(component)))
+        for component in components:
+            add_component(component)
 
         document = sbol3.Document()
         triples = graph.serialize(format="nt").splitlines()
         document.read_string("\n".join(sorted(triples)), sbol3.NTRIPLES)
         return ExportedDesign(document, str(objective_uri), written)
+
+
+def _components(objective: DesignComponent) -> Iterator[DesignComponent]:
+    pending = [objective]
+    visited: set[DesignComponent] = set()
+    while pending:
+        component = pending.pop()
+        if component in visited:
+            continue
+        visited.add(component)
+        yield component
+        pending.extend(
+            feature.part
+            for feature in reversed(component.features)
+            if feature.part is not None
+        )

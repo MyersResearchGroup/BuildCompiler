@@ -2,7 +2,8 @@
 
 from typing import Final
 
-from ...design import Catalog, Component, PartKit
+from ...catalog import Catalog, PartKit, component_identities
+from ...design import is_component
 from . import parts, plasmids
 from .sbol import SBOL_BINDINGS
 
@@ -154,9 +155,11 @@ PLASMIDS_CATALOG: Final = Catalog(
 
 CIDAR_MOCLO: Final = PartKit(
     name="CIDAR MoClo",
-    components=tuple(item for item in SBOL_BINDINGS if isinstance(item, Component)),
+    components=tuple(item for item in SBOL_BINDINGS if is_component(item)),
     catalogs=(
         PARTS_CATALOG,
         PLASMIDS_CATALOG,
     ),
+    acceptors=(parts.dva_backbone_core, parts.dvk_backbone_core),
+    identities=component_identities(SBOL_BINDINGS),
 )

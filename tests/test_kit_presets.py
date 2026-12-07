@@ -2,19 +2,18 @@ from typing import assert_type
 
 import sbol3
 
-from buildcompiler.design import Part
-from buildcompiler.design import Plasmid as PlasmidDefinition
+from buildcompiler.design import Part, Plasmid, recognition_sites
 from buildcompiler.kits import basic, loop, moclo
-from buildcompiler.sbol.inventory import Plasmid, index_collections
+from buildcompiler.sbol.index import index_collections
 from buildcompiler.sbol.provenance import ActivityRecord, trace_process
 from buildcompiler.sbol.records import index_top_levels, sorted_uris
 
 
 def test_named_kit_constants_are_python_objects():
     assert_type(moclo.J23100, Part)
-    assert_type(moclo.pJ23100_AB, PlasmidDefinition)
-    assert_type(basic.BASIC_SEVA_15a_10, PlasmidDefinition)
-    assert_type(loop.pOdd_1, PlasmidDefinition)
+    assert_type(moclo.pJ23100_AB, Plasmid)
+    assert_type(basic.BASIC_SEVA_15a_10, Plasmid)
+    assert_type(loop.pOdd_1, Plasmid)
     assert moclo.parts.J23100 is moclo.J23100
     assert moclo.plasmids.pJ23100_AB is moclo.pJ23100_AB
     assert basic.plasmids.BASIC_SEVA_15a_10 is basic.BASIC_SEVA_15a_10
@@ -22,7 +21,7 @@ def test_named_kit_constants_are_python_objects():
 
     assert moclo.J23100 in moclo.PROMOTERS
     assert moclo.pJ23100_AB in moclo.CIDAR_MOCLO.plasmids
-    assert any(item.component is moclo.J23100 for item in moclo.pJ23100_AB.contents)
+    assert any(item.component is moclo.J23100 for item in moclo.pJ23100_AB.features)
     assert basic.BASIC_SEVA_15a_10 in basic.BASIC_SEVA.plasmids
     assert loop.pOdd_1 in loop.OPENPLANT_LOOP.plasmids
 
@@ -56,10 +55,10 @@ def test_native_kit_catalogs_match_their_sbol_snapshots():
             assert component.types == sorted_uris(record.types)
             assert component.roles == sorted_uris(record.roles)
             features = {item.identity: item for item in record.features}
-            assert {bindings[item].identity for item in component.occurrences} == set(
+            assert {bindings[item].identity for item in component.features} == set(
                 features
             )
-            for occurrence in component.occurrences:
+            for occurrence in component.features:
                 feature = features[bindings[occurrence].identity]
                 assert isinstance(feature, sbol3.SubComponent)
                 assert occurrence.name == feature.name
@@ -77,13 +76,13 @@ def test_colocated_catalogs_compose():
     index = index_collections(*documents, kits=presets)
     cidar = index.for_kit(moclo.SBOL_PRESET.identity)
     assert set(cidar.collections) == {moclo.PARTS_COLLECTION, moclo.PLASMIDS_COLLECTION}
-    assert len(cidar.definitions) == 109
-    plasmids = [obj for obj in cidar.definitions.values() if isinstance(obj, Plasmid)]
+    assert len(cidar.members) == 109
+    plasmids = [obj for obj in cidar.members.values() if isinstance(obj, Plasmid)]
     assert len(plasmids) == 30
-    assert all(not item.recognition_sites for item in plasmids)
+    assert all(not recognition_sites(item) for item in plasmids)
     assert not index.unresolved
-    assert len(index.for_kit(basic.SBOL_PRESET.identity).definitions) == 30
-    assert len(index.for_kit(loop.SBOL_PRESET.identity).definitions) == 8
+    assert len(index.for_kit(basic.SBOL_PRESET.identity).members) == 30
+    assert len(index.for_kit(loop.SBOL_PRESET.identity).members) == 8
     assert moclo.load_catalog() is not documents[0]
 
 
@@ -91,8 +90,9 @@ def test_annotations_on_richer_records_take_precedence():
     catalog = moclo.load_catalog()
     index = index_collections(catalog, kits=(moclo.SBOL_PRESET,))
     original = next(
-        item for item in index.definitions.values() if isinstance(item, Plasmid)
+        item for item in index.members.values() if isinstance(item, Plasmid)
     )
+    assert original.identity is not None
     document = sbol3.Document()
     replacement = sbol3.Component(
         original.identity, sbol3.SBO_DNA, roles=list(original.roles)
@@ -106,11 +106,11 @@ def test_annotations_on_richer_records_take_precedence():
     )
     document.add([replacement, sequence])
     local = index_collections(document, catalog, kits=(moclo.SBOL_PRESET,))
-    (site,) = local.definitions[original.identity].recognition_sites
+    (site,) = recognition_sites(local.members[original.identity])
     assert site.identity == replacement.features[0].identity
-    assert len(site.location_uris) == 1
-    assert isinstance(document.find(site.location_uris[0]), sbol3.Range)
-    assert not index.definitions[original.identity].recognition_sites
+    assert len(site.locations) == 1
+    assert isinstance(document.find(site.locations[0]), sbol3.Range)
+    assert not recognition_sites(index.members[original.identity])
 
 
 def test_site_roles_on_occurrences_follow_role_integration():
@@ -135,15 +135,15 @@ def test_site_roles_on_occurrences_follow_role_integration():
     owner.features.extend([inherited, merged, overridden])
     document.add([definition, owner])
 
-    record = index_collections(document).definitions[owner.identity]
-    assert {site.identity for site in record.recognition_sites} == {
+    record = index_collections(document).members[owner.identity]
+    assert {site.identity for site in recognition_sites(record)} == {
         inherited.identity,
         merged.identity,
     }
-    assert (
-        tuple(item.definition for item in record.components)
-        == (definition.identity,) * 3
-    )
+    assert tuple(
+        feature.part.identity if feature.part is not None else feature.ref
+        for feature in record.features
+    ) == ((definition.identity,) * 3)
 
 
 def test_provenance_references_resolve_across_documents():
@@ -151,11 +151,19 @@ def test_provenance_references_resolve_across_documents():
     missing = "https://example.org/missing"
     result_uri = "https://example.org/record"
     document = sbol3.Document()
+    # wasInformedBy targets are owned activities, so both have to be in the
+    # file for pySBOL3 to read the links. The source document then keeps only
+    # the record; the prior activity is supplied by the reference document.
     document.read_string(
         f"<{result_uri}> a <http://www.w3.org/ns/prov#Activity>, <http://sbols.org/v3#TopLevel> ; "
-        f"<http://www.w3.org/ns/prov#wasInformedBy> <{prior}>, <{missing}> .",
+        f"<http://www.w3.org/ns/prov#wasInformedBy> <{prior}>, <{missing}> . "
+        f"<{prior}> a <http://www.w3.org/ns/prov#Activity>, <http://sbols.org/v3#TopLevel> . "
+        f"<{missing}> a <http://www.w3.org/ns/prov#Activity>, <http://sbols.org/v3#TopLevel> .",
         sbol3.TURTLE,
     )
+    recorded = document.find(result_uri)
+    assert isinstance(recorded, sbol3.Activity)
+    document.objects = [recorded]
     references = sbol3.Document()
     references.add(sbol3.Activity(prior))
 

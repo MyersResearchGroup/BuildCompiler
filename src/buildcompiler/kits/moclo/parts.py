@@ -2,7 +2,7 @@
 
 from typing import Final
 
-from ...design import Component, Composite, Occurrence, Part
+from ...design import Definition, Feature, Part
 
 _DNA = ("https://identifiers.org/SBO:0000251",)
 
@@ -14,15 +14,15 @@ _CODING_SEQUENCE = ("https://identifiers.org/SO:0000316",)
 
 _FUSION_SITE = ("https://identifiers.org/SO:0001953",)
 
-AraC_u43_Arabinose: Final = Component(
+AraC_u43_Arabinose: Final = Definition(
     name="AraC+Arabinose", types=("https://identifiers.org/SBO:0000253",)
 )
 
-Arabinose: Final = Component(
+Arabinose: Final = Definition(
     name="Arabinose", types=("https://identifiers.org/SBO:0000247",)
 )
 
-C0080_AraC: Final = Component(
+C0080_AraC: Final = Definition(
     name="C0080_AraC", types=("https://identifiers.org/SBO:0000252",)
 )
 
@@ -42,19 +42,19 @@ BCD2: Final = Part(name="BCD2", types=_DNA, roles=_RIBOSOME_BINDING_SITE)
 
 BCD8: Final = Part(name="BCD8", types=_DNA, roles=_RIBOSOME_BINDING_SITE)
 
-C0012m_LacI: Final = Component(
+C0012m_LacI: Final = Definition(
     name="C0012m_LacI", types=("https://identifiers.org/SBO:0000252",)
 )
 
 C0012m_laclI: Final = Part(name="C0012m_laclI", types=_DNA, roles=_CODING_SEQUENCE)
 
-C0040_TetR: Final = Component(
+C0040_TetR: Final = Definition(
     name="C0040_TetR", types=("https://identifiers.org/SBO:0000252",)
 )
 
 C0040_tetR: Final = Part(name="C0040_tetR", types=_DNA, roles=_CODING_SEQUENCE)
 
-C0062_LuxR: Final = Component(
+C0062_LuxR: Final = Definition(
     name="C0062_LuxR", types=("https://identifiers.org/SBO:0000252",)
 )
 
@@ -62,23 +62,25 @@ C0062_luxR: Final = Part(name="C0062_luxR", types=_DNA, roles=_CODING_SEQUENCE)
 
 C0080_araC: Final = Part(name="C0080_araC", types=_DNA, roles=_CODING_SEQUENCE)
 
-C6_HSL: Final = Component(name="C6_HSL", types=("https://identifiers.org/SBO:0000247",))
+C6_HSL: Final = Definition(
+    name="C6_HSL", types=("https://identifiers.org/SBO:0000247",)
+)
 
-CRE: Final = Component(name="CRE", types=("https://identifiers.org/SBO:0000252",))
+CRE: Final = Definition(name="CRE", types=("https://identifiers.org/SBO:0000252",))
 
-E0030_YFP: Final = Component(
+E0030_YFP: Final = Definition(
     name="E0030_YFP", types=("https://identifiers.org/SBO:0000252",)
 )
 
 E0030_yfp: Final = Part(name="E0030_yfp", types=_DNA, roles=_CODING_SEQUENCE)
 
-E0040m_GFP: Final = Component(
+E0040m_GFP: Final = Definition(
     name="E0040m_GFP", types=("https://identifiers.org/SBO:0000252",)
 )
 
 E0040m_gfp: Final = Part(name="E0040m_gfp", types=_DNA, roles=_CODING_SEQUENCE)
 
-E1010m_RFP: Final = Component(
+E1010m_RFP: Final = Definition(
     name="E1010m_RFP", types=("https://identifiers.org/SBO:0000252",)
 )
 
@@ -102,7 +104,7 @@ Fusion_Site_H: Final = Part(name="Fusion_Site_H", types=_DNA, roles=_FUSION_SITE
 
 I13453_pBAD: Final = Part(name="I13453_pBAD", types=_DNA, roles=_PROMOTER)
 
-IPTG: Final = Component(name="IPTG", types=("https://identifiers.org/SBO:0000247",))
+IPTG: Final = Definition(name="IPTG", types=("https://identifiers.org/SBO:0000247",))
 
 J23100: Final = Part(name="J23100", types=_DNA, roles=_PROMOTER)
 
@@ -116,19 +118,19 @@ J23107: Final = Part(name="J23107", types=_DNA, roles=_PROMOTER)
 
 J23116: Final = Part(name="J23116", types=_DNA, roles=_PROMOTER)
 
-LacI_u43_IPTG: Final = Component(
+LacI_u43_IPTG: Final = Definition(
     name="LacI+IPTG", types=("https://identifiers.org/SBO:0000253",)
 )
 
-LacZ_cassette: Final = Component(
+LacZ_cassette: Final = Definition(
     name="LacZ_cassette", types=_DNA, roles=("https://identifiers.org/SO:0000804",)
 )
 
-LacZ_cassette2: Final = Component(
+LacZ_cassette2: Final = Definition(
     name="LacZ_cassette2", types=_DNA, roles=("https://identifiers.org/SO:0000804",)
 )
 
-LuxR_u43_C6_HSL: Final = Component(
+LuxR_u43_C6_HSL: Final = Definition(
     name="LuxR+C6_HSL", types=("https://identifiers.org/SBO:0000253",)
 )
 
@@ -138,13 +140,13 @@ R0040_pTet: Final = Part(name="R0040_pTet", types=_DNA, roles=_PROMOTER)
 
 R0063_pLuxR_pR: Final = Part(name="R0063_pLuxR-pR", types=_DNA, roles=_PROMOTER)
 
-TetR_u43_aTc: Final = Component(
+TetR_u43_aTc: Final = Definition(
     name="TetR+aTc", types=("https://identifiers.org/SBO:0000253",)
 )
 
-aTc: Final = Component(name="aTc", types=("https://identifiers.org/SBO:0000247",))
+aTc: Final = Definition(name="aTc", types=("https://identifiers.org/SBO:0000247",))
 
-amp_region: Final = Component(
+amp_region: Final = Definition(
     types=_DNA,
     roles=(
         "https://identifiers.org/SO:0000804",
@@ -154,11 +156,11 @@ amp_region: Final = Component(
 
 cre: Final = Part(name="cre", types=_DNA, roles=_CODING_SEQUENCE)
 
-origin_of_replication_pSB1A2: Final = Component(
+origin_of_replication_pSB1A2: Final = Definition(
     types=_DNA, roles=("https://identifiers.org/SO:0000296",)
 )
 
-kan_region: Final = Component(
+kan_region: Final = Definition(
     types=_DNA,
     roles=(
         "https://identifiers.org/SO:0000804",
@@ -166,259 +168,259 @@ kan_region: Final = Component(
     ),
 )
 
-eBFP2: Final = Component(name="eBFP2", types=("https://identifiers.org/SBO:0000252",))
+eBFP2: Final = Definition(name="eBFP2", types=("https://identifiers.org/SBO:0000252",))
 
 ebfp2: Final = Part(name="ebfp2", types=_DNA, roles=_CODING_SEQUENCE)
 
-AraC_u43_Arabinose_complex_formation: Final = Composite(
+AraC_u43_Arabinose_complex_formation: Final = Definition(
     types=("https://identifiers.org/SBO:0000241",),
-    children=(
-        Occurrence(component=AraC_u43_Arabinose),
-        Occurrence(component=Arabinose),
-        Occurrence(component=C0080_AraC),
+    features=(
+        Feature(part=AraC_u43_Arabinose),
+        Feature(part=Arabinose),
+        Feature(part=C0080_AraC),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-C0012m_laclI_C0012m_LacI: Final = Composite(
+C0012m_laclI_C0012m_LacI: Final = Definition(
     types=("https://identifiers.org/SBO:0000241",),
-    children=(
-        Occurrence(component=C0012m_LacI),
-        Occurrence(component=C0012m_laclI),
+    features=(
+        Feature(part=C0012m_LacI),
+        Feature(part=C0012m_laclI),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-C0040_tetR_C0040_TetR: Final = Composite(
+C0040_tetR_C0040_TetR: Final = Definition(
     types=("https://identifiers.org/SBO:0000241",),
-    children=(
-        Occurrence(component=C0040_TetR),
-        Occurrence(component=C0040_tetR),
+    features=(
+        Feature(part=C0040_TetR),
+        Feature(part=C0040_tetR),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-C0062_luxR_C0062_LuxR: Final = Composite(
+C0062_luxR_C0062_LuxR: Final = Definition(
     types=("https://identifiers.org/SBO:0000241",),
-    children=(
-        Occurrence(component=C0062_LuxR),
-        Occurrence(component=C0062_luxR),
+    features=(
+        Feature(part=C0062_LuxR),
+        Feature(part=C0062_luxR),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-C0080_araC_C0080_AraC: Final = Composite(
+C0080_araC_C0080_AraC: Final = Definition(
     types=("https://identifiers.org/SBO:0000241",),
-    children=(
-        Occurrence(component=C0080_AraC),
-        Occurrence(component=C0080_araC),
+    features=(
+        Feature(part=C0080_AraC),
+        Feature(part=C0080_araC),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-E0030_yfp_E0030_YFP: Final = Composite(
+E0030_yfp_E0030_YFP: Final = Definition(
     types=("https://identifiers.org/SBO:0000241",),
-    children=(
-        Occurrence(component=E0030_YFP),
-        Occurrence(component=E0030_yfp),
+    features=(
+        Feature(part=E0030_YFP),
+        Feature(part=E0030_yfp),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-E0040m_gfp_E0040m_GFP: Final = Composite(
+E0040m_gfp_E0040m_GFP: Final = Definition(
     types=("https://identifiers.org/SBO:0000241",),
-    children=(
-        Occurrence(component=E0040m_GFP),
-        Occurrence(component=E0040m_gfp),
+    features=(
+        Feature(part=E0040m_GFP),
+        Feature(part=E0040m_gfp),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-E1010m_rfp_E1010m_RFP: Final = Composite(
+E1010m_rfp_E1010m_RFP: Final = Definition(
     types=("https://identifiers.org/SBO:0000241",),
-    children=(
-        Occurrence(component=E1010m_RFP),
-        Occurrence(component=E1010m_rfp),
+    features=(
+        Feature(part=E1010m_RFP),
+        Feature(part=E1010m_rfp),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-LacI_u43_IPTG_complex_formation: Final = Composite(
+LacI_u43_IPTG_complex_formation: Final = Definition(
     types=("https://identifiers.org/SBO:0000241",),
-    children=(
-        Occurrence(component=C0012m_LacI),
-        Occurrence(component=IPTG),
-        Occurrence(component=LacI_u43_IPTG),
+    features=(
+        Feature(part=C0012m_LacI),
+        Feature(part=IPTG),
+        Feature(part=LacI_u43_IPTG),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-NfMLZo6X: Final = Composite(
+NfMLZo6X: Final = Definition(
     name=" ",
     types=_DNA,
     roles=("https://identifiers.org/SO:0000110",),
-    children=(Occurrence(component=LacZ_cassette2),),
-    precedence=(),
+    features=(Feature(part=LacZ_cassette2),),
+    constraints=(),
 )
 
-LuxR_u43_C6_HSL_complex_formation: Final = Composite(
+LuxR_u43_C6_HSL_complex_formation: Final = Definition(
     types=("https://identifiers.org/SBO:0000241",),
-    children=(
-        Occurrence(component=C0062_LuxR),
-        Occurrence(component=C6_HSL),
-        Occurrence(component=LuxR_u43_C6_HSL),
+    features=(
+        Feature(part=C0062_LuxR),
+        Feature(part=C6_HSL),
+        Feature(part=LuxR_u43_C6_HSL),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-TetR_u43_aTc_complex_formation: Final = Composite(
+TetR_u43_aTc_complex_formation: Final = Definition(
     types=("https://identifiers.org/SBO:0000241",),
-    children=(
-        Occurrence(component=C0040_TetR),
-        Occurrence(component=TetR_u43_aTc),
-        Occurrence(component=aTc),
+    features=(
+        Feature(part=C0040_TetR),
+        Feature(part=TetR_u43_aTc),
+        Feature(part=aTc),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-cre_CRE: Final = Composite(
+cre_CRE: Final = Definition(
     types=("https://identifiers.org/SBO:0000241",),
-    children=(
-        Occurrence(component=CRE),
-        Occurrence(component=cre),
+    features=(
+        Feature(part=CRE),
+        Feature(part=cre),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-dva_backbone_core: Final = Composite(
+dva_backbone_core: Final = Definition(
     types=_DNA,
     roles=("https://identifiers.org/SO:0000755",),
-    children=(
-        Occurrence(component=amp_region),
-        Occurrence(component=origin_of_replication_pSB1A2),
+    features=(
+        Feature(part=amp_region),
+        Feature(part=origin_of_replication_pSB1A2),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-dvk_backbone_core: Final = Composite(
+dvk_backbone_core: Final = Definition(
     types=_DNA,
     roles=("https://identifiers.org/SO:0000755",),
-    children=(
-        Occurrence(component=kan_region),
-        Occurrence(component=origin_of_replication_pSB1A2),
+    features=(
+        Feature(part=kan_region),
+        Feature(part=origin_of_replication_pSB1A2),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-ebfp2_eBFP2: Final = Composite(
+ebfp2_eBFP2: Final = Definition(
     types=("https://identifiers.org/SBO:0000241",),
-    children=(
-        Occurrence(component=eBFP2),
-        Occurrence(component=ebfp2),
+    features=(
+        Feature(part=eBFP2),
+        Feature(part=ebfp2),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-DVA_AF: Final = Composite(
+DVA_AF: Final = Definition(
     name=" DVA_AF",
     types=("https://identifiers.org/SBO:0000251", "https://identifiers.org/SO:0000988"),
     roles=(
         "https://identifiers.org/SO:0000804",
         "https://identifiers.org/ncit/NCIT:C1919",
     ),
-    children=(
-        Occurrence(component=Fusion_Site_A),
-        Occurrence(component=Fusion_Site_F),
-        Occurrence(component=LacZ_cassette),
-        Occurrence(component=dva_backbone_core),
+    features=(
+        Feature(part=Fusion_Site_A),
+        Feature(part=Fusion_Site_F),
+        Feature(part=LacZ_cassette),
+        Feature(part=dva_backbone_core),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-DVA_AF2: Final = Composite(
+DVA_AF2: Final = Definition(
     name=" DVA_AF2",
     types=("https://identifiers.org/SBO:0000251", "https://identifiers.org/SO:0000988"),
     roles=(
         "https://identifiers.org/SO:0000804",
         "https://identifiers.org/ncit/NCIT:C1919",
     ),
-    children=(
-        Occurrence(component=Fusion_Site_A),
-        Occurrence(component=Fusion_Site_F),
-        Occurrence(component=LacZ_cassette2),
-        Occurrence(component=dva_backbone_core),
+    features=(
+        Feature(part=Fusion_Site_A),
+        Feature(part=Fusion_Site_F),
+        Feature(part=LacZ_cassette2),
+        Feature(part=dva_backbone_core),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-DVK_AE: Final = Composite(
+DVK_AE: Final = Definition(
     name=" DVK_AE",
     types=("https://identifiers.org/SBO:0000251", "https://identifiers.org/SO:0000988"),
     roles=(
         "https://identifiers.org/SO:0000804",
         "https://identifiers.org/ncit/NCIT:C1919",
     ),
-    children=(
-        Occurrence(component=Fusion_Site_A),
-        Occurrence(component=Fusion_Site_E),
-        Occurrence(component=LacZ_cassette),
-        Occurrence(component=dvk_backbone_core),
+    features=(
+        Feature(part=Fusion_Site_A),
+        Feature(part=Fusion_Site_E),
+        Feature(part=LacZ_cassette),
+        Feature(part=dvk_backbone_core),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-DVK_EF: Final = Composite(
+DVK_EF: Final = Definition(
     name="DVK_EF",
     types=("https://identifiers.org/SBO:0000251", "https://identifiers.org/SO:0000988"),
     roles=(
         "https://identifiers.org/SO:0000804",
         "https://identifiers.org/ncit/NCIT:C1919",
     ),
-    children=(
-        Occurrence(component=Fusion_Site_E),
-        Occurrence(component=Fusion_Site_F),
-        Occurrence(component=LacZ_cassette),
-        Occurrence(component=dvk_backbone_core),
+    features=(
+        Feature(part=Fusion_Site_E),
+        Feature(part=Fusion_Site_F),
+        Feature(part=LacZ_cassette),
+        Feature(part=dvk_backbone_core),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-DVK_FG: Final = Composite(
+DVK_FG: Final = Definition(
     name="DVK_FG",
     types=("https://identifiers.org/SBO:0000251", "https://identifiers.org/SO:0000988"),
     roles=(
         "https://identifiers.org/SO:0000804",
         "https://identifiers.org/ncit/NCIT:C1919",
     ),
-    children=(
-        Occurrence(component=Fusion_Site_F),
-        Occurrence(component=Fusion_Site_G),
-        Occurrence(component=LacZ_cassette),
-        Occurrence(component=dvk_backbone_core),
+    features=(
+        Feature(part=Fusion_Site_F),
+        Feature(part=Fusion_Site_G),
+        Feature(part=LacZ_cassette),
+        Feature(part=dvk_backbone_core),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-DVK_GH: Final = Composite(
+DVK_GH: Final = Definition(
     name="DVK_GH",
     types=("https://identifiers.org/SBO:0000251", "https://identifiers.org/SO:0000988"),
     roles=(
         "https://identifiers.org/SO:0000804",
         "https://identifiers.org/ncit/NCIT:C1919",
     ),
-    children=(
-        Occurrence(component=Fusion_Site_G),
-        Occurrence(component=Fusion_Site_H),
-        Occurrence(component=LacZ_cassette),
-        Occurrence(component=dvk_backbone_core),
+    features=(
+        Feature(part=Fusion_Site_G),
+        Feature(part=Fusion_Site_H),
+        Feature(part=LacZ_cassette),
+        Feature(part=dvk_backbone_core),
     ),
-    precedence=(),
+    constraints=(),
 )
 
-module1: Final = Composite(
+module1: Final = Definition(
     types=("https://identifiers.org/SBO:0000241",),
-    children=(Occurrence(component=DVA_AF2),),
-    precedence=(),
+    features=(Feature(part=DVA_AF2),),
+    constraints=(),
 )
 
 CODING_SEQUENCES: Final[tuple[Part, ...]] = (

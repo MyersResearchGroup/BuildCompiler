@@ -1,0 +1,84 @@
+"""Catalogs of defined parts. A catalog is the standard, not the bench."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
+
+from .design import DesignComponent, Feature, Plasmid, features_of, is_component
+
+if TYPE_CHECKING:
+    from .sbol.records import Binding, DomainObject
+
+ComponentKey = str | DesignComponent
+
+
+def component_key(
+    component: DesignComponent, identities: Mapping[DesignComponent, str]
+) -> ComponentKey:
+    """Use the full SBOL URI when known, or the authored object itself."""
+    return component.identity or identities.get(component) or component
+
+
+@dataclass(frozen=True, slots=True)
+class Catalog:
+    """The directly declared members of a named catalog."""
+
+    name: str
+    members: tuple[DesignComponent, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class PartKit:
+    """Every part and plasmid a standard defines.
+
+    ``acceptors[0]`` is the level-1 backbone. ``identities`` maps a member to
+    its SBOL URI when the catalog was loaded from a document or a shipped kit.
+    """
+
+    name: str
+    components: tuple[DesignComponent, ...]
+    catalogs: tuple[Catalog, ...] = ()
+    acceptors: tuple[DesignComponent, ...] = ()
+    identities: Mapping[DesignComponent, str] = field(
+        default_factory=dict[DesignComponent, str]
+    )
+
+    @property
+    def parts(self) -> tuple[DesignComponent, ...]:
+        return self.components
+
+    @property
+    def plasmids(self) -> tuple[Plasmid, ...]:
+        return tuple(item for item in self.components if isinstance(item, Plasmid))
+
+    def containers(self, part: DesignComponent) -> tuple[DesignComponent, ...]:
+        """Members with a direct feature whose part is this object."""
+        return tuple(
+            member
+            for member in self.components
+            if any(feature.part is part for feature in features_of(member))
+        )
+
+    def plasmids_containing(self, part: DesignComponent) -> tuple[Plasmid, ...]:
+        return tuple(
+            item for item in self.containers(part) if isinstance(item, Plasmid)
+        )
+
+
+def component_identities(
+    bindings: Mapping[DomainObject, Binding],
+) -> dict[DesignComponent, str]:
+    """Copy component URIs out of an SBOL binding map."""
+    return {
+        key: binding.identity for key, binding in bindings.items() if is_component(key)
+    }
+
+
+def feature_bindings(bindings: Mapping[DomainObject, Binding]) -> dict[Feature, str]:
+    return {
+        key: binding.identity
+        for key, binding in bindings.items()
+        if isinstance(key, Feature)
+    }

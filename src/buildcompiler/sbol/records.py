@@ -15,12 +15,13 @@ from sbol3.identified import Identified
 from sbol3.toplevel import TopLevel
 
 from .. import design
+from ..inventory import Holding
 
 SBOL = Namespace(sbol3.SBOL3_NS)
 COMPONENT_KIND = URIRef(
     "https://github.com/MyersResearchGroup/BuildCompiler/vocab/componentKind"
 )
-COMPONENT_KINDS: dict[str, type[design.Component]] = {
+COMPONENT_KINDS: dict[str, type[design.DesignComponent]] = {
     "part": design.Part,
     "transcription_unit": design.TranscriptionUnit,
     "circuit": design.Circuit,
@@ -29,7 +30,15 @@ COMPONENT_KINDS: dict[str, type[design.Component]] = {
 _PLASMID_ROLES = {"SO:0000155", "SO:0000637"}
 
 DomainObject = (
-    design.Component | design.Annotation | design.Sequence | design.Implementation
+    design.Part
+    | design.Definition
+    | design.Plasmid
+    | design.TranscriptionUnit
+    | design.Circuit
+    | design.Feature
+    | design.Annotation
+    | design.Sequence
+    | Holding
 )
 
 
@@ -109,22 +118,8 @@ def sorted_uris(values: Iterable[str]) -> tuple[str, ...]:
     return tuple(sorted(set(map(str, values))))
 
 
-def role_accession(role: str) -> str:
-    for prefix in ("http://", "https://"):
-        for namespace in (
-            "identifiers.org/",
-            "identifiers.org/so/",
-            "purl.obolibrary.org/obo/",
-        ):
-            if role.startswith(prefix + namespace):
-                accession = role.removeprefix(prefix + namespace).replace("SO_", "SO:")
-                if accession.startswith("SO:"):
-                    return accession
-    return role
-
-
 def has_plasmid_role(roles: Iterable[str]) -> bool:
-    return bool(_PLASMID_ROLES.intersection(map(role_accession, roles)))
+    return bool(_PLASMID_ROLES.intersection(map(design.role_accession, roles)))
 
 
 def read_feature(feature: Feature, objects: Mapping[str, TopLevel]) -> FeatureRecord:
@@ -201,15 +196,13 @@ class Binding:
 def catalog_bindings(
     namespace: str,
     prefix: str,
-    entries: Iterable[tuple[design.Component, str, tuple[str, ...]]],
+    entries: Iterable[tuple[design.DesignComponent, str, tuple[str, ...]]],
 ) -> dict[DomainObject, Binding]:
-    """Associate a catalog's Python definitions and occurrences with SBOL identities."""
+    """Associate a catalog's Python definitions and features with SBOL identities."""
     bindings: dict[DomainObject, Binding] = {}
     for component, display_id, feature_ids in entries:
         identity = f"{prefix}/{display_id}"
         bindings[component] = Binding(identity, namespace)
-        for occurrence, feature_id in zip(
-            component.occurrences, feature_ids, strict=True
-        ):
-            bindings[occurrence] = Binding(f"{identity}/{feature_id}")
+        for feature, feature_id in zip(component.features, feature_ids, strict=True):
+            bindings[feature] = Binding(f"{identity}/{feature_id}")
     return bindings

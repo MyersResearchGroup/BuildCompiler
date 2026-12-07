@@ -6,15 +6,17 @@ from pathlib import Path
 import pytest
 import sbol3
 
+from buildcompiler.design import Circuit, Order, Plasmid
 from buildcompiler.kits import KitPreset
-from buildcompiler.sbol.design import reconstruct_design
-from buildcompiler.sbol.inventory import KitIndex, Plasmid, index_collections
+from buildcompiler.sbol.index import CollectionIndex, index_collections
 from buildcompiler.sbol.provenance import (
     ActivityRecord,
     ComponentRecord,
     ImplementationRecord,
     trace_process,
 )
+from buildcompiler.sbol.reader import Reader
+from buildcompiler.sbol.walk import WalkNode
 
 FIXTURES = Path(__file__).parent / "test_files"
 
@@ -24,7 +26,7 @@ def load(filename: str) -> sbol3.Document:
 
 
 @pytest.fixture(scope="module")
-def kit() -> KitIndex:
+def kit() -> CollectionIndex:
     return index_collections(
         load("CIDARMoCloParts_collection.ttl"),
         load("CIDARMoCloPlasmidsKit_collection.ttl"),
@@ -32,15 +34,16 @@ def kit() -> KitIndex:
     )
 
 
-def test_kit_joins_exports_by_identity(kit: KitIndex):
+def test_kit_joins_exports_by_identity(kit: CollectionIndex):
     assert len(kit.collections) == 3
-    assert len(kit.definitions) == 109
+    assert len(kit.members) == 109
     assert len(kit.implementations) == 35
     assert kit.unresolved == ()
     for implementation in kit.implementations.values():
         assert implementation.built is not None
-        assert implementation in kit.definitions[implementation.built].implementations
-    assert len(json.loads(json.dumps(asdict(kit)))["implementations"]) == 35
+        assert implementation in kit.builds_of(implementation.built)
+    payload = {uri: asdict(record) for uri, record in kit.implementations.items()}
+    assert len(json.loads(json.dumps(payload))) == 35
 
 
 def test_selected_collection_preserves_missing_members_and_excludes_other_kits():
@@ -63,11 +66,11 @@ def test_selected_collection_preserves_missing_members_and_excludes_other_kits()
     result = index_collections(first, second, collection_identities=[outer.identity])
 
     assert set(result.collections) == {outer.identity, nested.identity}
-    assert set(result.definitions) == {part.identity}
-    assert result.definitions[part.identity].implementations == ()
+    assert set(result.members) == {part.identity}
+    assert result.builds_of(part.identity) == ()
     assert result.unresolved == (missing,)
     matches = result.match_definitions((part.identity, same_label.identity))
-    assert matches[part.identity].definition is result.definitions[part.identity]
+    assert matches[part.identity].definition is result.members[part.identity]
     assert matches[same_label.identity].definition is None
     with pytest.raises(ValueError, match="collection not found"):
         index_collections(first, second, collection_identities=[missing])
@@ -112,7 +115,7 @@ def test_part_kits_share_catalogs_and_keep_implementation_evidence_scoped():
     combined = index_collections(document, kits=[moclo, basic, loop])
 
     assert combined.kits == {kit.identity: kit for kit in (moclo, basic, loop)}
-    assert len(combined.definitions[plasmid.identity].implementations) == 2
+    assert len(combined.builds_of(plasmid.identity)) == 2
     expected_stock = {
         moclo.identity: (moclo_record.identity,),
         basic.identity: (basic_record.identity,),
@@ -122,9 +125,9 @@ def test_part_kits_share_catalogs_and_keep_implementation_evidence_scoped():
         scoped = combined.for_kit(kit.identity)
         match = scoped.match_definitions([part.identity])[part.identity]
         assert scoped.kits == {kit.identity: kit}
-        assert [plasmid.identity for plasmid in match.plasmids] == [plasmid.identity]
+        assert [item.identity for item in match.plasmids] == [plasmid.identity]
         assert (
-            tuple(item.identity for item in match.plasmids[0].implementations)
+            tuple(item.identity for item in scoped.builds_of(plasmid.identity))
             == expected_stock[kit.identity]
         )
     assert combined.for_kit(moclo.identity).unresolved == (missing,)
@@ -144,78 +147,79 @@ def test_part_kit_rejects_conflicting_declarations():
         index_collections(document, kits=[first, second])
 
 
-def test_archived_design_reconstructs_order_and_kit_records(kit: KitIndex):
+def test_archived_design_reconstructs_order_and_kit_records(kit: CollectionIndex):
     document = load("moclo_parts_circuit.ttl")
     before = document.write_string(sbol3.SORTED_NTRIPLES)
 
-    result = reconstruct_design(document)
-    matches = kit.match_definitions(result.referenced_definitions)
-
-    target = result.root_uri
-    assert target is not None
-    root = result.definitions[target]
-    parts: list[str] = []
-    for item in root.components:
-        definition = item.definition
-        assert definition is not None
-        parts.append(definition)
-    assert [result.definitions[uri].display_id for uri in parts] == [
+    root = Reader(document).read_design()
+    assert root.identity is not None
+    parts = [
+        feature.part.identity
+        for feature in root.features
+        if feature.part is not None and feature.part.identity is not None
+    ]
+    matches = kit.match_definitions(parts)
+    assert [feature.part.display_id for feature in root.features if feature.part] == [
         "J23100",
         "B0034",
         "E0030_yfp",
         "B0015",
     ]
-    assert root.order == "specified"
-    standalone = result.as_circuit(transcription_units=(target,))
+    assert root.order is Order.SPECIFIED
+    standalone = Reader(document).read_design(
+        root.identity, transcription_units=(root.identity,)
+    )
+    assert isinstance(standalone, Circuit)
     (unit,) = standalone.transcription_units
-    assert standalone.identity == target
-    assert standalone.order == "specified"
-    assert unit.identity is None
-    assert unit.unit.identity == root.identity
-    assert unit.unit.order == root.order
-    assert [part.definition for part in unit.unit.parts] == parts
+    assert standalone.identity is None
+    assert standalone.order is Order.SPECIFIED
+    assert standalone.features[0].identity is None
+    assert unit.identity == root.identity
+    assert unit.order is root.order
+    assert [part.identity for part in unit.parts] == parts
     assert set(parts) == set(matches)
     for uri in parts:
         match = matches[uri]
-        assert match.definition is kit.definitions[uri]
-        assert match.containing_definitions
+        assert match.definition is kit.members[uri]
+        assert match.containers
         assert all(
-            uri in container.contains for container in match.containing_definitions
+            any(
+                (feature.part.identity if feature.part is not None else feature.ref)
+                == uri
+                for feature in container.features
+            )
+            for container in match.containers
         )
     assert any(
-        container.implementations
+        kit.builds_of(container.identity)
         for uri in parts
-        for container in matches[uri].containing_definitions
+        for container in matches[uri].containers
+        if container.identity is not None
     )
     assert any(match.plasmids for match in matches.values())
-    assert result.unresolved == ()
     assert document.write_string(sbol3.SORTED_NTRIPLES) == before
 
 
-def test_nested_design_and_combinatorial_declarations(kit: KitIndex):
-    nested = reconstruct_design(load("ExampleLvl2_design.ttl"))
-    target = nested.root_uri
-    assert target is not None
-    root = nested.definitions[target]
-    assert len(root.components) == 2
-    for item in root.components:
-        definition = item.definition
-        assert definition is not None
-        assert len(nested.definitions[definition].components) > 1
-    circuit = nested.as_circuit(
-        transcription_units=(
-            item.definition for item in root.components if item.definition
-        )
+def test_nested_design_and_combinatorial_declarations(kit: CollectionIndex):
+    document = load("ExampleLvl2_design.ttl")
+    root = Reader(document).read_design()
+    assert len(root.features) == 2
+    child_uris: list[str] = []
+    for feature in root.features:
+        assert feature.part is not None and feature.part.identity is not None
+        child_uris.append(feature.part.identity)
+        assert len(feature.part.features) > 1
+    circuit = Reader(document).read_design(
+        root.identity, transcription_units=tuple(child_uris)
     )
+    assert isinstance(circuit, Circuit)
     assert circuit.identity == root.identity
-    assert circuit.order == root.order
-    assert [item.identity for item in circuit.transcription_units] == [
-        item.identity for item in root.components
+    assert circuit.order is root.order
+    assert [item.identity for item in circuit.features] == [
+        item.identity for item in root.features
     ]
-    assert [item.unit.identity for item in circuit.transcription_units] == [
-        item.definition for item in root.components
-    ]
-    assert all(len(item.unit.parts) == 4 for item in circuit.transcription_units)
+    assert [item.identity for item in circuit.transcription_units] == child_uris
+    assert all(len(item.parts) == 4 for item in circuit.transcription_units)
 
     document = load("combinatorial_1.ttl")
     derivation = next(
@@ -223,22 +227,55 @@ def test_nested_design_and_combinatorial_declarations(kit: KitIndex):
         for obj in document.objects
         if isinstance(obj, sbol3.CombinatorialDerivation)
     )
-    result = reconstruct_design(document, derivation.identity)
+    recorded = Reader(document).read_derivation(derivation.identity)
 
-    assert result.identity == derivation.identity
-    assert result.root_uri == derivation.template
-    recorded = result.derivations[derivation.identity]
+    assert recorded.identity == derivation.identity
+    assert recorded.template_uri == derivation.template
+    assert recorded.template is not None
+    assert recorded.template.identity == derivation.template
     variable = next(iter(derivation.variable_features))
-    assert recorded.variables[variable.identity].feature == variable.variable
-    assert recorded.variables[variable.identity].variants == tuple(
-        sorted(variable.variants)
-    )
-    root_occurrence = next(result.walk_occurrences())
+    (site,) = recorded.sites
+    assert site.feature.identity == str(variable.variable)
+    assert site.variant_uris == tuple(sorted(str(uri) for uri in variable.variants))
+    root_occurrence = next(WalkNode(recorded.template).walk())
     assert root_occurrence.path == ()
     assert root_occurrence.definition_uri == derivation.template
     assert root_occurrence.resolution == "resolved"
-    matches = kit.match_definitions(result.referenced_definitions)
+    matches = kit.match_definitions(str(uri) for uri in variable.variants)
     assert all(matches[str(uri)].definition is not None for uri in variable.variants)
+
+
+def test_derivation_keeps_unresolved_template_and_variant_links():
+    template = "https://example.org/missing_template"
+    feature = f"{template}/feature"
+    direct = "https://example.org/variant"
+    collection = "https://example.org/collection"
+    nested = "https://example.org/nested"
+    derivation = sbol3.CombinatorialDerivation(
+        "https://example.org/derivation", template
+    )
+    variable = sbol3.VariableFeature(
+        sbol3.SBOL_ONE,
+        feature,
+        variants=[direct],
+        variant_collections=[collection],
+        variant_derivations=[nested],
+    )
+    derivation.variable_features.append(variable)
+    document = sbol3.Document()
+    document.add(derivation)
+
+    result = Reader(document).read_derivation(derivation.identity)
+
+    assert result.template is None
+    assert result.template_uri == template
+    (site,) = result.sites
+    assert site.identity == variable.identity
+    assert site.feature.identity == feature
+    assert site.variants == ()
+    assert site.variant_uris == (direct,)
+    assert site.variant_collection_uris == (collection,)
+    assert site.variant_derivation_uris == (nested,)
 
 
 def test_circuit_keeps_unit_occurrences_and_explicit_selection():
@@ -251,27 +288,31 @@ def test_circuit_keeps_unit_occurrences_and_explicit_selection():
     root.features.extend((first, second, other))
     document.add(root)
 
-    design = reconstruct_design(document, root.identity)
-    circuit = design.as_circuit(transcription_units=[unit_uri])
+    reader = Reader(document)
+    circuit = reader.read_design(root.identity, transcription_units=[unit_uri])
 
-    assert [item.identity for item in circuit.transcription_units] == [
+    assert isinstance(circuit, Circuit)
+    assert [item.identity for item in circuit.features[:2]] == [
         first.identity,
         second.identity,
     ]
     assert all(
-        item.unit.identity == unit_uri
-        and item.unit.order is None
-        and item.unit.parts == ()
+        item.identity == unit_uri
+        and item.order is Order.UNSPECIFIED
+        and item.parts == ()
         for item in circuit.transcription_units
     )
-    assert circuit.transcription_units[0].unit is circuit.transcription_units[1].unit
-    assert circuit.order == "unspecified"
-    assert len(design.definitions[circuit.identity].components) == 3
-    standalone = design.as_circuit(transcription_units=[root.identity])
-    assert standalone.order == "specified"
-    assert standalone.transcription_units[0].unit.order == "unspecified"
+    assert circuit.transcription_units[0] is circuit.transcription_units[1]
+    assert circuit.order is Order.UNSPECIFIED
+    assert len(circuit.features) == 3
+    standalone = reader.read_design(root.identity, transcription_units=[root.identity])
+    assert isinstance(standalone, Circuit)
+    assert standalone.order is Order.SPECIFIED
+    assert standalone.transcription_units[0].order is Order.UNSPECIFIED
     with pytest.raises(ValueError, match="direct children"):
-        design.as_circuit(transcription_units=["https://example.org/units/unrelated"])
+        reader.read_design(
+            root.identity, transcription_units=["https://example.org/units/unrelated"]
+        )
 
 
 def test_plasmid_records_keep_parts_and_implementations_separate():
@@ -292,18 +333,20 @@ def test_plasmid_records_keep_parts_and_implementations_separate():
     kit = index_collections(document)
     match = kit.match_definitions([part.identity])[part.identity]
 
-    assert [item.identity for item in match.containing_definitions] == sorted(
+    assert [item.identity for item in match.containers] == sorted(
         (plasmid.identity, generic.identity)
     )
-    assert match.plasmids == (kit.definitions[plasmid.identity],)
+    assert match.plasmids == (kit.members[plasmid.identity],)
     (carrier,) = match.plasmids
     assert isinstance(carrier, Plasmid)
-    assert tuple(item.definition for item in carrier.components) == (
-        part.identity,
-        part.identity,
+    assert tuple(
+        feature.part.identity if feature.part is not None else feature.ref
+        for feature in carrier.features
+    ) == (part.identity, part.identity)
+    assert kit.builds_of(plasmid.identity) == (
+        kit.implementations[implementation.identity],
     )
-    assert carrier.implementations == (kit.implementations[implementation.identity],)
-    assert kit.definitions[part.identity].implementations == ()
+    assert kit.builds_of(part.identity) == ()
 
 
 def test_design_preserves_repeated_occurrences_and_reports_unknown_order():
@@ -315,25 +358,23 @@ def test_design_preserves_repeated_occurrences_and_reports_unknown_order():
     design.features.extend((first, second))
     document.add(design)
 
-    result = reconstruct_design(document)
+    root = Reader(document).read_design()
 
-    assert result.unresolved == (missing,)
-    root = result.definitions[design.identity]
-    assert root.order == "unspecified"
-    assert [(child.identity, child.definition) for child in root.components] == [
+    assert root.order is Order.UNSPECIFIED
+    assert [(child.identity, child.ref) for child in root.features] == [
         (first.identity, missing),
         (second.identity, missing),
     ]
     for before, after in ((first, second), (second, first)):
         design.constraints.append(sbol3.Constraint(sbol3.SBOL_PRECEDES, before, after))
-    assert reconstruct_design(document).definitions[design.identity].order == "cyclic"
+    assert Reader(document).read_design().order is Order.CYCLIC
 
     unknown_feature = "https://example.org/design/unknown"
     design.constraints.append(
         sbol3.Constraint(sbol3.SBOL_PRECEDES, unknown_feature, first)
     )
-    incomplete = reconstruct_design(document).definitions[design.identity]
-    assert incomplete.order == "unresolved"
+    incomplete = Reader(document).read_design()
+    assert incomplete.order is Order.UNRESOLVED
     assert (unknown_feature, first.identity) in incomplete.precedes
 
 
@@ -451,8 +492,8 @@ def test_walk_occurrences_preserves_order_and_repeated_subtrees():
     document = sbol3.Document()
     document.add([objective, unit, group, part])
 
-    design = reconstruct_design(document, objective.identity)
-    occurrences = tuple(design.walk_occurrences())
+    design = Reader(document).read_design(objective.identity)
+    occurrences = tuple(WalkNode(design).walk())
     assert [node.path for node in occurrences] == [
         (),
         (shallow.identity,),
@@ -470,16 +511,16 @@ def test_walk_occurrences_preserves_order_and_repeated_subtrees():
         occurrences[1].definition_uri == occurrences[4].definition_uri == part.identity
     )
 
-    root = design.root
+    root = WalkNode(design)
     assert root.parent is None
     assert root.feature is None
-    assert root.definition is design.definitions[objective.identity]
-    shallow_node, first_node, second_node = root.children
+    assert root.definition is design
+    shallow_node, first_node, second_node = root.children()
     assert shallow_node.feature is not None
     assert shallow_node.feature.identity == shallow.identity
     assert first_node.parent is second_node.parent is root
     assert first_node.definition is second_node.definition
-    assert first_node.children[0].children[0].path == occurrences[4].path
+    assert first_node.children()[0].children()[0].path == occurrences[4].path
     assert [node.path for node in first_node.walk()] == [
         occurrence.path for occurrence in occurrences[2:5]
     ]
@@ -512,8 +553,8 @@ def test_walk_occurrences_reports_branch_failures():
         sbol3.TURTLE,
     )
 
-    design = reconstruct_design(document, "https://example.org/objective")
-    root, cycle, missing, unresolved, resolved = design.walk_occurrences()
+    design = Reader(document).read_design("https://example.org/objective")
+    root, cycle, missing, unresolved, resolved = WalkNode(design).walk()
     assert root.child_order == "unspecified"
     assert cycle.path == ("https://example.org/objective/a_cycle",)
     assert cycle.resolution == "cycle"
@@ -524,11 +565,16 @@ def test_walk_occurrences_reports_branch_failures():
     assert unresolved.definition_uri == "https://example.org/missing"
     assert resolved.resolution == "resolved"
 
-    cycle_node, missing_node, unresolved_node, resolved_node = design.root.children
+    cycle_node, missing_node, unresolved_node, resolved_node = WalkNode(
+        design
+    ).children()
     assert cycle_node.definition is not None
     assert cycle_node.resolution == "cycle"
     assert (
-        cycle_node.children == missing_node.children == unresolved_node.children == ()
+        cycle_node.children()
+        == missing_node.children()
+        == unresolved_node.children()
+        == ()
     )
     assert missing_node.definition is unresolved_node.definition is None
     assert resolved_node.definition is not None
@@ -544,9 +590,9 @@ def test_walk_occurrences_can_exceed_python_recursion_depth():
         parent.features.append(sbol3.SubComponent(child))
     document.add(definitions)
 
-    design = reconstruct_design(document, definitions[0].identity)
+    design = Reader(document).read_design(definitions[0].identity)
     last = None
-    for last in design.walk_occurrences():
+    for last in WalkNode(design).walk():
         pass
     assert last is not None
     assert last.depth == len(definitions) - 1

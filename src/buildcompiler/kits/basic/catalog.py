@@ -2,7 +2,8 @@
 
 from typing import Final
 
-from ...design import Catalog, Component, PartKit
+from ...catalog import Catalog, PartKit, component_identities
+from ...design import Plasmid, is_component
 from . import parts, plasmids
 from .sbol import SBOL_BINDINGS
 
@@ -42,10 +43,14 @@ CATALOG: Final = Catalog(
     ),
 )
 
+_ACCEPTORS: Final = tuple(item for item in SBOL_BINDINGS if isinstance(item, Plasmid))
+
 BASIC_SEVA: Final = PartKit(
     name="BASIC SEVA",
-    components=tuple(item for item in SBOL_BINDINGS if isinstance(item, Component)),
+    components=tuple(item for item in SBOL_BINDINGS if is_component(item)),
     catalogs=(CATALOG,),
+    acceptors=_ACCEPTORS,
+    identities=component_identities(SBOL_BINDINGS),
 )
 
 PARTS_CATALOG: Final = Catalog(name="BASIC parts", members=parts.PARTS)
@@ -54,4 +59,6 @@ BASIC: Final = PartKit(
     name="BASIC",
     components=(*parts.PARTS, *BASIC_SEVA.components),
     catalogs=(PARTS_CATALOG, CATALOG),
+    acceptors=_ACCEPTORS,
+    identities=component_identities(SBOL_BINDINGS),
 )

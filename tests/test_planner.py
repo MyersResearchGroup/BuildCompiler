@@ -1,27 +1,23 @@
+import pytest
 import sbol3
-from lab.experiments.cloning.types import BSAI
 
 from buildcompiler import sbol
+from buildcompiler.catalog import PartKit
 from buildcompiler.design import (
     Circuit,
-    Component,
-    Composite,
-    Implementation,
-    Inventory,
-    Occurrence,
+    Definition,
+    Feature,
     Part,
-    PartKit,
     Plasmid,
-    Stock,
     TranscriptionUnit,
 )
+from buildcompiler.inventory import CompetentCells, Holding, Inventory
 from buildcompiler.kits import basic, moclo
-from buildcompiler.planner import (
-    BuildPlan,
-    BuildPlanner,
-    IssueKind,
-    UnresolvedBuild,
-)
+from buildcompiler.planner import BuildPlanner, IssueKind, PlanError
+
+
+def _unit(*parts: Part, name: str = "Unit") -> TranscriptionUnit:
+    return TranscriptionUnit(name, *parts)
 
 
 def test_plan_reuses_an_objective_record_loaded_from_sbol():
@@ -30,234 +26,223 @@ def test_plan_reuses_an_objective_record_loaded_from_sbol():
     record = sbol3.Implementation("https://example.org/record", built=root)
     stock = sbol3.Collection("https://example.org/stock", members=[record.identity])
     document.add([root, record, stock])
-    reader = sbol.Reader(document)
-    inventory = reader.read_inventory(stock.identity)
-    objective = reader.read_design(root.identity)
-    result = BuildPlanner(inventory).plan(objective)
+    inventory = sbol.Reader(document).read_inventory(stock.identity)
+    objective = sbol.Reader(document).read_design(root.identity)
+    result = BuildPlanner().plan(objective, inventory)
 
-    assert isinstance(result, BuildPlan)
     assert result.objective is objective
-    assert result.kit is None
-    assert result.protocols == ()
-    (evidence,) = result.evidence
-    assert evidence.component is objective
-    assert evidence.path == ()
-    assert evidence.implementations == inventory.implementations
-    assert evidence.in_kit is False
+    assert result.catalog is None
+    assert result.assemblies == ()
+    assert inventory.holdings[0].item is not objective
+    assert inventory.holdings[0].item.identity == objective.identity
+    assert inventory.holdings[0].identity == record.identity
 
 
-def test_unresolved_plan_keeps_each_path_to_shared_evidence():
+def test_concrete_part_matches_stock_by_full_uri():
+    uri = "https://example.org/required/Part"
+    requested = Part(name="Part", identity=uri)
+    member = Part(name="Part")
+    decoy = Part(name="Part", identity="https://example.org/other/Part")
+    vector = Plasmid(name="Vector")
+    objective = _unit(requested)
+    kit = PartKit(
+        name="Catalog",
+        components=(decoy, member, vector),
+        acceptors=(vector,),
+        identities={member: uri},
+    )
+    planner = BuildPlanner(kit)
+
+    (entry,) = planner.plan(objective, Inventory.entire(kit)).assemblies
+    assert entry.parts == (requested,)
+    with pytest.raises(PlanError) as missing:
+        planner.plan(objective, Inventory(Holding(decoy), Holding(vector)))
+    assert [issue.kind for issue in missing.value.issues] == [IssueKind.MISSING_PART]
+    with pytest.raises(PlanError) as depleted:
+        planner.plan(objective, Inventory.entire(kit, Holding(requested, 0)))
+    assert [issue.kind for issue in depleted.value.issues] == [IssueKind.SHORT_STOCK]
+
+
+@pytest.mark.parametrize("counted", [False, True])
+def test_a_named_catalog_leaf_cannot_replace_a_composite(counted: bool):
     part = Part(name="Part")
-    known = Occurrence(component=part)
-    missing: Occurrence[Component] = Occurrence(component=None)
-    unit = TranscriptionUnit(parts=(known, missing))
-    left = Occurrence(component=unit)
-    right = Occurrence(component=unit)
-    objective = Circuit(name="Design", transcription_units=(left, right))
-    part_record = Implementation(component=part)
-    other_record = Implementation(component=Circuit(name="Design"))
-    kit = PartKit(name="Catalog", components=(part, objective))
-    planner = BuildPlanner(Inventory((part_record, other_record), kits=(kit,)))
+    unit = _unit(part)
+    namesake = Part(name=unit.name)
+    vector = Plasmid(name="Vector")
+    kit = PartKit(
+        name="Catalog", components=(part, namesake, vector), acceptors=(vector,)
+    )
+    overrides = (Holding(unit, 0),) if counted else ()
+    bench = Inventory.entire(kit, *overrides)
+    plan = BuildPlanner(kit).plan(Circuit("Design", unit), bench)
 
-    result = planner.plan(objective)
+    first, second = plan.assemblies
+    assert first.product is unit
+    assert second.parts == (unit,)
 
-    assert isinstance(result, UnresolvedBuild)
-    assert result.objective is objective
-    assert result.kit is kit
-    assert [(issue.kind, issue.path) for issue in result.issues] == [
-        (IssueKind.MISSING_OBJECTIVE_RECORD, ()),
+
+def test_unresolved_plan_reports_each_path_to_a_missing_child():
+    known_part = Part(name="Part")
+    known = Feature(part=known_part)
+    missing = Feature(part=None, ref="https://example.org/missing")
+    unit = TranscriptionUnit("Unit", known, missing)
+    left = Feature(part=unit)
+    right = Feature(part=unit)
+    objective = Circuit("Design", left, right)
+
+    with pytest.raises(PlanError) as caught:
+        BuildPlanner().plan(objective, Inventory(Holding(known_part)))
+
+    assert [(issue.kind, issue.path) for issue in caught.value.issues] == [
         (IssueKind.MISSING_COMPONENT, (left, missing)),
         (IssueKind.MISSING_COMPONENT, (right, missing)),
     ]
-    assert [(item.path, item.implementations) for item in result.evidence] == [
-        ((), ()),
-        ((left, known), (part_record,)),
-        ((right, known), (part_record,)),
-    ]
-    assert all(item.in_kit for item in result.evidence)
 
 
 def test_plan_assembles_nested_products_from_kit_parts():
     promoter = Part(name="Promoter")
     coding = Part(name="CDS")
-    unit = TranscriptionUnit(
-        name="Unit",
-        parts=(Occurrence(component=promoter), Occurrence(component=coding)),
-    )
-    objective = Circuit(
-        name="Design", transcription_units=(Occurrence(component=unit),)
-    )
+    unit = _unit(promoter, coding)
+    objective = Circuit("Design", unit)
     level1 = Plasmid(name="Level1")
     level2 = Plasmid(name="Level2")
-    kit = PartKit(name="Catalog", components=(promoter, coding, level1, level2))
+    kit = PartKit(
+        name="Catalog",
+        components=(promoter, coding, level1, level2),
+        acceptors=(level1, level2),
+    )
+    result = BuildPlanner(kit).plan(objective, Inventory.entire(kit))
 
-    result = BuildPlanner(Inventory(kits=(kit,))).plan(objective)
-
-    assert isinstance(result, BuildPlan)
-    assert [entry.level for entry in result.protocols] == [1, 2]
-    unit_plan, circuit_plan = result.protocols
-    assert unit_plan.assembly is not None and circuit_plan.assembly is not None
-    assert unit_plan.protocol.name == "Level 1 assembly of Unit"
-    assert unit_plan.deck is not None and circuit_plan.deck is not None
-    assert unit_plan.assembly.product.name == "Unit"
-    assert unit_plan.assembly.backbone.name == "Level1"
-    assert [part.name for part in unit_plan.assembly.parts] == ["Promoter", "CDS"]
-    assert circuit_plan.assembly.product.name == "Design"
-    assert circuit_plan.assembly.backbone.name == "Level2"
-    assert [part.name for part in circuit_plan.assembly.parts] == ["Unit"]
-    assert unit_plan.assembly.restriction_enzyme is BSAI
-    assert [(item.path, item.in_kit) for item in result.evidence] == [
-        ((objective.occurrences[0], unit.parts[0]), True),
-        ((objective.occurrences[0], unit.parts[1]), True),
-    ]
+    assert [item.level for item in result.assemblies] == [1, 2]
+    unit_plan, circuit_plan = result.assemblies
+    assert unit_plan.product.name == "Unit"
+    assert unit_plan.backbone is level1
+    assert unit_plan.parts == (promoter, coding)
+    assert circuit_plan.product is objective
+    assert circuit_plan.backbone is level2
+    assert circuit_plan.parts == (unit,)
+    assert result.at(1) == (unit_plan,)
 
 
 def test_plan_uses_a_vector_child_as_the_backbone():
     insert = Part(name="Insert")
-    vector = Composite(
-        name="Vector",
-        roles=("https://identifiers.org/SO:0000755",),
-    )
+    vector = Definition(name="Vector", roles=("https://identifiers.org/SO:0000755",))
     decoy = Plasmid(name="Decoy")
-    objective = Composite(
-        name="Construct",
-        children=(
-            Occurrence(component=insert),
-            Occurrence(component=vector),
-        ),
+    objective = TranscriptionUnit(
+        "Construct", Feature(part=insert), Feature(part=vector)
     )
-    kit = PartKit(name="Catalog", components=(insert, vector, decoy))
+    kit = PartKit(
+        name="Catalog",
+        components=(insert, vector, decoy),
+        acceptors=(decoy,),
+    )
 
-    result = BuildPlanner(Inventory(kits=(kit,))).plan(objective)
+    result = BuildPlanner(kit).plan(objective, Inventory.entire(kit))
 
-    assert isinstance(result, BuildPlan)
-    (entry,) = result.protocols
+    (entry,) = result.assemblies
     assert entry.level == 1
-    assert entry.assembly is not None
-    assert entry.assembly.backbone.name == "Vector"
-    assert [part.name for part in entry.assembly.parts] == ["Insert"]
+    assert entry.backbone is vector
+    assert entry.parts == (insert,)
 
 
 def test_plan_reuses_a_recorded_intermediate_and_a_shared_unit():
     promoter = Part(name="Promoter")
-    unit = TranscriptionUnit(name="Unit", parts=(Occurrence(component=promoter),))
-    objective = Circuit(
-        name="Design",
-        transcription_units=(Occurrence(component=unit), Occurrence(component=unit)),
+    unit = _unit(promoter)
+    objective = Circuit("Design", unit, unit)
+    vector = Plasmid(name="Vector")
+    kit = PartKit(name="Catalog", components=(promoter, vector), acceptors=(vector,))
+    recorded = BuildPlanner(kit).plan(
+        objective, Inventory.entire(kit, Holding(unit, 2))
     )
-    vector = Plasmid(name="Vector")
-    kit = PartKit(name="Catalog", components=(promoter, vector))
+    shared = BuildPlanner(kit).plan(objective, Inventory.entire(kit))
 
-    recorded = BuildPlanner(
-        Inventory((Implementation(component=unit),), kits=(kit,))
-    ).plan(objective)
-    shared = BuildPlanner(Inventory(kits=(kit,))).plan(objective)
-
-    assert isinstance(recorded, BuildPlan)
-    (entry,) = recorded.protocols
+    (entry,) = recorded.assemblies
     assert entry.level == 1
-    assert entry.assembly is not None
-    assert [part.name for part in entry.assembly.parts] == ["Unit", "Unit"]
-    assert isinstance(shared, BuildPlan)
-    assert [item.level for item in shared.protocols] == [1, 2]
-    assert shared.protocols[0].assembly is not None
-    assert [part.name for part in shared.protocols[0].assembly.parts] == ["Promoter"]
-    assert shared.protocols[1].assembly is not None
-    assert [part.name for part in shared.protocols[1].assembly.parts] == [
-        "Unit",
-        "Unit",
-    ]
+    assert entry.parts == (unit, unit)
+    assert [item.level for item in shared.assemblies] == [1, 2]
+    assert shared.assemblies[0].parts == (promoter,)
+    assert shared.assemblies[1].parts == (unit, unit)
 
 
-def test_plan_stays_unresolved_without_a_usable_part_or_backbone():
+def test_plan_reports_a_missing_part_or_backbone():
     promoter = Part(name="Promoter")
-    unit = TranscriptionUnit(name="Unit", parts=(Occurrence(component=promoter),))
+    unit = _unit(promoter, name="Unit")
     vector = Plasmid(name="Vector")
-    missing_part = BuildPlanner(
-        Inventory(kits=(PartKit(name="Catalog", components=(vector,)),))
-    ).plan(unit)
-    missing_backbone = BuildPlanner(
-        Inventory(kits=(PartKit(name="Catalog", components=(promoter,)),))
-    ).plan(unit)
+    missing_part = PartKit(name="Catalog", components=(vector,), acceptors=(vector,))
+    missing_backbone = PartKit(name="Catalog", components=(promoter,))
+    with pytest.raises(PlanError) as missing:
+        BuildPlanner(missing_part).plan(unit, Inventory.entire(missing_part))
+    with pytest.raises(PlanError) as backbone:
+        BuildPlanner(missing_backbone).plan(unit, Inventory.entire(missing_backbone))
 
-    assert isinstance(missing_part, UnresolvedBuild)
-    assert isinstance(missing_backbone, UnresolvedBuild)
-    assert missing_part.issues[0].kind is IssueKind.MISSING_OBJECTIVE_RECORD
-    assert missing_backbone.issues[0].kind is IssueKind.MISSING_OBJECTIVE_RECORD
+    assert missing.value.issues[0].kind is IssueKind.MISSING_PART
+    assert backbone.value.issues[0].kind is IssueKind.MISSING_BACKBONE
 
 
 def test_plan_builds_a_cidar_circuit_and_leaves_basic_unresolved():
-    unit = TranscriptionUnit(
-        name="Unit",
-        parts=(
-            Part.promoter("J23100"),
-            Part.rbs("B0034"),
-            Part.cds("E0040m_gfp"),
-            Part.terminator("B0015"),
-        ),
+    unit = _unit(
+        Part.promoter("J23100"),
+        Part.rbs("B0034"),
+        Part.cds("E0040m_gfp"),
+        Part.terminator("B0015"),
     )
-    objective = Circuit(name="Objective", transcription_units=(unit,))
-    basic_result = BuildPlanner(Inventory(kits=(basic.BASIC_SEVA,))).plan(objective)
-    cidar_result = BuildPlanner(Inventory(kits=(moclo.CIDAR_MOCLO,))).plan(objective)
-    either = BuildPlanner(Inventory(kits=(basic.BASIC_SEVA, moclo.CIDAR_MOCLO))).plan(
-        objective
+    objective = Circuit("Objective", unit)
+    with pytest.raises(PlanError) as basic_error:
+        BuildPlanner(basic.BASIC_SEVA).plan(
+            objective, Inventory.entire(basic.BASIC_SEVA)
+        )
+    cidar_result = BuildPlanner(moclo.CIDAR_MOCLO).plan(
+        objective, Inventory.entire(moclo.CIDAR_MOCLO)
     )
-    empty_fridge = BuildPlanner(Inventory(())).plan(objective)
+    either = BuildPlanner(basic.BASIC_SEVA, moclo.CIDAR_MOCLO).plan(
+        objective, Inventory.entire(moclo.CIDAR_MOCLO)
+    )
+    with pytest.raises(PlanError) as empty:
+        BuildPlanner().plan(objective, Inventory())
 
-    assert isinstance(basic_result, UnresolvedBuild)
-    assert isinstance(empty_fridge, UnresolvedBuild)
     assert any(
-        issue.kind is IssueKind.UNAVAILABLE_PART for issue in basic_result.issues
+        issue.kind is IssueKind.MISSING_PART for issue in basic_error.value.issues
     )
-    assert any(
-        issue.kind is IssueKind.UNAVAILABLE_PART for issue in empty_fridge.issues
-    )
-    assert isinstance(cidar_result, BuildPlan)
-    assert isinstance(either, BuildPlan)
-    assert either.kit is moclo.CIDAR_MOCLO
-    assert [entry.level for entry in cidar_result.protocols] == [1, 2]
-    unit_plan, circuit_plan = cidar_result.protocols
-    assert unit_plan.assembly is not None and circuit_plan.assembly is not None
+    assert any(issue.kind is IssueKind.MISSING_PART for issue in empty.value.issues)
+    assert either.catalog is moclo.CIDAR_MOCLO
+    assert [entry.level for entry in cidar_result.assemblies] == [1, 2]
+    unit_plan, circuit_plan = cidar_result.assemblies
     assert unit.promoter is not None and unit.promoter.name == "J23100"
     assert unit.promoter is not moclo.parts.J23100
-    assert objective.transcription_units == (unit,)
-    assert [part.name for part in unit_plan.assembly.parts] == [
+    assert unit_plan.parts[0] is moclo.parts.J23100
+    assert [part.name for part in unit_plan.parts] == [
         "J23100",
         "B0034",
         "E0040m_gfp",
         "B0015",
     ]
-    assert circuit_plan.assembly.product.name == "Objective"
-    assert [part.name for part in circuit_plan.assembly.parts] == ["Unit"]
-    assert (
-        unit_plan.assembly.backbone.identity != circuit_plan.assembly.backbone.identity
-    )
-    assert "SO:0000755" in unit_plan.assembly.backbone.roles[0]
+    assert circuit_plan.product.name == "Objective"
+    assert circuit_plan.parts == (unit,)
+    assert unit_plan.backbone is moclo.parts.dva_backbone_core
+    assert circuit_plan.backbone is moclo.parts.dvk_backbone_core
 
 
 def test_plan_builds_the_same_circuit_on_basic_and_moclo():
-    unit = TranscriptionUnit(
-        name="Unit",
-        parts=(
-            Part.promoter("J23100"),
-            Part.rbs("B0034"),
-            Part.cds("E0040m_gfp"),
-            Part.terminator("B0015"),
-        ),
+    unit = _unit(
+        Part.promoter("J23100"),
+        Part.rbs("B0034"),
+        Part.cds("E0040m_gfp"),
+        Part.terminator("B0015"),
     )
-    objective = Circuit(name="Objective", transcription_units=(unit,))
-    basic_plan = BuildPlanner(Inventory(kits=(basic.BASIC,))).plan(objective)
-    moclo_plan = BuildPlanner(Inventory(kits=(moclo.CIDAR_MOCLO,))).plan(objective)
+    objective = Circuit("Objective", unit)
+    basic_plan = BuildPlanner(basic.BASIC).plan(
+        objective, Inventory.entire(basic.BASIC)
+    )
+    moclo_plan = BuildPlanner(moclo.CIDAR_MOCLO).plan(
+        objective, Inventory.entire(moclo.CIDAR_MOCLO)
+    )
 
-    assert isinstance(basic_plan, BuildPlan)
-    assert isinstance(moclo_plan, BuildPlan)
-    assert basic_plan.kit is basic.BASIC
-    assert moclo_plan.kit is moclo.CIDAR_MOCLO
-    assert [entry.level for entry in basic_plan.protocols] == [1, 2]
-    assert [entry.level for entry in moclo_plan.protocols] == [1, 2]
-    basic_unit = basic_plan.protocols[0].assembly
-    moclo_unit = moclo_plan.protocols[0].assembly
-    assert basic_unit is not None and moclo_unit is not None
+    assert basic_plan.catalog is basic.BASIC
+    assert moclo_plan.catalog is moclo.CIDAR_MOCLO
+    assert [entry.level for entry in basic_plan.assemblies] == [1, 2]
+    assert [entry.level for entry in moclo_plan.assemblies] == [1, 2]
+    basic_unit = basic_plan.assemblies[0]
+    moclo_unit = moclo_plan.assemblies[0]
     assert [part.name for part in basic_unit.parts] == [
         part.name for part in moclo_unit.parts
     ]
@@ -269,49 +254,88 @@ def test_plan_builds_the_same_circuit_on_basic_and_moclo():
     ]
     assert unit.promoter is not None
     assert unit.promoter is not basic.parts.J23100
-    assert unit.promoter is not moclo.parts.J23100
+    assert basic_unit.parts[0] is basic.parts.J23100
+    assert moclo_unit.parts[0] is moclo.parts.J23100
     assert basic.parts.J23100 is not moclo.parts.J23100
     assert basic_unit.backbone.name == "BASIC_SEVA_15a.10"
-    assert moclo_unit.backbone.roles
-    assert "SO:0000755" in moclo_unit.backbone.roles[0]
-    assert basic_unit.backbone.identity != moclo_unit.backbone.identity
+    assert moclo_unit.backbone is moclo.parts.dva_backbone_core
 
 
 def test_plan_limits_each_placement_to_the_stock_on_hand():
     terminator = Part.terminator("B0015")
-    gfp = TranscriptionUnit(
+    gfp = _unit(
+        Part.promoter("J23100"),
+        Part.rbs("B0034"),
+        Part.cds("E0040m_gfp"),
+        terminator,
         name="GFP",
-        parts=(
-            Part.promoter("J23100"),
-            Part.rbs("B0034"),
-            Part.cds("E0040m_gfp"),
-            terminator,
-        ),
     )
-    rfp = TranscriptionUnit(
+    rfp = _unit(
+        Part.promoter("J23106"),
+        Part.rbs("B0032"),
+        Part.cds("E1010m_rfp"),
+        terminator,
         name="RFP",
-        parts=(
-            Part.promoter("J23106"),
-            Part.rbs("B0032"),
-            Part.cds("E1010m_rfp"),
-            terminator,
+    )
+    circuit = Circuit("Objective", gfp, rfp)
+    kit = moclo.CIDAR_MOCLO
+
+    with pytest.raises(PlanError) as short:
+        BuildPlanner(kit).plan(
+            circuit, Inventory.entire(kit, Holding(moclo.parts.B0015, 1))
+        )
+    covered = BuildPlanner(kit).plan(
+        circuit, Inventory.entire(kit, Holding(moclo.parts.B0015, 2))
+    )
+    uncounted = BuildPlanner(kit).plan(circuit, Inventory.entire(kit))
+
+    assert any(
+        issue.kind is IssueKind.SHORT_STOCK and "B0015" in issue.message
+        for issue in short.value.issues
+    )
+    assert [entry.level for entry in covered.assemblies] == [1, 1, 2]
+    assert [entry.level for entry in uncounted.assemblies] == [1, 1, 2]
+
+
+def test_competent_cells_do_not_change_the_assembly_plan():
+    unit = _unit(Part.promoter("J23100"), name="Unit")
+    kit = basic.BASIC
+    bench = Inventory.entire(kit)
+    with_cells = Inventory.entire(
+        kit,
+        cells=(
+            CompetentCells(basic.BASIC_SEVA_15a_10, strain="NEB Stable", amount=10),
         ),
     )
-    circuit = Circuit(name="Objective", transcription_units=(gfp, rfp))
-    kit = moclo.CIDAR_MOCLO
-    stock = Stock(component=moclo.parts.B0015, amount=1)
+    plain = BuildPlanner(kit).plan(unit, bench)
+    cells = BuildPlanner(kit).plan(unit, with_cells)
 
-    short = BuildPlanner(Inventory(kits=(kit,), stocks=(stock,))).plan(circuit)
-    covered = BuildPlanner(
-        Inventory(kits=(kit,), stocks=(Stock(component=moclo.parts.B0015, amount=2),))
-    ).plan(circuit)
-    uncounted = BuildPlanner(Inventory(kits=(kit,))).plan(circuit)
+    assert with_cells.cells[0].strain == "NEB Stable"
+    assert [(item.level, item.parts, item.backbone) for item in plain.assemblies] == [
+        (item.level, item.parts, item.backbone) for item in cells.assemblies
+    ]
 
-    assert isinstance(short, UnresolvedBuild)
-    assert any(
-        issue.kind is IssueKind.UNAVAILABLE_PART and "B0015" in issue.message
-        for issue in short.issues
+
+def test_a_holding_of_a_unit_suppresses_that_assembly():
+    terminator = Part.terminator("B0015")
+    gfp = _unit(
+        Part.promoter("J23100"),
+        Part.rbs("B0034"),
+        Part.cds("E0040m_gfp"),
+        terminator,
+        name="GFP",
     )
-    assert isinstance(covered, BuildPlan)
-    assert isinstance(uncounted, BuildPlan)
-    assert [entry.level for entry in covered.protocols] == [1, 1, 2]
+    rfp = _unit(
+        Part.promoter("J23106"),
+        Part.rbs("B0032"),
+        Part.cds("E1010m_rfp"),
+        terminator,
+        name="RFP",
+    )
+    circuit = Circuit("Objective", gfp, rfp)
+    plan = BuildPlanner(moclo.CIDAR_MOCLO).plan(
+        circuit, Inventory.entire(moclo.CIDAR_MOCLO, Holding(gfp, 1))
+    )
+
+    assert [item.product.name for item in plan.assemblies] == ["RFP", "Objective"]
+    assert gfp not in [item.product for item in plan.assemblies]
