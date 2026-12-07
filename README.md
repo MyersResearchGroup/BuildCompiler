@@ -3,7 +3,7 @@
 BuildPlanner turns one Python circuit into robot protocols for the parts on hand.
 
 ```python
-from buildplanner import (
+from build_planner import (
     BuildPlanner,
     Circuit,
     CompetentCells,
@@ -12,7 +12,7 @@ from buildplanner import (
     Part,
     TranscriptionUnit,
 )
-from buildplanner.kits import basic, moclo
+from build_planner.kits import basic, moclo
 from lab.equipment import LiquidHandler
 
 terminator = Part.terminator("B0015")
@@ -58,11 +58,11 @@ on_hand = Inventory(
 )
 ```
 
-`plan.compile` writes one bundle per assembly. `LiquidHandler.OT2` writes an Opentrons program. `LiquidHandler.STAR` places the same reagents and products on carriers and hands the thermal steps to an external device. `None` writes the manual worksheet. Each bundle is written under `~/.lab/<kit>/<protocol>/<target>/`. A robot bundle includes `protocol.py`. The manual bundle includes `protocol.html`. A holding of the circuit yields a plan with no assemblies. SBOL 3 import and export are `buildplanner.sbol.Reader` and `buildplanner.sbol.Writer`.
+`plan.compile` writes one bundle per assembly. `LiquidHandler.OT2` writes an Opentrons program. `LiquidHandler.STAR` places the same reagents and products on carriers and hands the thermal steps to an external device. `None` writes the manual worksheet. Each bundle is written under `~/.lab/<kit>/<protocol>/<target>/`. A robot bundle includes `protocol.py`. The manual bundle includes `protocol.html`. A holding of the circuit yields a plan with no assemblies. SBOL 3 import and export are `build_planner.sbol.Reader` and `build_planner.sbol.Writer`.
 
-When protocol names collide within a compilation, the bundle directories get distinct suffixes. To compile prebuilt protocols with their assigned decks, pass `PlannedProtocol` entries to `buildplanner.compile.compile_protocols(entries, robot)`. Use `Reader.walk(uri)` to follow a design across its input documents. To re-export imported locations, pass `bindings=reader.bindings` when constructing the writer.
+When protocol names collide within a compilation, the bundle directories get distinct suffixes. To compile prebuilt protocols with their assigned decks, pass `PlannedProtocol` entries to `build_planner.compile.compile_protocols(entries, robot)`. Use `Reader.walk(uri)` to follow a design across its input documents. To re-export imported locations, pass `bindings=reader.bindings` when constructing the writer.
 
-The Python distribution is named `synbio-buildplanner` and supports Python 3.11 and 3.12. The OT-2 program needs the Opentrons extra. The Hamilton program needs the STAR extra.
+The Python distribution is named `build-planner` and supports Python 3.11 and 3.12. The OT-2 program needs the Opentrons extra. The Hamilton program needs the STAR extra.
 
 ```sh
 uv sync --locked --extra dev --python 3.12

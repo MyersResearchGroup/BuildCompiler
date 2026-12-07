@@ -3,11 +3,11 @@ from typing import assert_type
 
 import sbol3
 
-from buildplanner.design import Part, Plasmid, recognition_sites
-from buildplanner.kits import basic, loop, moclo
-from buildplanner.sbol.index import index_collections
-from buildplanner.sbol.provenance import ActivityRecord, trace_process
-from buildplanner.sbol.records import index_top_levels, sorted_uris
+from build_planner.design import Part, Plasmid, recognition_sites
+from build_planner.kits import basic, loop, moclo
+from build_planner.sbol.index import index_collections
+from build_planner.sbol.provenance import ActivityRecord, trace_process
+from build_planner.sbol.records import index_top_levels, sorted_uris
 
 
 def test_named_kit_constants_are_python_objects():

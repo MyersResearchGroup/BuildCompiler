@@ -32,6 +32,44 @@ wheels = [
 ]
 
 [[package]]
+name = "build-planner"
+version = "0.0.1a1"
+source = { editable = "." }
+dependencies = [
+    { name = "lab-compiler" },
+    { name = "rdflib" },
+    { name = "sbol3" },
+]
+
+[package.optional-dependencies]
+dev = [
+    { name = "pytest" },
+    { name = "ruff" },
+]
+test = [
+    { name = "pytest" },
+]
+
+[package.dev-dependencies]
+conversion = [
+    { name = "sbol-utilities" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "lab-compiler", specifier = ">=0.3.0,<0.4" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=7,<9" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=7,<9" },
+    { name = "rdflib", specifier = ">=6.3.2,<8" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = "==0.16.8" },
+    { name = "sbol3", git = "https://github.com/SynBioDex/pySBOL3.git?rev=ccc8444040cfbd00655cf178d347165c79802ff2" },
+]
+provides-extras = ["test", "dev"]
+
+[package.metadata.requires-dev]
+conversion = [{ name = "sbol-utilities", git = "https://github.com/SynBioDex/SBOL-utilities.git?rev=fd19a6a5a3f1683887af5d39cf3fc96769468e57" }]
+
+[[package]]
 name = "certifi"
 version = "2026.11.20"
 source = { registry = "https://pypi.org/simple" }
@@ -765,44 +803,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/4e/cc/453752fffa759ef41
 wheels = [
     { url = "https://files.pythonhosted.org/packages/31/89/176e3db96e31e795d7dfd91dd67749d3d1f0316bb30c6931a6140e1a0477/SPARQLWrapper-2.0.0-py3-none-any.whl", hash = "sha256:c99a7204fff676ee28e6acef327dc1ff8451c6f7217dcd8d49e8872f324a8a20", size = 28620 },
 ]
-
-[[package]]
-name = "synbio-buildplanner"
-version = "0.0.1a1"
-source = { editable = "." }
-dependencies = [
-    { name = "lab-compiler" },
-    { name = "rdflib" },
-    { name = "sbol3" },
-]
-
-[package.optional-dependencies]
-dev = [
-    { name = "pytest" },
-    { name = "ruff" },
-]
-test = [
-    { name = "pytest" },
-]
-
-[package.dev-dependencies]
-conversion = [
-    { name = "sbol-utilities" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "lab-compiler", specifier = ">=0.3.0,<0.4" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=7,<9" },
-    { name = "pytest", marker = "extra == 'test'", specifier = ">=7,<9" },
-    { name = "rdflib", specifier = ">=6.3.2,<8" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = "==0.16.8" },
-    { name = "sbol3", git = "https://github.com/SynBioDex/pySBOL3.git?rev=ccc8444040cfbd00655cf178d347165c79802ff2" },
-]
-provides-extras = ["test", "dev"]
-
-[package.metadata.requires-dev]
-conversion = [{ name = "sbol-utilities", git = "https://github.com/SynBioDex/SBOL-utilities.git?rev=fd19a6a5a3f1683887af5d39cf3fc96769468e57" }]
 
 [[package]]
 name = "typing-extensions"

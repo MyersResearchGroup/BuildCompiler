@@ -1,9 +1,9 @@
 import pytest
 import sbol3
 
-from buildplanner import sbol
-from buildplanner.catalog import PartKit
-from buildplanner.design import (
+from build_planner import sbol
+from build_planner.catalog import PartKit
+from build_planner.design import (
     Circuit,
     Definition,
     Feature,
@@ -11,9 +11,9 @@ from buildplanner.design import (
     Plasmid,
     TranscriptionUnit,
 )
-from buildplanner.inventory import CompetentCells, Holding, Inventory
-from buildplanner.kits import basic, moclo
-from buildplanner.planner import BuildPlanner, IssueKind, Plan, PlanError
+from build_planner.inventory import CompetentCells, Holding, Inventory
+from build_planner.kits import basic, moclo
+from build_planner.planner import BuildPlanner, IssueKind, Plan, PlanError
 
 
 def _unit(*parts: Part, name: str = "Unit") -> TranscriptionUnit:
