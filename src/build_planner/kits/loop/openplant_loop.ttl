@@ -1,79 +1,79 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix sbol: <http://sbols.org/v3#> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/openplant_loop> a sbol:Collection ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/openplant_loop> a sbol:Collection ;
     sbol:displayId "openplant_loop" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop> ;
-    sbol:member <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pEven_1>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pEven_2>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pEven_3>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pEven_4>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pOdd_1>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pOdd_2>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pOdd_3>,
-        <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pOdd_4> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop> ;
+    sbol:member <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pEven_1>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pEven_2>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pEven_3>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pEven_4>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pOdd_1>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pOdd_2>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pOdd_3>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pOdd_4> ;
     sbol:name "OpenPlant Loop receiver catalog" ;
     prov:wasDerivedFrom <https://doi.org/10.1111/nph.15625> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pEven_1> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pEven_1> a sbol:Component ;
     sbol:displayId "pEven_1" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop> ;
     sbol:name "pEven 1" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://doi.org/10.1111/nph.15625> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pEven_2> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pEven_2> a sbol:Component ;
     sbol:displayId "pEven_2" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop> ;
     sbol:name "pEven 2" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://doi.org/10.1111/nph.15625> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pEven_3> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pEven_3> a sbol:Component ;
     sbol:displayId "pEven_3" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop> ;
     sbol:name "pEven 3" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://doi.org/10.1111/nph.15625> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pEven_4> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pEven_4> a sbol:Component ;
     sbol:displayId "pEven_4" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop> ;
     sbol:name "pEven 4" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://doi.org/10.1111/nph.15625> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pOdd_1> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pOdd_1> a sbol:Component ;
     sbol:displayId "pOdd_1" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop> ;
     sbol:name "pOdd 1" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://doi.org/10.1111/nph.15625> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pOdd_2> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pOdd_2> a sbol:Component ;
     sbol:displayId "pOdd_2" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop> ;
     sbol:name "pOdd 2" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://doi.org/10.1111/nph.15625> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pOdd_3> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pOdd_3> a sbol:Component ;
     sbol:displayId "pOdd_3" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop> ;
     sbol:name "pOdd 3" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
     prov:wasDerivedFrom <https://doi.org/10.1111/nph.15625> .
 
-<https://github.com/MyersResearchGroup/BuildCompiler/kits/loop/1/pOdd_4> a sbol:Component ;
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/loop/1/pOdd_4> a sbol:Component ;
     sbol:displayId "pOdd_4" ;
-    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildCompiler/kits/loop> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/loop> ;
     sbol:name "pOdd 4" ;
     sbol:role <https://identifiers.org/SO:0000155> ;
     sbol:type <https://identifiers.org/SBO:0000251> ;
