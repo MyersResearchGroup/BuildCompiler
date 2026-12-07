@@ -153,6 +153,11 @@ PLASMIDS_CATALOG: Final = Catalog(
     ),
 )
 
+_RESISTANCES: Final = {
+    parts.dva_backbone_core: "ampicillin",
+    parts.dvk_backbone_core: "kanamycin",
+}
+
 CIDAR_MOCLO: Final = PartKit(
     name="CIDAR MoClo",
     components=tuple(item for item in SBOL_BINDINGS if is_component(item)),
@@ -161,5 +166,6 @@ CIDAR_MOCLO: Final = PartKit(
         PLASMIDS_CATALOG,
     ),
     acceptors=(parts.dva_backbone_core, parts.dvk_backbone_core),
+    resistances=_RESISTANCES,
     identities=component_identities(SBOL_BINDINGS),
 )

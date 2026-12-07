@@ -44,8 +44,11 @@ class Catalog:
 class PartKit:
     """Every part and plasmid a standard defines.
 
-    ``acceptors[0]`` is the level-1 backbone. ``identities`` maps a member to
-    its SBOL URI when the catalog was loaded from a document or a shipped kit.
+    ``acceptors`` are the backbones an assembly can close into. ``identities``
+    maps a member to its SBOL URI when the catalog was loaded from a document or
+    a shipped kit. ``resistances`` names the antibiotic each acceptor selects
+    for, which is what lets a level be planned against a marker rather than a
+    position.
     """
 
     name: str
@@ -53,6 +56,9 @@ class PartKit:
     catalogs: tuple[Catalog, ...] = ()
     acceptors: tuple[DesignComponent, ...] = ()
     identities: Mapping[DesignComponent, str] = field(
+        default_factory=dict[DesignComponent, str]
+    )
+    resistances: Mapping[DesignComponent, str] = field(
         default_factory=dict[DesignComponent, str]
     )
 

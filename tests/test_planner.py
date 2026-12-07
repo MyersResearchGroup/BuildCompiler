@@ -339,3 +339,73 @@ def test_a_holding_of_a_unit_suppresses_that_assembly():
 
     assert [item.product.name for item in plan.assemblies] == ["RFP", "Objective"]
     assert gfp not in [item.product for item in plan.assemblies]
+
+
+def _reporter_circuit() -> Circuit:
+    return Circuit(
+        "Objective",
+        _unit(
+            Part.promoter("J23100"),
+            Part.rbs("B0034"),
+            Part.cds("E0040m_gfp"),
+            Part.terminator("B0015"),
+        ),
+    )
+
+
+def _markers(plan) -> list[str | None]:
+    kit = plan.catalog
+    assert kit is not None
+    return [kit.resistances.get(entry.backbone) for entry in plan.assemblies]
+
+
+def test_consecutive_levels_select_on_different_antibiotics():
+    objective = _reporter_circuit()
+    for kit in (basic.BASIC, moclo.CIDAR_MOCLO):
+        plan = BuildPlanner(kit).plan(objective, Inventory.entire(kit))
+        markers = _markers(plan)
+
+        assert markers == ["ampicillin", "kanamycin"]
+        assert len(set(markers)) == len(markers)
+
+
+def test_a_requested_marker_chooses_the_acceptor():
+    objective = _reporter_circuit()
+    plan = BuildPlanner(basic.BASIC).plan(
+        objective, Inventory.entire(basic.BASIC), ("kanamycin", "gentamicin")
+    )
+
+    assert _markers(plan) == ["kanamycin", "gentamicin"]
+
+
+def test_an_unstocked_marker_reports_what_was_wanted():
+    objective = _reporter_circuit()
+    kanamycin = tuple(
+        item
+        for item, marker in basic.BASIC.resistances.items()
+        if marker == "kanamycin"
+    )
+    inventory = Inventory.entire(basic.BASIC)
+    without = Inventory(
+        *(holding for holding in inventory.holdings if holding.item not in kanamycin)
+    )
+    with pytest.raises(PlanError) as error:
+        BuildPlanner(basic.BASIC).plan(objective, without, ("kanamycin", None))
+
+    issue = error.value.issues[0]
+    assert issue.kind is IssueKind.MISSING_BACKBONE
+    assert "kanamycin" in issue.message
+
+
+def test_a_kit_without_resistances_keeps_the_positional_acceptor():
+    promoter = Part.promoter("Promoter")
+    unit = _unit(promoter, name="Unit")
+    first, second = Plasmid(name="First"), Plasmid(name="Second")
+    kit = PartKit(
+        name="Catalog",
+        components=(promoter, first, second),
+        acceptors=(first, second),
+    )
+    plan = BuildPlanner(kit).plan(unit, Inventory.entire(kit))
+
+    assert plan.assemblies[0].backbone is first

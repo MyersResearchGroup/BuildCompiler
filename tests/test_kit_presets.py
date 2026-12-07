@@ -1,3 +1,4 @@
+from collections import Counter
 from typing import assert_type
 
 import sbol3
@@ -173,3 +174,20 @@ def test_provenance_references_resolve_across_documents():
     assert record.informed_by == (missing, prior)
     assert prior in trace.records
     assert trace.unresolved == (missing,)
+
+
+def test_acceptors_declare_what_they_select_for():
+    assert {
+        moclo.CIDAR_MOCLO.resistances[item] for item in moclo.CIDAR_MOCLO.acceptors
+    } == {"ampicillin", "kanamycin"}
+
+    markers = [basic.BASIC.resistances.get(item) for item in basic.BASIC.acceptors]
+    assert None not in markers
+    assert Counter(markers) == {
+        "ampicillin": 5,
+        "kanamycin": 5,
+        "chloramphenicol": 5,
+        "streptomycin": 5,
+        "tetracycline": 5,
+        "gentamicin": 5,
+    }

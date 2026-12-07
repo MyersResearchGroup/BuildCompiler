@@ -45,11 +45,39 @@ CATALOG: Final = Catalog(
 
 _ACCEPTORS: Final = tuple(item for item in SBOL_BINDINGS if isinstance(item, Plasmid))
 
+_MARKERS: Final = {
+    "1": "ampicillin",
+    "2": "kanamycin",
+    "3": "chloramphenicol",
+    "4": "streptomycin",
+    "5a": "tetracycline",
+    "6": "gentamicin",
+}
+
+_ORIGINS: Final = frozenset({"5a", "6", "7", "7_pKD46", "9"})
+
+
+def _resistance(name: str) -> str | None:
+    """Read the marker off a SEVA code, which joins a marker to an origin."""
+    code = name.removeprefix("BASIC_SEVA_").rpartition(".")[0]
+    for marker, antibiotic in _MARKERS.items():
+        if code.startswith(marker) and code[len(marker) :] in _ORIGINS:
+            return antibiotic
+    return None
+
+
+_RESISTANCES: Final = {
+    item: antibiotic
+    for item in _ACCEPTORS
+    if (antibiotic := _resistance(item.name or "")) is not None
+}
+
 BASIC_SEVA: Final = PartKit(
     name="BASIC SEVA",
     components=tuple(item for item in SBOL_BINDINGS if is_component(item)),
     catalogs=(CATALOG,),
     acceptors=_ACCEPTORS,
+    resistances=_RESISTANCES,
     identities=component_identities(SBOL_BINDINGS),
 )
 
@@ -60,5 +88,6 @@ BASIC: Final = PartKit(
     components=(*parts.PARTS, *BASIC_SEVA.components),
     catalogs=(PARTS_CATALOG, CATALOG),
     acceptors=_ACCEPTORS,
+    resistances=_RESISTANCES,
     identities=component_identities(SBOL_BINDINGS),
 )

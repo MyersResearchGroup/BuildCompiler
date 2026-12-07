@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from enum import StrEnum
 
@@ -106,13 +106,60 @@ class Plan:
         return compile_plan(self, robot)
 
 
+def _acceptor_at(
+    held: tuple[DesignComponent, ...],
+    resistances: Mapping[DesignComponent, str],
+    selection: Sequence[str | None],
+) -> Callable[[int], DesignComponent | None]:
+    """Resolve one stocked acceptor per assembly level.
+
+    A requested marker takes the first acceptor carrying it. Otherwise the level
+    takes the first marker no lower level has spent, so a product is plated
+    against a selection its own inputs do not survive. A kit that declares no
+    resistances keeps the positional acceptor.
+    """
+    chosen: dict[int, DesignComponent | None] = {}
+
+    def at(level: int) -> DesignComponent | None:
+        if level not in chosen:
+            chosen[level] = pick(level)
+        return chosen[level]
+
+    def pick(level: int) -> DesignComponent | None:
+        if not held:
+            return None
+        wanted = selection[level - 1] if level <= len(selection) else None
+        if wanted is not None:
+            return next(
+                (item for item in held if resistances.get(item) == wanted), None
+            )
+        positional = held[min(level, len(held)) - 1]
+        if not resistances:
+            return positional
+        spent = {
+            marker
+            for lower in range(1, level)
+            if (marker := resistances.get(at(lower))) is not None
+        }
+        return next(
+            (item for item in held if resistances.get(item) not in spent), positional
+        )
+
+    return at
+
+
 class BuildPlanner:
     """Try each catalog, in order, against one inventory."""
 
     def __init__(self, *catalogs: PartKit) -> None:
         self.catalogs = catalogs
 
-    def plan(self, objective: DesignComponent, inventory: Inventory) -> Plan:
+    def plan(
+        self,
+        objective: DesignComponent,
+        inventory: Inventory,
+        selection: Sequence[str | None] = (),
+    ) -> Plan:
         """Return the assemblies that build ``objective`` from ``inventory``.
 
         A holding of ``objective`` is a finished plan. Supply gaps try the next
@@ -130,7 +177,7 @@ class BuildPlanner:
         collected: list[Issue] = []
         for catalog in catalogs:
             try:
-                return self.build(objective, catalog, identities, amounts)
+                return self.build(objective, catalog, identities, amounts, selection)
             except PlanError as exc:
                 if any(issue.kind in _STRUCTURAL for issue in exc.issues):
                     raise
@@ -143,12 +190,15 @@ class BuildPlanner:
         catalog: PartKit,
         identities: Mapping[DesignComponent, str],
         amounts: Mapping[ComponentKey, int | None],
+        selection: Sequence[str | None] = (),
     ) -> Plan:
         """Plan against one catalog by visiting each assembly after its inputs."""
-        acceptors = tuple(
-            item if component_key(item, identities) in amounts else None
+        held = tuple(
+            item
             for item in catalog.acceptors
+            if component_key(item, identities) in amounts
         )
+        acceptor_at = _acceptor_at(held, catalog.resistances, selection)
         assemblies: dict[ComponentKey, Assembly] = {}
         issues: list[Issue] = []
         uses: list[tuple[DesignComponent, tuple[Feature, ...]]] = []
@@ -180,7 +230,7 @@ class BuildPlanner:
                 if len(inputs) != count:
                     resolved.append(None)
                     continue
-                entry = self.assemble(item, inputs, acceptors, path)
+                entry = self.assemble(item, inputs, acceptor_at, selection, path)
                 if isinstance(entry, Issue):
                     issues.append(entry)
                     resolved.append(None)
@@ -277,18 +327,21 @@ class BuildPlanner:
     def assemble(
         product: DesignComponent,
         inputs: tuple[tuple[DesignComponent, int], ...],
-        acceptors: tuple[DesignComponent | None, ...],
+        acceptor_at: Callable[[int], DesignComponent | None],
+        selection: Sequence[str | None],
         path: tuple[Feature, ...],
     ) -> tuple[Assembly, DesignComponent | None] | Issue:
         level = 1 + max(input_level for _, input_level in inputs)
         children = tuple(item for item, _ in inputs)
         backbone, parts = split(children)
         if backbone is None:
-            acceptor = acceptors[min(level, len(acceptors)) - 1] if acceptors else None
+            acceptor = acceptor_at(level)
             if acceptor is None:
+                wanted = selection[level - 1] if level <= len(selection) else None
+                missing = f"no {wanted} acceptor" if wanted else "no backbone"
                 return Issue(
                     IssueKind.MISSING_BACKBONE,
-                    f"{label(product)} has no backbone on hand.",
+                    f"{label(product)} has {missing} on hand.",
                     path,
                 )
             return Assembly(level, product, children, acceptor), acceptor
