@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
+from types import MappingProxyType
 
 from lab.compiler import Compilation
 from lab.equipment import LiquidHandler
@@ -15,15 +16,14 @@ from .design import (
     DesignComponent,
     Feature,
     Order,
-    Part,
     Plasmid,
     is_plasmid_role,
     is_vector,
-    role_accession,
 )
 from .inventory import Inventory, stock
 from .issues import Issue, IssueKind, label
 from .products import built_plasmid, plan_plasmids
+from .resolve import Choice, resolve
 
 __all__ = [
     "Assembly",
@@ -67,6 +67,10 @@ class Plan:
     objective: DesignComponent
     catalog: PartKit | None
     assemblies: tuple[Assembly, ...] = ()
+    #: What realizing the design against this catalog decided, each choice
+    #: beside the alternatives it was chosen over. Empty when the design named
+    #: members of the catalog itself and nothing had to be chosen.
+    choices: tuple[Choice, ...] = ()
     identities: Mapping[DesignComponent, str] = field(
         default_factory=dict[DesignComponent, str], kw_only=True, repr=False
     )
@@ -159,6 +163,10 @@ class BuildPlanner:
     ) -> Plan:
         """Return the assemblies that build ``objective`` from ``inventory``.
 
+        A design names a part and its role, and each catalog is asked which of
+        its members supplies it, so an abstract design is realized against the
+        catalog being tried rather than before the search begins.
+
         A holding of ``objective`` is a finished plan. Supply gaps try the next
         catalog. A cycle, a missing child, or an unordered composite stops the search.
         """
@@ -173,8 +181,19 @@ class BuildPlanner:
         catalogs = self.catalogs or (PartKit(name="inventory", components=()),)
         collected: list[Issue] = []
         for catalog in catalogs:
+            realized = resolve(objective, catalog, inventory)
+            if not realized.resolved:
+                collected.extend(realized.issues)
+                continue
             try:
-                return self.build(objective, catalog, identities, amounts, selection)
+                return self.build(
+                    objective,
+                    catalog,
+                    identities,
+                    amounts,
+                    selection,
+                    realized.choices,
+                )
             except PlanError as exc:
                 if any(issue.kind in _STRUCTURAL for issue in exc.issues):
                     raise
@@ -188,8 +207,13 @@ class BuildPlanner:
         identities: Mapping[DesignComponent, str],
         amounts: Mapping[ComponentKey, int | None],
         selection: Sequence[str | None] = (),
+        choices: tuple[Choice, ...] = (),
     ) -> Plan:
         """Plan against one catalog by visiting each assembly after its inputs."""
+        chosen = {
+            component_key(choice.requested, identities): choice.member
+            for choice in choices
+        }
         held = tuple(
             item
             for item in catalog.acceptors
@@ -250,7 +274,7 @@ class BuildPlanner:
                 resolved.append((existing.product, existing.level))
                 continue
             if path:
-                material = self.supply(item, key, catalog, identities, amounts)
+                material = self.supply(item, key, amounts, chosen)
                 if material is not None:
                     uses.append((material, path))
                     resolved.append((material, 0))
@@ -286,38 +310,32 @@ class BuildPlanner:
         if issues:
             raise PlanError(tuple(issues))
         ordered = sorted(assemblies.values(), key=lambda assembly: assembly.level)
-        return Plan(objective, catalog, tuple(ordered), identities=identities)
+        return Plan(objective, catalog, tuple(ordered), choices, identities=identities)
 
     @staticmethod
     def supply(
         part: DesignComponent,
         key: ComponentKey,
-        catalog: PartKit,
-        identities: Mapping[DesignComponent, str],
         amounts: Mapping[ComponentKey, int | None],
+        chosen: Mapping[ComponentKey, DesignComponent] = MappingProxyType({}),
     ) -> DesignComponent | None:
-        """Find a held input, or realize an abstract leaf through the catalog."""
+        """Find a held input, or the member ``resolve`` chose for an abstract one.
+
+        Which member of a catalog supplies an abstract part is decided by
+        ``resolve``, against the whole design at once, so that two parts asking
+        for the same holding do not both take the last of it. Consulting that
+        decision here leaves the design the caller authored untouched, so a
+        holding of a composite still matches the object they hold.
+        """
+        picked = chosen.get(key)
+        if picked is not None:
+            return picked
         if amounts.get(key, 0) != 0:
             return part
         if part.features:
             return None
         if key in amounts:
             return part  # Keep exhausted leaf stock visible to shortage reporting.
-        if (
-            isinstance(key, str)
-            or part in catalog.components
-            or not isinstance(part, Part)
-        ):
-            return None
-        roles = {role_accession(role) for role in part.roles}
-        if part.name is None and not roles:
-            return None
-        for member in catalog.components:
-            if member.features or (part.name is not None and member.name != part.name):
-                continue
-            if roles and roles.isdisjoint(map(role_accession, member.roles)):
-                continue
-            return member if component_key(member, identities) in amounts else None
         return None
 
     @staticmethod

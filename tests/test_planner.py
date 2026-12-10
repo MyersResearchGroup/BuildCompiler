@@ -409,3 +409,83 @@ def test_a_kit_without_resistances_keeps_the_positional_acceptor():
     plan = BuildPlanner(kit).plan(unit, Inventory.entire(kit))
 
     assert plan.assemblies[0].backbone is first
+
+
+def test_plan_realizes_an_abstract_design_without_a_separate_call():
+    """An abstract design is planned by plan() alone.
+
+    Naming the part and its role is how a canvas describes a design, so the
+    planner asks the catalog which member supplies it rather than requiring
+    the caller to realize the design first.
+    """
+    objective = _unit(
+        Part.promoter("pTet"),
+        Part.rbs("RBS"),
+        Part.cds("LacI_CDS"),
+        Part.terminator("Ter"),
+        name="pTet_TU",
+    )
+    bench = Inventory(
+        Holding(moclo.parts.R0040_pTet, 4),
+        Holding(moclo.parts.B0034, 4),
+        Holding(moclo.parts.C0012m_laclI, 4),
+        Holding(moclo.parts.B0015, 4),
+        Holding(moclo.parts.dva_backbone_core, 4),
+    )
+    plan = BuildPlanner(moclo.CIDAR_MOCLO).plan(objective, bench)
+
+    assert plan.objective is objective
+    assert {choice.requested.name: choice.member.name for choice in plan.choices} == {
+        "pTet": "R0040_pTet",
+        "RBS": "B0034",
+        "LacI_CDS": "C0012m_laclI",
+        "Ter": "B0015",
+    }
+    (entry,) = plan.assemblies
+    assert [part.name for part in entry.parts] == [
+        "R0040_pTet",
+        "B0034",
+        "C0012m_laclI",
+        "B0015",
+    ]
+
+
+def test_plan_reports_a_bench_too_thin_for_two_abstract_designs():
+    """One bench is spent once across the whole design."""
+    objective = Circuit(
+        "Toggle",
+        _unit(Part.promoter("pTet"), Part.rbs("RBS"), name="first"),
+        _unit(Part.promoter("pLac"), Part.rbs("RBS"), name="second"),
+    )
+    bench = Inventory(
+        Holding(moclo.parts.R0040_pTet, 4),
+        Holding(moclo.parts.R0010_pLacI, 4),
+        Holding(moclo.parts.B0034, 1),
+        Holding(moclo.parts.dva_backbone_core, 4),
+    )
+    with pytest.raises(PlanError) as thin:
+        BuildPlanner(moclo.CIDAR_MOCLO).plan(objective, bench)
+
+    assert [issue.kind for issue in thin.value.issues] == [IssueKind.SHORT_STOCK]
+    assert "needs 2 of RBS" in thin.value.issues[0].message
+
+
+def test_plan_does_not_substitute_a_part_the_catalog_defines():
+    """A design naming a member by URI is asking for that member."""
+    uri = "https://example.org/required/Part"
+    requested = Part(name="Part", identity=uri)
+    member = Part(name="Part")
+    twin = Part(name="Part", identity="https://example.org/other/Part")
+    vector = Plasmid(name="Vector")
+    kit = PartKit(
+        name="Catalog",
+        components=(twin, member, vector),
+        acceptors=(vector,),
+        identities={member: uri},
+        display_names={twin: ("Part",), member: ("Part",)},
+    )
+    planner = BuildPlanner(kit)
+
+    with pytest.raises(PlanError) as missing:
+        planner.plan(_unit(requested), Inventory(Holding(twin), Holding(vector)))
+    assert [issue.kind for issue in missing.value.issues] == [IssueKind.MISSING_PART]

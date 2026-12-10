@@ -211,8 +211,9 @@ def _sites(
     """
     uses: dict[ComponentKey, int] = {}
     requested: dict[ComponentKey, DesignComponent] = {}
+    defined = frozenset(kit.identities.values())
     for part in (leaf for design in objectives for leaf in _leaves(design)):
-        if not _is_abstract(part, kit, identities, amounts):
+        if not _is_abstract(part, kit, identities, amounts, defined):
             continue
         key = component_key(part, identities)
         uses[key] = uses.get(key, 0) + 1
@@ -244,12 +245,21 @@ def _is_abstract(
     kit: PartKit,
     identities: Mapping[DesignComponent, str],
     amounts: Mapping[ComponentKey, int | None],
+    defined: frozenset[str],
 ) -> bool:
-    """Whether this part still needs a member of the kit to supply it."""
+    """Whether this part still needs a member of the kit to supply it.
+
+    A part carrying a URI the kit defines is asking for that member by name,
+    so it is already as concrete as a design can be, and a member sharing its
+    display name is not a substitute for it. A URI the kit never heard of, the
+    kind a canvas writes, says only where the part was drawn.
+    """
     if not isinstance(part, Part) or part.features:
         return False
     key = component_key(part, identities)
     if key in amounts or part in kit.components:
+        return False
+    if isinstance(key, str) and key in defined:
         return False
     return bool(part.name) or bool(part.roles)
 

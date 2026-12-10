@@ -72,27 +72,31 @@ designs = [reader.read_design(uri) for uri in design_roots(source.document)]
 
 `source.upgraded` marks a document that arrived as SBOL 2, and `source.issues` reports what the upgrade could not translate cleanly, such as a canvas location it preserved as backport RDF.
 
-A drawn design names a part and its role but not the member of a kit that supplies it. `resolve` realizes it against one kit and one bench.
+A drawn design names a part and its role but not the member of a kit that supplies it. Planning one realizes it against the catalog being tried, so a drawn design is planned the same way an authored one is.
 
 ```python
-from build_planner import BuildPlanner, resolve
-
-outcome = resolve(designs[0], moclo.CIDAR_MOCLO, on_hand)
-plan = BuildPlanner(moclo.CIDAR_MOCLO).plan(outcome.design, on_hand)
+plan = BuildPlanner(moclo.CIDAR_MOCLO).plan(designs[0], on_hand)
 ```
 
-A part is matched by the names the kit records for its members, so a promoter drawn as `pTet` takes `R0040_pTet`, and by role when no name matches, so a glyph labelled only `RBS` takes a ribosome binding site the bench holds. One choice constrains the next, because two sites drawing on one holding cannot both take the last of it, so `resolve` searches combinations rather than choosing a member per site.
+A part is matched by the names the kit records for its members, so a promoter drawn as `pTet` takes `R0040_pTet`, and by role when no name matches, so a glyph labelled only `RBS` takes a ribosome binding site the bench holds. One choice constrains the next, because two sites drawing on one holding cannot both take the last of it, so the whole design is realized at once rather than a member chosen per site. A part carrying a URI the kit defines is already asking for that member, and a member sharing its display name is not a substitute for it.
 
-A document holds a construct per backbone, and building them all draws on one bench. `resolve_all` realizes them together, spending each holding once, which resolving them one at a time cannot do: a bench that can supply either construct alone but not both is reported rather than planned twice.
+`plan.choices` records what each part became, with the alternatives it was chosen over. The design the plan was asked for is the one you wrote, so a holding of a composite still matches the object you hold.
+
+`resolve` makes those choices without planning, which is what reading them before committing a bench wants.
+
+```python
+from build_planner import resolve
+
+outcome = resolve(designs[0], moclo.CIDAR_MOCLO, on_hand)
+```
+
+A document holds a construct per backbone, and building them all draws on one bench. `resolve_all` realizes them together, spending each holding once, which planning them one at a time cannot do: a bench that can supply either construct alone but not both is reported rather than planned twice.
 
 ```python
 build = resolve_all(designs, moclo.CIDAR_MOCLO, on_hand)
-plans = [
-    BuildPlanner(moclo.CIDAR_MOCLO).plan(design, on_hand) for design in build.designs
-]
 ```
 
-`outcome.choices` records what each part became, with the alternatives it was chosen over; `outcome.undetermined` is the choices the design itself did not determine, which are the ones worth reading. `resolve(..., strict=True)` refuses such a choice instead of making it. `outcome.issues` reports a part no member supplies, and a bench too thin for the design names what runs out.
+`outcome.choices` records what each part became; `outcome.undetermined` is the choices the design itself did not determine, which are the ones worth reading. `resolve(..., strict=True)` refuses such a choice instead of making it. `outcome.issues` reports a part no member supplies, and a bench too thin for the design names what runs out. `outcome.design` is the design with its choices substituted, for a caller who wants to write it back out as SBOL.
 
 A plan builds plasmids, and `plan.plasmids` is one per assembly, lowest level first. `plan.product` is the one that is the objective, or `None` when the objective is already held and the plan has no assemblies.
 
