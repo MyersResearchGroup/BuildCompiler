@@ -22,7 +22,7 @@ def test_named_kit_constants_are_python_objects():
 
     assert moclo.J23100 in moclo.PROMOTERS
     assert moclo.pJ23100_AB in moclo.CIDAR_MOCLO.plasmids
-    assert any(item.component is moclo.J23100 for item in moclo.pJ23100_AB.features)
+    assert any(item.part is moclo.J23100 for item in moclo.pJ23100_AB.features)
     assert basic.BASIC_SEVA_15a_10 in basic.BASIC_SEVA.plasmids
     assert loop.pOdd_1 in loop.OPENPLANT_LOOP.plasmids
 
@@ -65,10 +65,8 @@ def test_native_kit_catalogs_match_their_sbol_snapshots():
                 assert occurrence.name == feature.name
                 assert occurrence.roles == sorted_uris(feature.roles)
                 assert occurrence.orientation == feature.orientation
-                assert occurrence.component is not None
-                assert bindings[occurrence.component].identity == str(
-                    feature.instance_of
-                )
+                assert occurrence.part is not None
+                assert bindings[occurrence.part].identity == str(feature.instance_of)
 
 
 def test_colocated_catalogs_compose():

@@ -38,6 +38,7 @@ source = { editable = "." }
 dependencies = [
     { name = "lab-compiler" },
     { name = "rdflib" },
+    { name = "sbol-utilities" },
     { name = "sbol3" },
 ]
 
@@ -50,11 +51,6 @@ test = [
     { name = "pytest" },
 ]
 
-[package.dev-dependencies]
-conversion = [
-    { name = "sbol-utilities" },
-]
-
 [package.metadata]
 requires-dist = [
     { name = "lab-compiler", specifier = ">=0.3.0,<0.4" },
@@ -62,12 +58,10 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'test'", specifier = ">=7,<9" },
     { name = "rdflib", specifier = ">=6.3.2,<8" },
     { name = "ruff", marker = "extra == 'dev'", specifier = "==0.16.8" },
+    { name = "sbol-utilities", git = "https://github.com/SynBioDex/SBOL-utilities.git?rev=81af485b2ee87408286d88cbc992bf7f3286b73a" },
     { name = "sbol3", git = "https://github.com/SynBioDex/pySBOL3.git?rev=ccc8444040cfbd00655cf178d347165c79802ff2" },
 ]
 provides-extras = ["test", "dev"]
-
-[package.metadata.requires-dev]
-conversion = [{ name = "sbol-utilities", git = "https://github.com/SynBioDex/SBOL-utilities.git?rev=fd19a6a5a3f1683887af5d39cf3fc96769468e57" }]
 
 [[package]]
 name = "certifi"
@@ -740,7 +734,7 @@ wheels = [
 [[package]]
 name = "sbol-utilities"
 version = "1.0a17"
-source = { git = "https://github.com/SynBioDex/SBOL-utilities.git?rev=fd19a6a5a3f1683887af5d39cf3fc96769468e57#fd19a6a5a3f1683887af5d39cf3fc96769468e57" }
+source = { git = "https://github.com/SynBioDex/SBOL-utilities.git?rev=81af485b2ee87408286d88cbc992bf7f3286b73a#81af485b2ee87408286d88cbc992bf7f3286b73a" }
 dependencies = [
     { name = "biopython" },
     { name = "graphviz" },

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from functools import partial
 from typing import cast
 
 import sbol3
@@ -26,19 +25,19 @@ COMPONENT_KINDS: dict[str, type[design.DesignComponent]] = {
     "circuit": design.Circuit,
     "plasmid": design.Plasmid,
 }
-_PLASMID_ROLES = {"SO:0000155", "SO:0000637"}
 
 DomainObject = (
-    design.Part
-    | design.Definition
-    | design.Plasmid
-    | design.TranscriptionUnit
-    | design.Circuit
-    | design.Feature
-    | design.Annotation
-    | design.Sequence
-    | Holding
+    design.Component | design.Feature | design.Annotation | design.Sequence | Holding
 )
+
+
+@dataclass(frozen=True, slots=True)
+class ImportIssue:
+    """A record a read could not translate or resolve, and what it named."""
+
+    identity: str
+    message: str
+    reference: str | None = None
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -115,10 +114,6 @@ def sorted_uris(values: Iterable[str]) -> tuple[str, ...]:
     return tuple(sorted(set(map(str, values))))
 
 
-def has_plasmid_role(roles: Iterable[str]) -> bool:
-    return bool(_PLASMID_ROLES.intersection(map(design.role_accession, roles)))
-
-
 def read_feature(feature: Feature, objects: Mapping[str, TopLevel]) -> FeatureRecord:
     roles = tuple(feature.roles)
     definition_uri = None
@@ -138,23 +133,20 @@ def read_feature(feature: Feature, objects: Mapping[str, TopLevel]) -> FeatureRe
         )
         else ()
     )
-    create = (
-        partial(
-            ComponentOccurrence,
-            definition=definition_uri,
-            source_location_uris=sorted_uris(
-                map(identity_of, cast(Iterable[Identified], feature.source_locations))
-            ),
-        )
-        if isinstance(feature, sbol3.SubComponent)
-        else FeatureRecord
-    )
-    return create(
+    common = FeatureRecord(
         identity=identity_of(feature),
         name=feature.name,
         roles=sorted_uris(roles),
         orientation=feature.orientation,
         location_uris=sorted_uris(map(identity_of, locations)),
+    )
+    if not isinstance(feature, sbol3.SubComponent):
+        return common
+    sources = cast(Iterable[Identified], feature.source_locations)
+    return ComponentOccurrence(
+        **vars(common),
+        definition=definition_uri,
+        source_location_uris=sorted_uris(map(identity_of, sources)),
     )
 
 

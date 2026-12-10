@@ -7,7 +7,7 @@ import pytest
 import sbol3
 
 from build_planner.design import Circuit, Order, Plasmid
-from build_planner.kits import KitPreset
+from build_planner.sbol import KitPreset
 from build_planner.sbol.index import CollectionIndex, index_collections
 from build_planner.sbol.provenance import (
     ActivityRecord,
@@ -591,9 +591,6 @@ def test_walk_occurrences_can_exceed_python_recursion_depth():
     document.add(definitions)
 
     design = Reader(document).read_design(definitions[0].identity)
-    last = None
-    for last in WalkNode(design).walk():
-        pass
-    assert last is not None
+    *_, last = WalkNode(design).walk()
     assert last.depth == len(definitions) - 1
     assert last.definition_uri == definitions[-1].identity

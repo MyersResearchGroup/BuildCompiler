@@ -1,65 +1,37 @@
-"""Resolve an objective against a bench inventory and plan assembly levels."""
+"""Plan the assemblies that build a session's designs from one bench.
+
+Planning answers four questions in order. Whether each design is well formed
+where it has to be built, and which steps build it, depend on the design and
+the bench alone, so ``survey`` answers them once. Which acceptor closes each
+step, and which member of a kit supplies each part the design leaves open,
+depend on the kit, so they are answered for each kit in turn, against one
+ledger of the bench that also decides whether the bench covers it all.
+"""
 
 from __future__ import annotations
 
-from collections import Counter
-from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass, field
-from enum import StrEnum
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from typing import NamedTuple
 
 from lab.compiler import Compilation
 from lab.equipment import LiquidHandler
 
-from .catalog import ComponentKey, PartKit, component_key
-from .compile import PlannedProtocol, compile_plan
-from .design import (
-    DesignComponent,
-    Feature,
-    Order,
-    Part,
-    Plasmid,
-    is_plasmid_role,
-    is_vector,
-    role_accession,
-)
-from .inventory import Inventory
+from .catalog import PartKit
+from .choose import Site, Use, choose, sites
+from .compile import compile_plan
+from .design import DesignComponent, Plasmid
+from .inventory import Bench, Inventory
+from .issues import Issue, IssueKind, label
+from .products import built_plasmid
+from .survey import Input, Step, Survey, Taken, survey
+from .vocab import role_uri
 
-__all__ = [
-    "Assembly",
-    "BuildPlanner",
-    "Issue",
-    "IssueKind",
-    "Plan",
-    "PlanError",
-    "PlannedProtocol",
-]
-
-
-class IssueKind(StrEnum):
-    MISSING_PART = "missing_part"
-    MISSING_BACKBONE = "missing_backbone"
-    SHORT_STOCK = "short_stock"
-    MISSING_COMPONENT = "missing_component"
-    CYCLIC = "cyclic"
-    UNORDERED = "unordered"
-
-
-_STRUCTURAL = frozenset(
-    {IssueKind.MISSING_COMPONENT, IssueKind.CYCLIC, IssueKind.UNORDERED}
-)
-
-
-@dataclass(frozen=True, slots=True)
-class Issue:
-    """One reason a catalog cannot build the objective."""
-
-    kind: IssueKind
-    message: str
-    path: tuple[Feature, ...] = ()
+__all__ = ["Assembly", "BuildPlanner", "Choice", "Plan", "PlanError"]
 
 
 class PlanError(Exception):
-    """The objective cannot be built from the catalogs and inventory."""
+    """The objectives cannot be built from the catalogs and inventory."""
 
     def __init__(self, issues: tuple[Issue, ...]) -> None:
         self.issues = issues
@@ -69,34 +41,81 @@ class PlanError(Exception):
 
 @dataclass(frozen=True, slots=True)
 class Assembly:
-    """One Golden Gate reaction."""
+    """One Golden Gate reaction.
+
+    ``parts`` are the materials the reaction draws on, which is what a bench
+    is charged for. ``contents`` are the components the product holds in
+    order, which for a standard joining parts on fusion sites puts each site
+    before the part that joins on it and before the backbone. It is empty for
+    a standard that joins its parts directly, where the product holds the
+    parts and the backbone alone.
+    """
 
     level: int
     product: DesignComponent
     parts: tuple[DesignComponent, ...]
     backbone: DesignComponent
+    contents: tuple[DesignComponent, ...] = ()
+    #: The bases each held component contributes, aligned to ``contents``,
+    #: and ``None`` for one whose bases this plan cannot know.
+    bases: tuple[str | None, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class Choice:
+    """One part a design left open, and the member that supplies it.
+
+    ``alternatives`` are the other members that would have fit, in kit order.
+    ``named`` marks a choice the design's own name determined, as against one
+    made by role alone. ``uses`` counts the placements the member fills.
+    """
+
+    requested: DesignComponent
+    member: DesignComponent
+    alternatives: tuple[DesignComponent, ...] = ()
+    named: bool = False
+    uses: int = 1
 
 
 @dataclass(frozen=True, slots=True)
 class Plan:
-    """Assemblies that build the objective from one catalog."""
+    """The assemblies that build a session's objectives from one catalog.
 
-    objective: DesignComponent
+    ``catalog`` is ``None`` when the bench already holds every objective.
+    ``choices`` records each part the designs left open, beside the
+    alternatives it was chosen over.
+    """
+
+    objectives: tuple[DesignComponent, ...]
     catalog: PartKit | None
     assemblies: tuple[Assembly, ...] = ()
-    identities: Mapping[DesignComponent, str] = field(
-        default_factory=dict[DesignComponent, str], kw_only=True, repr=False
-    )
-
-    def __post_init__(self) -> None:
-        aliases: dict[DesignComponent, str] = {}
-        if self.catalog is not None:
-            aliases.update(self.catalog.identities)
-        aliases.update(self.identities)
-        object.__setattr__(self, "identities", aliases)
+    choices: tuple[Choice, ...] = ()
 
     def at(self, level: int) -> tuple[Assembly, ...]:
         return tuple(item for item in self.assemblies if item.level == level)
+
+    @property
+    def undetermined(self) -> tuple[Choice, ...]:
+        """Choices the designs did not determine and a reviewer should check."""
+        return tuple(
+            choice
+            for choice in self.choices
+            if choice.alternatives and not choice.named
+        )
+
+    @property
+    def plasmids(self) -> tuple[Plasmid, ...]:
+        """The plasmid each assembly builds, lowest level first."""
+        return tuple(built_plasmid(assembly) for assembly in self.assemblies)
+
+    @property
+    def products(self) -> Mapping[DesignComponent, Plasmid | None]:
+        """Each objective's plasmid, or ``None`` for one the bench already holds."""
+        built = {assembly.product: assembly for assembly in self.assemblies}
+        return {
+            objective: built_plasmid(built[objective]) if objective in built else None
+            for objective in self.objectives
+        }
 
     def compile(self, robot: LiquidHandler | None) -> tuple[Compilation, ...]:
         """Write one bundle per assembly.
@@ -104,49 +123,6 @@ class Plan:
         A liquid handler selects that robot. None writes the manual worksheet.
         """
         return compile_plan(self, robot)
-
-
-def _acceptor_at(
-    held: tuple[DesignComponent, ...],
-    resistances: Mapping[DesignComponent, str],
-    selection: Sequence[str | None],
-) -> Callable[[int], DesignComponent | None]:
-    """Resolve one stocked acceptor per assembly level.
-
-    A requested marker takes the first acceptor carrying it. Otherwise the level
-    takes the first marker no lower level has spent, so a product is plated
-    against a selection its own inputs do not survive. A kit that declares no
-    resistances keeps the positional acceptor.
-    """
-    chosen: dict[int, DesignComponent | None] = {}
-
-    def at(level: int) -> DesignComponent | None:
-        if level not in chosen:
-            chosen[level] = pick(level)
-        return chosen[level]
-
-    def pick(level: int) -> DesignComponent | None:
-        if not held:
-            return None
-        wanted = selection[level - 1] if level <= len(selection) else None
-        if wanted is not None:
-            return next(
-                (item for item in held if resistances.get(item) == wanted), None
-            )
-        positional = held[min(level, len(held)) - 1]
-        if not resistances:
-            return positional
-        lower_items = (at(lower) for lower in range(1, level))
-        spent = {
-            marker
-            for item in lower_items
-            if item is not None and (marker := resistances.get(item)) is not None
-        }
-        return next(
-            (item for item in held if resistances.get(item) not in spent), positional
-        )
-
-    return at
 
 
 class BuildPlanner:
@@ -157,271 +133,331 @@ class BuildPlanner:
 
     def plan(
         self,
-        objective: DesignComponent,
+        *objectives: DesignComponent,
         inventory: Inventory,
         selection: Sequence[str | None] = (),
+        strict: bool = False,
     ) -> Plan:
-        """Return the assemblies that build ``objective`` from ``inventory``.
+        """Return the assemblies that build ``objectives`` from ``inventory``.
 
-        A holding of ``objective`` is a finished plan. Supply gaps try the next
-        catalog. A cycle, a missing child, or an unordered composite stops the search.
+        The objectives are one session at one bench: each holding is spent
+        once across all of them, and a unit two of them share is built once.
+        ``selection`` names the marker each level's acceptor should carry.
+        ``strict`` refuses to choose among members the design does not name.
+
+        A design that is not well formed where it must be built fails before
+        any catalog is tried. Otherwise the first catalog that supplies every
+        step wins, and the issues of each catalog tried are raised together.
         """
-        identities: dict[DesignComponent, str] = {}
-        for catalog in self.catalogs:
-            for item, uri in catalog.identities.items():
-                identities.setdefault(item, uri)
-        amounts = stock(inventory, identities)
-        if amounts.get(component_key(objective, identities), 0) != 0:
-            return Plan(objective, None)
+        if not objectives:
+            raise ValueError("A plan needs at least one objective")
+        bench = Bench.of(inventory)
+        surveyed = survey(objectives, bench)
+        if surveyed.issues:
+            raise PlanError(surveyed.issues)
+        if not surveyed.steps:
+            return Plan(objectives, None)
 
-        catalogs = self.catalogs or (PartKit(name="inventory", components=()),)
-        collected: list[Issue] = []
-        for catalog in catalogs:
-            try:
-                return self.build(objective, catalog, identities, amounts, selection)
-            except PlanError as exc:
-                if any(issue.kind in _STRUCTURAL for issue in exc.issues):
-                    raise
-                collected.extend(exc.issues)
-        raise PlanError(tuple(collected))
+        failures: list[Issue] = []
+        for catalog in self.catalogs or (PartKit(name="inventory", components=()),):
+            outcome = attempt(surveyed, catalog, bench, selection, strict)
+            if isinstance(outcome, Realization):
+                assemblies, choices = outcome
+                return Plan(objectives, catalog, assemblies, choices)
+            failures.extend(outcome)
+        raise PlanError(tuple(failures))
 
-    def build(
-        self,
-        objective: DesignComponent,
-        catalog: PartKit,
-        identities: Mapping[DesignComponent, str],
-        amounts: Mapping[ComponentKey, int | None],
-        selection: Sequence[str | None] = (),
-    ) -> Plan:
-        """Plan against one catalog by visiting each assembly after its inputs."""
-        held = tuple(
-            item
-            for item in catalog.acceptors
-            if component_key(item, identities) in amounts
-        )
-        acceptor_at = _acceptor_at(held, catalog.resistances, selection)
-        assemblies: dict[ComponentKey, Assembly] = {}
-        issues: list[Issue] = []
-        uses: list[tuple[DesignComponent, tuple[Feature, ...]]] = []
-        resolved: list[tuple[DesignComponent, int] | None] = []
-        pending: list[
-            tuple[
-                DesignComponent | None,
-                tuple[Feature, ...],
-                frozenset[ComponentKey],
-                bool,
-            ]
-        ] = [(objective, (), frozenset(), False)]
 
-        # An assembly collects one result per direct child, in feature order.
-        # A failed child leaves None so later siblings can still report issues.
-        while pending:
-            item, path, ancestors, finishing = pending.pop()
-            if item is None:
-                issues.append(self.missing(path, ancestors))
-                resolved.append(None)
-                continue
+class Realization(NamedTuple):
+    """The assemblies one catalog runs, and the choices it made."""
 
-            key = component_key(item, identities)
-            if finishing:
-                count = len(item.features)
-                results = resolved[-count:]
-                del resolved[-count:]
-                inputs = tuple(entry for entry in results if entry is not None)
-                if len(inputs) != count:
-                    resolved.append(None)
-                    continue
-                entry = self.assemble(item, inputs, acceptor_at, selection, path)
-                if isinstance(entry, Issue):
-                    issues.append(entry)
-                    resolved.append(None)
-                    continue
-                assembly, acceptor = entry
-                if acceptor is not None:
-                    uses.append((acceptor, path))
-                assemblies[key] = assembly
-                resolved.append((item, assembly.level))
-                continue
+    assemblies: tuple[Assembly, ...]
+    choices: tuple[Choice, ...]
 
-            if key in ancestors:
-                issues.append(
-                    Issue(IssueKind.CYCLIC, f"Cyclic component {label(item)}.", path)
-                )
-                resolved.append(None)
-                continue
-            existing = assemblies.get(key)
-            if existing is not None:
-                resolved.append((existing.product, existing.level))
-                continue
-            if path:
-                material = self.supply(item, key, catalog, identities, amounts)
-                if material is not None:
-                    uses.append((material, path))
-                    resolved.append((material, 0))
-                    continue
-            if not item.features:
-                issues.append(
-                    Issue(
-                        IssueKind.MISSING_PART,
-                        f"No holding supplies {label(item)}.",
-                        path,
-                    )
-                )
-                resolved.append(None)
-                continue
-            if item.order is not Order.SPECIFIED:
-                issues.append(
-                    Issue(
-                        IssueKind.UNORDERED,
-                        f"{label(item)} is {item.order.value}.",
-                        path,
-                    )
-                )
-                resolved.append(None)
-                continue
-            pending.append((item, path, ancestors, True))
-            lineage = ancestors | {key}
-            pending.extend(
-                (feature.part, (*path, feature), lineage, False)
-                for feature in reversed(item.features)
-            )
 
-        issues.extend(self.shortages(uses, identities, amounts))
-        if issues:
-            raise PlanError(tuple(issues))
-        ordered = sorted(assemblies.values(), key=lambda assembly: assembly.level)
-        return Plan(objective, catalog, tuple(ordered), identities=identities)
+def attempt(
+    surveyed: Survey,
+    catalog: PartKit,
+    bench: Bench,
+    selection: Sequence[str | None],
+    strict: bool,
+) -> Realization | list[Issue]:
+    """Close each step and fill each open part from this catalog, or say why not."""
+    acceptors = Acceptors(
+        tuple(item for item in catalog.acceptors if bench.holds(item)),
+        catalog.resistances,
+        selection,
+    )
+    issues: list[Issue] = []
+    closing: dict[Step, DesignComponent] = {}
+    for step in surveyed.steps:
+        if step.backbone is not None:
+            continue
+        acceptor = acceptors(step.level)
+        if acceptor is None:
+            wanted = _wanted(selection, step.level)
+            missing = f"no {wanted} acceptor" if wanted else "no backbone"
+            message = f"{label(step.product)} has {missing} on hand."
+            issues.append(Issue(IssueKind.MISSING_BACKBONE, message, step.path))
+        else:
+            closing[step] = acceptor
 
-    @staticmethod
-    def supply(
-        part: DesignComponent,
-        key: ComponentKey,
-        catalog: PartKit,
-        identities: Mapping[DesignComponent, str],
-        amounts: Mapping[ComponentKey, int | None],
-    ) -> DesignComponent | None:
-        """Find a held input, or realize an abstract leaf through the catalog."""
-        if amounts.get(key, 0) != 0:
-            return part
-        if part.features:
-            return None
-        if key in amounts:
-            return part  # Keep exhausted leaf stock visible to shortage reporting.
-        if (
-            isinstance(key, str)
-            or part in catalog.components
-            or not isinstance(part, Part)
-        ):
-            return None
-        roles = {role_accession(role) for role in part.roles}
-        if part.name is None and not roles:
-            return None
-        for member in catalog.components:
-            if member.features or (part.name is not None and member.name != part.name):
-                continue
-            if roles and roles.isdisjoint(map(role_accession, member.roles)):
-                continue
-            return member if component_key(member, identities) in amounts else None
-        return None
-
-    @staticmethod
-    def assemble(
-        product: DesignComponent,
-        inputs: tuple[tuple[DesignComponent, int], ...],
-        acceptor_at: Callable[[int], DesignComponent | None],
-        selection: Sequence[str | None],
-        path: tuple[Feature, ...],
-    ) -> tuple[Assembly, DesignComponent | None] | Issue:
-        level = 1 + max(input_level for _, input_level in inputs)
-        children = tuple(item for item, _ in inputs)
-        backbone, parts = split(children)
-        if backbone is None:
-            acceptor = acceptor_at(level)
-            if acceptor is None:
-                wanted = selection[level - 1] if level <= len(selection) else None
-                missing = f"no {wanted} acceptor" if wanted else "no backbone"
-                return Issue(
-                    IssueKind.MISSING_BACKBONE,
-                    f"{label(product)} has {missing} on hand.",
-                    path,
-                )
-            return Assembly(level, product, children, acceptor), acceptor
-
-        if not parts:
-            return Issue(
-                IssueKind.MISSING_PART,
-                f"{label(product)} has a backbone and needs at least one part.",
-                path,
-            )
-        return Assembly(level, product, parts, backbone), None
-
-    @staticmethod
-    def missing(path: tuple[Feature, ...], ancestors: frozenset[ComponentKey]) -> Issue:
-        feature = path[-1]
-        target = feature.ref or feature.identity or "a component"
-        if feature.ref in ancestors:
-            return Issue(IssueKind.CYCLIC, f"Cyclic component {target}.", path)
-        return Issue(IssueKind.MISSING_COMPONENT, f"Missing component {target}.", path)
-
-    @staticmethod
-    def shortages(
-        uses: list[tuple[DesignComponent, tuple[Feature, ...]]],
-        identities: Mapping[DesignComponent, str],
-        amounts: Mapping[ComponentKey, int | None],
-    ) -> list[Issue]:
-        counts: Counter[ComponentKey] = Counter()
-        first_uses: dict[ComponentKey, tuple[DesignComponent, tuple[Feature, ...]]] = {}
-        for item, path in uses:
-            key = component_key(item, identities)
-            counts[key] += 1
-            first_uses.setdefault(key, (item, path))
-
-        issues: list[Issue] = []
-        for key, count in counts.items():
-            amount = amounts[key]
-            if amount is not None and count > amount:
-                item, path = first_uses[key]
-                issues.append(
-                    Issue(
-                        IssueKind.SHORT_STOCK,
-                        f"Inventory has {amount} of {label(item)} and this plan uses {count}.",
-                        path,
-                    )
-                )
+    found, unmatched = sites(surveyed.open, catalog, bench)
+    issues.extend(unmatched)
+    fixed = [Use(taken.item, taken.path) for taken in surveyed.taken]
+    fixed.extend(Use(acceptor, step.path) for step, acceptor in closing.items())
+    chosen, shortages = choose(found, bench, fixed, strict=strict)
+    issues.extend(shortages)
+    if issues:
         return issues
 
+    members = {
+        bench.key(site.requested): member
+        for site, member in zip(found, chosen, strict=True)
+    }
 
-def stock(
-    inventory: Inventory, identities: Mapping[DesignComponent, str]
-) -> dict[ComponentKey, int | None]:
-    totals: dict[ComponentKey, int | None] = {}
-    for holding in inventory.holdings:
-        key = component_key(holding.item, identities)
-        current = totals.get(key, 0)
-        if holding.amount is None or current is None:
-            totals[key] = None
+    def supplied(entry: Input) -> DesignComponent:
+        if isinstance(entry, Step):
+            return entry.product
+        if isinstance(entry, Taken):
+            return entry.item
+        return members[bench.key(entry.part)]
+
+    spans = spans_of(surveyed.steps, catalog)
+    if catalog.spans:
+        for step in surveyed.steps:
+            # A step that spans nothing because an input of it spans nothing
+            # is reporting that input's shortfall, not one of its own.
+            if id(step) not in spans and all(
+                id(item) in spans for item in step.parts if isinstance(item, Step)
+            ):
+                message = (
+                    f"{catalog.name} joins parts on {len(catalog.spans)} "
+                    f"positions, and {label(step.product)} needs more."
+                )
+                issues.append(Issue(IssueKind.NO_SPAN, message, step.path))
+        if issues:
+            return issues
+
+    assemblies: list[Assembly] = []
+    # Steps come lowest level first, so what a product releases is known by
+    # the time the assembly above it asks for it.
+    released: dict[int, str | None] = {}
+    for step in surveyed.steps:
+        parts = tuple(map(supplied, step.parts))
+        backbone = (
+            supplied(step.backbone) if step.backbone is not None else closing[step]
+        )
+        span = spans.get(id(step))
+        contents = (
+            contents_of(step, parts, backbone, span, catalog)
+            if span is not None
+            else ()
+        )
+        bases = (
+            tuple(bases_of(item, span, catalog, released) for item in contents)
+            if span is not None
+            else ()
+        )
+        released[id(step.product)] = released_by(contents, bases, catalog)
+        assemblies.append(
+            Assembly(step.level, step.product, parts, backbone, contents, bases)
+        )
+    return Realization(tuple(assemblies), tuple(map(_choice, found, chosen)))
+
+
+def spans_of(steps: Sequence[Step], kit: PartKit) -> dict[int, tuple[str, str]]:
+    """The pair of sites each step's product spans, by the step's identity.
+
+    A unit's position among everything that closes into one product decides
+    the sites it occupies, whether the units beside it are built here or taken
+    from the bench: a unit the bench already holds still occupies its place in
+    the order. A product closing several units together opens where its first
+    one opens and closes where its last one closes. A kit that names no spans
+    leaves every step out.
+    """
+    if not kit.spans:
+        return {}
+    position = {
+        id(part): index for step in steps for index, part in enumerate(step.parts)
+    }
+    found: dict[int, tuple[str, str]] = {}
+    for step in steps:
+        if step.level > 1:
+            # The units are its inputs, in order, each occupying one position.
+            last = len(step.parts) - 1
+            if last >= len(kit.spans):
+                continue
+            span = (kit.spans[0][0], kit.spans[last][1])
         else:
-            totals[key] = current + holding.amount
-    return totals
+            index = position.get(id(step), 0)
+            if index >= len(kit.spans):
+                continue
+            span = kit.spans[index]
+        found[id(step)] = span
+    return found
 
 
-def split(
-    children: tuple[DesignComponent, ...],
-) -> tuple[DesignComponent | None, tuple[DesignComponent, ...]]:
-    """Prefer a vector-role child, then the first plasmid child."""
-    backbone_at = None
-    for index, child in enumerate(children):
-        if is_vector(child):
-            backbone_at = index
-            break
-        if backbone_at is None and (
-            isinstance(child, Plasmid) or is_plasmid_role(child)
-        ):
-            backbone_at = index
-    if backbone_at is None:
-        return None, children
-    return children[backbone_at], children[:backbone_at] + children[backbone_at + 1 :]
+def contents_of(
+    step: Step,
+    parts: Sequence[DesignComponent],
+    backbone: DesignComponent,
+    span: tuple[str, str],
+    kit: PartKit,
+) -> tuple[DesignComponent, ...]:
+    """What the product holds in order, each part behind the site it joins on.
+
+    A part whose role the standard places joins on a named site, and one it
+    does not place carries its own sites already, which is the case for a
+    unit closed into a circuit. The backbone joins on the site the span
+    closes at.
+    """
+    held: list[DesignComponent] = []
+    for part in parts:
+        site = opening_site(part, span, kit)
+        if site is not None:
+            held.append(site)
+        held.append(part)
+    closing = kit.sites.get(span[1])
+    if closing is not None:
+        held.append(closing)
+    held.append(backbone)
+    return tuple(held)
 
 
-def label(component: DesignComponent) -> str:
-    return component.name or component.display_id or component.identity or "this part"
+def opening_site(
+    part: DesignComponent, span: tuple[str, str], kit: PartKit
+) -> DesignComponent | None:
+    """The site this part joins on, or none when the standard places no part
+    of its role: such a part carries its own sites already, which is the case
+    for a unit closed into a circuit."""
+    placed = [
+        kit.junctions[role]
+        for role in map(role_uri, part.roles)
+        if role in kit.junctions
+    ]
+    if not placed:
+        return None
+    # A role the standard places at the site its unit opens on is recorded
+    # as ``None``, which is why an unplaced role is an empty list and not one.
+    junction = placed[0]
+    return kit.sites.get(junction if junction is not None else span[0])
+
+
+def bases_of(
+    component: DesignComponent,
+    span: tuple[str, str],
+    kit: PartKit,
+    built: Mapping[int, str | None],
+) -> str | None:
+    """The bases this component contributes, as far as they are known.
+
+    A component carrying its own bases gives them. One built earlier in this
+    plan gives what that assembly releases. A unit the bench holds gives what
+    its design says it holds, each part behind the site it joins on, which is
+    known whenever the kit describes every part of it. Anything else is
+    unknown, and a product holding it reports no sequence rather than a
+    sequence missing the middle of itself.
+    """
+    if component.sequences:
+        return component.sequences[0].elements
+    if id(component) in built:
+        return built[id(component)]
+    if not component.features:
+        return None
+    elements: list[str] = []
+    for feature in component.features:
+        part = feature.part
+        if part is None:
+            return None
+        site = opening_site(part, span, kit)
+        if site is not None:
+            found = bases_of(site, span, kit, built)
+            if found is None:
+                return None
+            elements.append(found)
+        found = bases_of(part, span, kit, built)
+        if found is None:
+            return None
+        elements.append(found)
+    return "".join(elements)
+
+
+def released_by(
+    contents: Sequence[DesignComponent],
+    bases: Sequence[str | None],
+    kit: PartKit,
+) -> str | None:
+    """What a product contributes to the assembly above it.
+
+    The product is cut at the sites its span opens and closes on, so it gives
+    up everything it holds but the site it closes at and the backbone behind
+    it: that site opens the next piece round the circle.
+    """
+    if not kit.sites or len(contents) < 2:
+        return None
+    released = bases[:-2] if contents[-2] in kit.sites.values() else bases[:-1]
+    return None if any(item is None for item in released) else "".join(released)  # type: ignore[arg-type]
+
+
+def _choice(site: Site, member: DesignComponent) -> Choice:
+    return Choice(
+        requested=site.requested,
+        member=member,
+        alternatives=tuple(item for item in site.candidates if item is not member),
+        named=site.named,
+        uses=site.uses,
+    )
+
+
+def _wanted(selection: Sequence[str | None], level: int) -> str | None:
+    """The marker requested for this level, if any."""
+    return selection[level - 1] if level <= len(selection) else None
+
+
+class Acceptors:
+    """Choose one stocked acceptor per assembly level, and keep the choice.
+
+    A requested marker takes the first acceptor carrying it. Otherwise the level
+    takes the first marker no lower level has spent, so a product is plated
+    against a selection its own inputs do not survive. A kit that declares no
+    resistances keeps the positional acceptor.
+    """
+
+    def __init__(
+        self,
+        held: tuple[DesignComponent, ...],
+        resistances: Mapping[DesignComponent, str],
+        selection: Sequence[str | None],
+    ) -> None:
+        self._held = held
+        self._resistances = resistances
+        self._selection = selection
+        self._chosen: dict[int, DesignComponent | None] = {}
+
+    def __call__(self, level: int) -> DesignComponent | None:
+        if level not in self._chosen:
+            self._chosen[level] = self._pick(level)
+        return self._chosen[level]
+
+    def _pick(self, level: int) -> DesignComponent | None:
+        held, resistances = self._held, self._resistances
+        if not held:
+            return None
+        wanted = _wanted(self._selection, level)
+        if wanted is not None:
+            return next(
+                (item for item in held if resistances.get(item) == wanted), None
+            )
+        positional = held[min(level, len(held)) - 1]
+        if not resistances:
+            return positional
+        spent = {
+            marker
+            for lower in range(1, level)
+            if (item := self(lower)) is not None
+            and (marker := resistances.get(item)) is not None
+        }
+        return next(
+            (item for item in held if resistances.get(item) not in spent), positional
+        )

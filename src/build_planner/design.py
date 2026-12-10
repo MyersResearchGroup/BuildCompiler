@@ -7,21 +7,22 @@ preserve a URI from an SBOL document.
 
 from __future__ import annotations
 
-from collections.abc import Iterator
-from dataclasses import dataclass
-from enum import StrEnum
+from collections.abc import Iterator, Mapping
+from dataclasses import KW_ONLY, dataclass, replace
+from enum import Enum, StrEnum
 from graphlib import CycleError, TopologicalSorter
 from itertools import pairwise
-from types import EllipsisType
-from typing import TypeAlias, TypeGuard
+from typing import Literal, Self, TypeAlias, TypedDict, TypeGuard, Unpack
 
-_DNA = ("https://identifiers.org/SBO:0000251",)
-_VECTOR_ROLE = "https://identifiers.org/SO:0000755"
-_PLASMID_ROLES = frozenset(
-    {
-        "https://identifiers.org/SO:0000155",
-        "https://identifiers.org/SO:0000637",
-    }
+from .vocab import (
+    DNA,
+    PLASMID_ROLES,
+    SO_RECOGNITION_SITE,
+    SO_VECTOR,
+    Role,
+    accessions,
+    role_accession,
+    role_uri,
 )
 
 
@@ -30,36 +31,6 @@ class Order(StrEnum):
     UNSPECIFIED = "unspecified"
     CYCLIC = "cyclic"
     UNRESOLVED = "unresolved"
-
-
-class Role(StrEnum):
-    PROMOTER = "https://identifiers.org/SO:0000167"
-    RBS = "https://identifiers.org/SO:0000139"
-    CDS = "https://identifiers.org/SO:0000316"
-    TERMINATOR = "https://identifiers.org/SO:0000141"
-
-
-def role_uri(role: Role | str) -> str:
-    """Return the identifiers.org form of a Sequence Ontology role."""
-    accession = role_accession(str(role))
-    if accession.startswith("SO:"):
-        return f"https://identifiers.org/{accession}"
-    return accession
-
-
-def role_accession(role: str) -> str:
-    for scheme in ("http://", "https://"):
-        for namespace in (
-            "identifiers.org/so/",
-            "identifiers.org/",
-            "purl.obolibrary.org/obo/",
-        ):
-            prefix = scheme + namespace
-            if role.startswith(prefix):
-                accession = role.removeprefix(prefix).replace("SO_", "SO:")
-                if accession.startswith("SO:"):
-                    return accession
-    return role
 
 
 @dataclass(frozen=True, slots=True, eq=False)
@@ -81,7 +52,7 @@ class Annotation:
     locations: tuple[str, ...] = ()
 
 
-@dataclass(frozen=True, slots=True, eq=False, init=False)
+@dataclass(frozen=True, slots=True, eq=False)
 class Feature:
     """One position in a design.
 
@@ -89,50 +60,27 @@ class Feature:
     resolve. ``ref`` is that URI. ``identity`` is this feature's own SBOL URI.
     """
 
-    identity: str | None
-    locations: tuple[str, ...]
-    name: str | None
-    orientation: str | None
-    part: DesignComponent | None
-    ref: str | None
-    roles: tuple[str, ...]
-    source_locations: tuple[str, ...]
+    part: DesignComponent | None = None
+    _: KW_ONLY
+    identity: str | None = None
+    name: str | None = None
+    orientation: str | None = None
+    roles: tuple[str, ...] = ()
+    locations: tuple[str, ...] = ()
+    ref: str | None = None
+    source_locations: tuple[str, ...] = ()
 
-    def __init__(
-        self,
-        part: DesignComponent | None = None,
-        *,
-        component: DesignComponent | None = None,
-        identity: str | None = None,
-        name: str | None = None,
-        orientation: str | None = None,
-        roles: tuple[str, ...] = (),
-        locations: tuple[str, ...] = (),
-        ref: str | None = None,
-        source_locations: tuple[str, ...] = (),
-    ) -> None:
-        if part is not None and component is not None and part is not component:
-            raise ValueError("A feature must reference a single component")
-        chosen = part if part is not None else component
-        if (
-            ref is not None
-            and chosen is not None
-            and chosen.identity is not None
-            and ref != chosen.identity
-        ):
-            raise ValueError(f"Feature reference {ref} differs from {chosen.identity}")
-        object.__setattr__(self, "part", chosen)
-        object.__setattr__(self, "identity", identity)
-        object.__setattr__(self, "name", name)
-        object.__setattr__(self, "orientation", orientation)
-        object.__setattr__(self, "roles", tuple(roles))
-        object.__setattr__(self, "locations", tuple(locations))
-        object.__setattr__(self, "ref", ref)
-        object.__setattr__(self, "source_locations", tuple(source_locations))
+    def __post_init__(self) -> None:
+        placed = self.part.identity if self.part is not None else None
+        if self.ref is not None and placed is not None and self.ref != placed:
+            raise ValueError(f"Feature reference {self.ref} differs from {placed}")
 
     @property
-    def component(self) -> DesignComponent | None:
-        return self.part
+    def target(self) -> str | None:
+        """The URI of the definition this feature places, when one is known."""
+        if self.ref is not None:
+            return self.ref
+        return self.part.identity if self.part is not None else None
 
 
 def _sequences(sequence: str | Sequence | None) -> tuple[Sequence, ...]:
@@ -149,14 +97,24 @@ def _sequences(sequence: str | Sequence | None) -> tuple[Sequence, ...]:
 
 def _as_role(role: str) -> Role | str:
     uri = role_uri(role)
-    for item in Role:
-        if item.value == uri:
-            return item
-    return uri
+    try:
+        return Role(uri)
+    except ValueError:
+        return uri
 
 
 Endpoint: TypeAlias = Feature | Annotation | str | None
 Precedence: TypeAlias = tuple[tuple[Endpoint, Endpoint], ...]
+
+
+class Chain(Enum):
+    """The default precedence: each feature before the next, as given."""
+
+    FEATURES = "features"
+
+
+CHAIN = Chain.FEATURES
+PrecedenceInput: TypeAlias = Precedence | Literal[Chain.FEATURES] | None
 
 
 def order_features(
@@ -169,9 +127,7 @@ def order_features(
         status = Order.SPECIFIED if len(features) < 2 else Order.UNSPECIFIED
         return status, features
     members = set(features)
-    graph: TopologicalSorter[Feature] = TopologicalSorter(
-        {feature: () for feature in features}
-    )
+    graph: TopologicalSorter[Feature] = TopologicalSorter(dict.fromkeys(features, ()))
     for before, after in precedence:
         if isinstance(before, Annotation) or isinstance(after, Annotation):
             continue
@@ -199,21 +155,34 @@ def order_features(
     return Order.SPECIFIED, tuple(ordered)
 
 
-def resolve_endpoint(
-    endpoint: Endpoint, features: dict[str, Feature | Annotation]
-) -> Endpoint:
-    return features.get(endpoint, endpoint) if isinstance(endpoint, str) else endpoint
-
-
 def endpoint_uri(endpoint: Endpoint) -> str | None:
     return (
         endpoint.identity if isinstance(endpoint, (Feature, Annotation)) else endpoint
     )
 
 
+class ComponentFields(TypedDict, total=False):
+    """The keywords every component accepts beside its name and features."""
+
+    types: tuple[str, ...]
+    roles: tuple[str, ...]
+    annotations: tuple[Annotation, ...]
+    sequences: tuple[Sequence, ...]
+    identity: str | None
+    display_id: str | None
+    precedence: PrecedenceInput
+
+
 @dataclass(frozen=True, slots=True, eq=False, init=False)
 class Component:
-    """Common definition data and the precedence declared for its placements."""
+    """Common definition data and the precedence declared for its placements.
+
+    ``precedence`` lists the recorded "before, after" edges between features,
+    each end a feature, an annotation, or the URI of one. It defaults to each
+    feature before the next as given; ``None`` records no order at all. The
+    features are stored in the order the edges determine, when they determine
+    one.
+    """
 
     name: str | None
     types: tuple[str, ...]
@@ -228,6 +197,7 @@ class Component:
     def __init__(
         self,
         name: str | None = None,
+        *,
         types: tuple[str, ...] = (),
         roles: tuple[str, ...] = (),
         features: tuple[Feature, ...] = (),
@@ -235,30 +205,17 @@ class Component:
         sequences: tuple[Sequence, ...] = (),
         identity: str | None = None,
         display_id: str | None = None,
-        order: Order = Order.SPECIFIED,
-        precedes: tuple[tuple[str | None, str | None], ...] = (),
-        constraints: tuple[tuple[Feature, Feature], ...] | None = None,
-        *,
-        precedence: Precedence | None | EllipsisType = ...,
+        precedence: PrecedenceInput = CHAIN,
     ) -> None:
-        if precedence is ...:
-            edges: Precedence | None = None
-            if precedes:
-                edges = precedes
-            elif constraints is not None:
-                edges = constraints
-            elif order is Order.SPECIFIED:
-                edges = tuple(pairwise(features))
-        else:
-            edges = precedence
+        edges = tuple(pairwise(features)) if precedence is CHAIN else precedence
         if edges is not None:
-            by_uri: dict[str, Feature | Annotation] = {
-                feature.identity: feature
-                for feature in (*features, *annotations)
-                if feature.identity is not None
+            by_uri = {
+                item.identity: item
+                for item in (*features, *annotations)
+                if item.identity is not None
             }
             edges = tuple(
-                (resolve_endpoint(before, by_uri), resolve_endpoint(after, by_uri))
+                (_endpoint(before, by_uri), _endpoint(after, by_uri))
                 for before, after in edges
             )
         _, ordered = order_features(features, edges)
@@ -297,6 +254,39 @@ class Component:
             and after in members
         )
 
+    @property
+    def parts(self) -> tuple[Part, ...]:
+        """The parts this component places directly, in feature order."""
+        return tuple(
+            feature.part for feature in self.features if isinstance(feature.part, Part)
+        )
+
+    def with_features(self, replaced: Mapping[Feature, Feature]) -> Self:
+        """A copy with these features swapped in, precedence edges included."""
+        if not replaced:
+            return self
+
+        def swap(endpoint: Endpoint) -> Endpoint:
+            if isinstance(endpoint, Feature):
+                return replaced.get(endpoint, endpoint)
+            return endpoint
+
+        return replace(
+            self,
+            features=tuple(replaced.get(item, item) for item in self.features),
+            precedence=None
+            if self.precedence is None
+            else tuple(
+                (swap(before), swap(after)) for before, after in self.precedence
+            ),
+        )
+
+
+def _endpoint(
+    endpoint: Endpoint, features: Mapping[str, Feature | Annotation]
+) -> Endpoint:
+    return features.get(endpoint, endpoint) if isinstance(endpoint, str) else endpoint
+
 
 @dataclass(frozen=True, slots=True, eq=False, init=False)
 class Part(Component):
@@ -306,41 +296,19 @@ class Part(Component):
         self,
         name: str | None = None,
         role: Role | str | None = None,
-        sequences: tuple[Sequence, ...] = (),
-        identity: str | None = None,
-        display_id: str | None = None,
-        types: tuple[str, ...] = (),
-        roles: tuple[str, ...] = (),
-        features: tuple[Feature, ...] = (),
-        annotations: tuple[Annotation, ...] = (),
-        order: Order = Order.SPECIFIED,
-        precedes: tuple[tuple[str | None, str | None], ...] = (),
-        constraints: tuple[tuple[Feature, Feature], ...] | None = None,
         *,
-        precedence: Precedence | None | EllipsisType = ...,
+        features: tuple[Feature, ...] = (),
+        **fields: Unpack[ComponentFields],
     ) -> None:
+        roles = fields.get("roles", ())
         if role is not None:
             uri = role_uri(role)
             if roles and uri not in map(role_uri, roles):
                 raise ValueError("role must agree with roles")
-            roles = roles or (uri,)
-        if (role is not None or len(roles) == 1) and not types:
-            types = _DNA
-        Component.__init__(
-            self,
-            name,
-            types,
-            roles,
-            features,
-            annotations,
-            sequences,
-            identity,
-            display_id,
-            order,
-            precedes,
-            constraints,
-            precedence=precedence,
-        )
+            fields["roles"] = roles = roles or (uri,)
+        if (role is not None or len(roles) == 1) and not fields.get("types"):
+            fields["types"] = DNA
+        Component.__init__(self, name, features=features, **fields)
 
     @property
     def role(self) -> Role | str | None:
@@ -372,17 +340,28 @@ class Definition(Component):
     """A general component definition."""
 
 
-def _place(value: DesignComponent | Feature) -> Feature:
-    if isinstance(value, Feature):
-        return value
-    return Feature(part=value)
+def _placed(
+    items: tuple[Component | Feature, ...],
+    features: tuple[Feature, ...] | None,
+    kind: type[Component],
+) -> tuple[Feature, ...]:
+    """Place positional children, or take ``features=`` when given instead."""
+    if features is not None:
+        if items:
+            raise TypeError("Pass children positionally or features=, not both")
+        return features
+    placed: list[Feature] = []
+    for item in items:
+        feature = item if isinstance(item, Feature) else Feature(item)
+        if feature.part is not None and not isinstance(feature.part, kind):
+            raise TypeError(f"Expected a {kind.__name__}, not {feature.part!r}")
+        placed.append(feature)
+    return tuple(placed)
 
 
 def _by_role(parts: tuple[Part, ...], role: Role) -> Part | None:
     found = [part for part in parts if has_role(part, role)]
-    if len(found) == 1:
-        return found[0]
-    return None
+    return found[0] if len(found) == 1 else None
 
 
 @dataclass(frozen=True, slots=True, eq=False, init=False)
@@ -394,37 +373,10 @@ class TranscriptionUnit(Component):
         name: str | None = None,
         *parts: Part | Feature,
         features: tuple[Feature, ...] | None = None,
-        annotations: tuple[Annotation, ...] = (),
-        sequences: tuple[Sequence, ...] = (),
-        types: tuple[str, ...] = (),
-        roles: tuple[str, ...] = (),
-        identity: str | None = None,
-        display_id: str | None = None,
-        order: Order = Order.SPECIFIED,
-        precedes: tuple[tuple[str | None, str | None], ...] = (),
-        constraints: tuple[tuple[Feature, Feature], ...] | None = None,
-        precedence: Precedence | None | EllipsisType = ...,
+        **fields: Unpack[ComponentFields],
     ) -> None:
-        if features is not None and parts:
-            raise TypeError("Pass parts positionally or features=, not both")
-        placed = (
-            features if features is not None else tuple(_place(part) for part in parts)
-        )
-        Component.__init__(
-            self,
-            name,
-            types,
-            roles,
-            placed,
-            annotations,
-            sequences,
-            identity,
-            display_id,
-            order,
-            precedes,
-            constraints,
-            precedence=precedence,
-        )
+        placed = _placed(parts, features, Component)
+        Component.__init__(self, name, features=placed, **fields)
 
     def __iter__(self) -> Iterator[Part]:
         return iter(self.parts)
@@ -434,12 +386,6 @@ class TranscriptionUnit(Component):
 
     def __getitem__(self, index: int) -> Part:
         return self.parts[index]
-
-    @property
-    def parts(self) -> tuple[Part, ...]:
-        return tuple(
-            feature.part for feature in self.features if isinstance(feature.part, Part)
-        )
 
     @property
     def promoter(self) -> Part | None:
@@ -467,46 +413,10 @@ class Circuit(Component):
         name: str | None = None,
         *units: TranscriptionUnit | Feature,
         features: tuple[Feature, ...] | None = None,
-        annotations: tuple[Annotation, ...] = (),
-        sequences: tuple[Sequence, ...] = (),
-        types: tuple[str, ...] = (),
-        roles: tuple[str, ...] = (),
-        identity: str | None = None,
-        display_id: str | None = None,
-        order: Order = Order.SPECIFIED,
-        precedes: tuple[tuple[str | None, str | None], ...] = (),
-        constraints: tuple[tuple[Feature, Feature], ...] | None = None,
-        precedence: Precedence | None | EllipsisType = ...,
+        **fields: Unpack[ComponentFields],
     ) -> None:
-        if features is not None and units:
-            raise TypeError("Pass units positionally or features=, not both")
-        placed_list: list[Feature] = []
-        if features is None:
-            for unit in units:
-                if isinstance(unit, Feature):
-                    if unit.part is not None and not isinstance(
-                        unit.part, TranscriptionUnit
-                    ):
-                        raise TypeError("A circuit contains transcription units")
-                    placed_list.append(unit)
-                else:
-                    placed_list.append(Feature(part=unit))
-        placed = features if features is not None else tuple(placed_list)
-        Component.__init__(
-            self,
-            name,
-            types,
-            roles,
-            placed,
-            annotations,
-            sequences,
-            identity,
-            display_id,
-            order,
-            precedes,
-            constraints,
-            precedence=precedence,
-        )
+        placed = _placed(units, features, TranscriptionUnit)
+        Component.__init__(self, name, features=placed, **fields)
 
     def __iter__(self) -> Iterator[TranscriptionUnit]:
         return iter(self.transcription_units)
@@ -528,65 +438,65 @@ class Circuit(Component):
 
 @dataclass(frozen=True, slots=True, eq=False, init=False)
 class Plasmid(Component):
-    @property
-    def parts(self) -> tuple[Part, ...]:
-        return tuple(
-            feature.part for feature in self.features if isinstance(feature.part, Part)
-        )
+    """A circular DNA molecule: an acceptor, or what an assembly builds."""
 
 
-DesignComponent: TypeAlias = Part | Definition | Plasmid | TranscriptionUnit | Circuit
+DesignComponent: TypeAlias = Component
 
 
 def is_component(value: object) -> TypeGuard[DesignComponent]:
-    return isinstance(value, (Part, Definition, Plasmid, TranscriptionUnit, Circuit))
+    return isinstance(value, Component)
 
 
-def features_of(node: object) -> tuple[Feature, ...]:
-    return node.features if is_component(node) else ()
+def iter_components(
+    root: DesignComponent, *, leaves: bool = False
+) -> Iterator[DesignComponent]:
+    """Yield the components under ``root`` in preorder, each object once.
+
+    With ``leaves``, yield only the components that place nothing, once for
+    every placement, which is how a design spends its parts.
+    """
+    pending = [root]
+    seen: set[DesignComponent] = set()
+    while pending:
+        node = pending.pop()
+        children = [
+            feature.part for feature in node.features if feature.part is not None
+        ]
+        if leaves:
+            if not children:
+                yield node
+        elif node in seen:
+            continue
+        else:
+            seen.add(node)
+            yield node
+        pending.extend(reversed(children))
 
 
-def roles_of(node: object) -> tuple[str, ...]:
-    if is_component(node) or isinstance(node, (Feature, Annotation)):
-        return tuple(map(role_uri, node.roles))
-    return ()
+Roled: TypeAlias = Component | Feature | Annotation
 
 
-def has_role(node: object, role: Role | str) -> bool:
-    accession = role_accession(role_uri(role))
-    return any(role_accession(item) == accession for item in roles_of(node))
+def has_role(node: Roled, role: Role | str) -> bool:
+    return role_accession(role) in accessions(node.roles)
 
 
-def is_plasmid_role(node: object) -> bool:
-    accessions = {role_accession(role) for role in roles_of(node)}
-    return bool(accessions & {role_accession(role) for role in _PLASMID_ROLES})
+def is_plasmid_role(node: Roled) -> bool:
+    return not PLASMID_ROLES.isdisjoint(accessions(node.roles))
 
 
-def is_vector(node: object) -> bool:
-    return has_role(node, _VECTOR_ROLE)
+def is_vector(node: Roled) -> bool:
+    return has_role(node, SO_VECTOR)
 
 
-def features_with_role(node: object, role: str) -> tuple[Feature, ...]:
-    accession = role_accession(role)
-    return tuple(
-        feature
-        for feature in features_of(node)
-        if any(role_accession(item) == accession for item in feature.roles)
-    )
+def features_with_role(node: DesignComponent, role: str) -> tuple[Feature, ...]:
+    return tuple(feature for feature in node.features if has_role(feature, role))
 
 
-def annotations_of(node: object) -> tuple[Annotation, ...]:
-    return node.annotations if is_component(node) else ()
-
-
-def recognition_sites(node: object) -> tuple[Feature | Annotation, ...]:
+def recognition_sites(node: DesignComponent) -> tuple[Feature | Annotation, ...]:
     """Features and annotations whose roles include a recognition site."""
-    accession = role_accession("SO:0001687")
-    sites: list[Feature | Annotation] = []
-    for feature in features_of(node):
-        if any(role_accession(item) == accession for item in feature.roles):
-            sites.append(feature)
-    for note in annotations_of(node):
-        if any(role_accession(item) == accession for item in note.roles):
-            sites.append(note)
-    return tuple(sites)
+    return tuple(
+        item
+        for item in (*node.features, *node.annotations)
+        if has_role(item, SO_RECOGNITION_SITE)
+    )

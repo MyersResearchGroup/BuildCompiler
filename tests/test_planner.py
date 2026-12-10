@@ -1,7 +1,7 @@
 import pytest
 import sbol3
 
-from build_planner import sbol
+from build_planner import IssueKind, sbol
 from build_planner.catalog import PartKit
 from build_planner.design import (
     Circuit,
@@ -13,7 +13,7 @@ from build_planner.design import (
 )
 from build_planner.inventory import CompetentCells, Holding, Inventory
 from build_planner.kits import basic, moclo
-from build_planner.planner import BuildPlanner, IssueKind, Plan, PlanError
+from build_planner.planner import BuildPlanner, Plan, PlanError
 
 
 def _unit(*parts: Part, name: str = "Unit") -> TranscriptionUnit:
@@ -28,9 +28,9 @@ def test_plan_reuses_an_objective_record_loaded_from_sbol():
     document.add([root, record, stock])
     inventory = sbol.Reader(document).read_inventory(stock.identity)
     objective = sbol.Reader(document).read_design(root.identity)
-    result = BuildPlanner().plan(objective, inventory)
+    result = BuildPlanner().plan(objective, inventory=inventory)
 
-    assert result.objective is objective
+    assert result.objectives == (objective,)
     assert result.catalog is None
     assert result.assemblies == ()
     assert inventory.holdings[0].item is not objective
@@ -41,7 +41,7 @@ def test_plan_reuses_an_objective_record_loaded_from_sbol():
 def test_concrete_part_matches_stock_by_full_uri():
     uri = "https://example.org/required/Part"
     requested = Part(name="Part", identity=uri)
-    member = Part(name="Part")
+    member = Part(name="Part", identity=uri)
     decoy = Part(name="Part", identity="https://example.org/other/Part")
     vector = Plasmid(name="Vector")
     objective = _unit(requested)
@@ -49,17 +49,16 @@ def test_concrete_part_matches_stock_by_full_uri():
         name="Catalog",
         components=(decoy, member, vector),
         acceptors=(vector,),
-        identities={member: uri},
     )
     planner = BuildPlanner(kit)
 
-    (entry,) = planner.plan(objective, Inventory.entire(kit)).assemblies
+    (entry,) = planner.plan(objective, inventory=Inventory.entire(kit)).assemblies
     assert entry.parts == (requested,)
     with pytest.raises(PlanError) as missing:
-        planner.plan(objective, Inventory(Holding(decoy), Holding(vector)))
+        planner.plan(objective, inventory=Inventory(Holding(decoy), Holding(vector)))
     assert [issue.kind for issue in missing.value.issues] == [IssueKind.MISSING_PART]
     with pytest.raises(PlanError) as depleted:
-        planner.plan(objective, Inventory.entire(kit, Holding(requested, 0)))
+        planner.plan(objective, inventory=Inventory.entire(kit, Holding(requested, 0)))
     assert [issue.kind for issue in depleted.value.issues] == [IssueKind.SHORT_STOCK]
 
 
@@ -74,7 +73,7 @@ def test_a_named_catalog_leaf_cannot_replace_a_composite(counted: bool):
     )
     overrides = (Holding(unit, 0),) if counted else ()
     bench = Inventory.entire(kit, *overrides)
-    plan = BuildPlanner(kit).plan(Circuit("Design", unit), bench)
+    plan = BuildPlanner(kit).plan(Circuit("Design", unit), inventory=bench)
 
     first, second = plan.assemblies
     assert first.product is unit
@@ -91,7 +90,7 @@ def test_unresolved_plan_reports_each_path_to_a_missing_child():
     objective = Circuit("Design", left, right)
 
     with pytest.raises(PlanError) as caught:
-        BuildPlanner().plan(objective, Inventory(Holding(known_part)))
+        BuildPlanner().plan(objective, inventory=Inventory(Holding(known_part)))
 
     assert [(issue.kind, issue.path) for issue in caught.value.issues] == [
         (IssueKind.MISSING_COMPONENT, (left, missing)),
@@ -111,7 +110,7 @@ def test_plan_assembles_nested_products_from_kit_parts():
         components=(promoter, coding, level1, level2),
         acceptors=(level1, level2),
     )
-    result = BuildPlanner(kit).plan(objective, Inventory.entire(kit))
+    result = BuildPlanner(kit).plan(objective, inventory=Inventory.entire(kit))
 
     assert [item.level for item in result.assemblies] == [1, 2]
     unit_plan, circuit_plan = result.assemblies
@@ -137,7 +136,7 @@ def test_plan_uses_a_vector_child_as_the_backbone():
         acceptors=(decoy,),
     )
 
-    result = BuildPlanner(kit).plan(objective, Inventory.entire(kit))
+    result = BuildPlanner(kit).plan(objective, inventory=Inventory.entire(kit))
 
     (entry,) = result.assemblies
     assert entry.level == 1
@@ -152,9 +151,9 @@ def test_plan_reuses_a_recorded_intermediate_and_a_shared_unit():
     vector = Plasmid(name="Vector")
     kit = PartKit(name="Catalog", components=(promoter, vector), acceptors=(vector,))
     recorded = BuildPlanner(kit).plan(
-        objective, Inventory.entire(kit, Holding(unit, 2))
+        objective, inventory=Inventory.entire(kit, Holding(unit, 2))
     )
-    shared = BuildPlanner(kit).plan(objective, Inventory.entire(kit))
+    shared = BuildPlanner(kit).plan(objective, inventory=Inventory.entire(kit))
 
     (entry,) = recorded.assemblies
     assert entry.level == 1
@@ -171,9 +170,11 @@ def test_plan_reports_a_missing_part_or_backbone():
     missing_part = PartKit(name="Catalog", components=(vector,), acceptors=(vector,))
     missing_backbone = PartKit(name="Catalog", components=(promoter,))
     with pytest.raises(PlanError) as missing:
-        BuildPlanner(missing_part).plan(unit, Inventory.entire(missing_part))
+        BuildPlanner(missing_part).plan(unit, inventory=Inventory.entire(missing_part))
     with pytest.raises(PlanError) as backbone:
-        BuildPlanner(missing_backbone).plan(unit, Inventory.entire(missing_backbone))
+        BuildPlanner(missing_backbone).plan(
+            unit, inventory=Inventory.entire(missing_backbone)
+        )
 
     assert missing.value.issues[0].kind is IssueKind.MISSING_PART
     assert backbone.value.issues[0].kind is IssueKind.MISSING_BACKBONE
@@ -189,16 +190,16 @@ def test_plan_builds_a_cidar_circuit_and_leaves_basic_unresolved():
     objective = Circuit("Objective", unit)
     with pytest.raises(PlanError) as basic_error:
         BuildPlanner(basic.BASIC_SEVA).plan(
-            objective, Inventory.entire(basic.BASIC_SEVA)
+            objective, inventory=Inventory.entire(basic.BASIC_SEVA)
         )
     cidar_result = BuildPlanner(moclo.CIDAR_MOCLO).plan(
-        objective, Inventory.entire(moclo.CIDAR_MOCLO)
+        objective, inventory=Inventory.entire(moclo.CIDAR_MOCLO)
     )
     either = BuildPlanner(basic.BASIC_SEVA, moclo.CIDAR_MOCLO).plan(
-        objective, Inventory.entire(moclo.CIDAR_MOCLO)
+        objective, inventory=Inventory.entire(moclo.CIDAR_MOCLO)
     )
     with pytest.raises(PlanError) as empty:
-        BuildPlanner().plan(objective, Inventory())
+        BuildPlanner().plan(objective, inventory=Inventory())
 
     assert any(
         issue.kind is IssueKind.MISSING_PART for issue in basic_error.value.issues
@@ -231,10 +232,10 @@ def test_plan_builds_the_same_circuit_on_basic_and_moclo():
     )
     objective = Circuit("Objective", unit)
     basic_plan = BuildPlanner(basic.BASIC).plan(
-        objective, Inventory.entire(basic.BASIC)
+        objective, inventory=Inventory.entire(basic.BASIC)
     )
     moclo_plan = BuildPlanner(moclo.CIDAR_MOCLO).plan(
-        objective, Inventory.entire(moclo.CIDAR_MOCLO)
+        objective, inventory=Inventory.entire(moclo.CIDAR_MOCLO)
     )
 
     assert basic_plan.catalog is basic.BASIC
@@ -282,12 +283,12 @@ def test_plan_limits_each_placement_to_the_stock_on_hand():
 
     with pytest.raises(PlanError) as short:
         BuildPlanner(kit).plan(
-            circuit, Inventory.entire(kit, Holding(moclo.parts.B0015, 1))
+            circuit, inventory=Inventory.entire(kit, Holding(moclo.parts.B0015, 1))
         )
     covered = BuildPlanner(kit).plan(
-        circuit, Inventory.entire(kit, Holding(moclo.parts.B0015, 2))
+        circuit, inventory=Inventory.entire(kit, Holding(moclo.parts.B0015, 2))
     )
-    uncounted = BuildPlanner(kit).plan(circuit, Inventory.entire(kit))
+    uncounted = BuildPlanner(kit).plan(circuit, inventory=Inventory.entire(kit))
 
     assert any(
         issue.kind is IssueKind.SHORT_STOCK and "B0015" in issue.message
@@ -307,8 +308,8 @@ def test_competent_cells_do_not_change_the_assembly_plan():
             CompetentCells(basic.BASIC_SEVA_15a_10, strain="NEB Stable", amount=10),
         ),
     )
-    plain = BuildPlanner(kit).plan(unit, bench)
-    cells = BuildPlanner(kit).plan(unit, with_cells)
+    plain = BuildPlanner(kit).plan(unit, inventory=bench)
+    cells = BuildPlanner(kit).plan(unit, inventory=with_cells)
 
     assert with_cells.cells[0].strain == "NEB Stable"
     assert [(item.level, item.parts, item.backbone) for item in plain.assemblies] == [
@@ -334,7 +335,7 @@ def test_a_holding_of_a_unit_suppresses_that_assembly():
     )
     circuit = Circuit("Objective", gfp, rfp)
     plan = BuildPlanner(moclo.CIDAR_MOCLO).plan(
-        circuit, Inventory.entire(moclo.CIDAR_MOCLO, Holding(gfp, 1))
+        circuit, inventory=Inventory.entire(moclo.CIDAR_MOCLO, Holding(gfp, 1))
     )
 
     assert [item.product.name for item in plan.assemblies] == ["RFP", "Objective"]
@@ -362,7 +363,7 @@ def _markers(plan: Plan) -> list[str | None]:
 def test_consecutive_levels_select_on_different_antibiotics():
     objective = _reporter_circuit()
     for kit in (basic.BASIC, moclo.CIDAR_MOCLO):
-        plan = BuildPlanner(kit).plan(objective, Inventory.entire(kit))
+        plan = BuildPlanner(kit).plan(objective, inventory=Inventory.entire(kit))
         markers = _markers(plan)
 
         assert markers == ["ampicillin", "kanamycin"]
@@ -372,7 +373,9 @@ def test_consecutive_levels_select_on_different_antibiotics():
 def test_a_requested_marker_chooses_the_acceptor():
     objective = _reporter_circuit()
     plan = BuildPlanner(basic.BASIC).plan(
-        objective, Inventory.entire(basic.BASIC), ("kanamycin", "gentamicin")
+        objective,
+        inventory=Inventory.entire(basic.BASIC),
+        selection=("kanamycin", "gentamicin"),
     )
 
     assert _markers(plan) == ["kanamycin", "gentamicin"]
@@ -390,7 +393,9 @@ def test_an_unstocked_marker_reports_what_was_wanted():
         *(holding for holding in inventory.holdings if holding.item not in kanamycin)
     )
     with pytest.raises(PlanError) as error:
-        BuildPlanner(basic.BASIC).plan(objective, without, ("kanamycin", None))
+        BuildPlanner(basic.BASIC).plan(
+            objective, inventory=without, selection=("kanamycin", None)
+        )
 
     issue = error.value.issues[0]
     assert issue.kind is IssueKind.MISSING_BACKBONE
@@ -406,6 +411,114 @@ def test_a_kit_without_resistances_keeps_the_positional_acceptor():
         components=(promoter, first, second),
         acceptors=(first, second),
     )
-    plan = BuildPlanner(kit).plan(unit, Inventory.entire(kit))
+    plan = BuildPlanner(kit).plan(unit, inventory=Inventory.entire(kit))
 
     assert plan.assemblies[0].backbone is first
+
+
+def test_plan_realizes_an_abstract_design_without_a_separate_call():
+    """An abstract design is planned by plan() alone.
+
+    Naming the part and its role is how a canvas describes a design, so the
+    planner asks the catalog which member supplies it rather than requiring
+    the caller to realize the design first.
+    """
+    objective = _unit(
+        Part.promoter("pTet"),
+        Part.rbs("RBS"),
+        Part.cds("LacI_CDS"),
+        Part.terminator("Ter"),
+        name="pTet_TU",
+    )
+    bench = Inventory(
+        Holding(moclo.parts.R0040_pTet, 4),
+        Holding(moclo.parts.B0034, 4),
+        Holding(moclo.parts.C0012m_lacI, 4),
+        Holding(moclo.parts.B0015, 4),
+        Holding(moclo.parts.dva_backbone_core, 4),
+    )
+    plan = BuildPlanner(moclo.CIDAR_MOCLO).plan(objective, inventory=bench)
+
+    assert plan.objectives == (objective,)
+    assert {choice.requested.name: choice.member.name for choice in plan.choices} == {
+        "pTet": "R0040_pTet",
+        "RBS": "B0034",
+        "LacI_CDS": "C0012m_lacI",
+        "Ter": "B0015",
+    }
+    (entry,) = plan.assemblies
+    assert [part.name for part in entry.parts] == [
+        "R0040_pTet",
+        "B0034",
+        "C0012m_lacI",
+        "B0015",
+    ]
+
+
+def test_plan_reports_a_bench_too_thin_for_two_abstract_designs():
+    """One bench is spent once across the whole design."""
+    objective = Circuit(
+        "Toggle",
+        _unit(Part.promoter("pTet"), Part.rbs("RBS"), name="first"),
+        _unit(Part.promoter("pLac"), Part.rbs("RBS"), name="second"),
+    )
+    bench = Inventory(
+        Holding(moclo.parts.R0040_pTet, 4),
+        Holding(moclo.parts.R0010_pLacI, 4),
+        Holding(moclo.parts.B0034, 1),
+        Holding(moclo.parts.dva_backbone_core, 4),
+    )
+    with pytest.raises(PlanError) as thin:
+        BuildPlanner(moclo.CIDAR_MOCLO).plan(objective, inventory=bench)
+
+    assert [issue.kind for issue in thin.value.issues] == [IssueKind.SHORT_STOCK]
+    assert "uses 2 of RBS" in thin.value.issues[0].message
+
+
+def test_plan_does_not_substitute_a_part_the_catalog_defines():
+    """A design naming a member by URI is asking for that member."""
+    uri = "https://example.org/required/Part"
+    requested = Part(name="Part", identity=uri)
+    member = Part(name="Part", identity=uri)
+    twin = Part(name="Part", identity="https://example.org/other/Part")
+    vector = Plasmid(name="Vector")
+    kit = PartKit(
+        name="Catalog",
+        components=(twin, member, vector),
+        acceptors=(vector,),
+        display_names={twin: ("Part",), member: ("Part",)},
+    )
+    planner = BuildPlanner(kit)
+
+    with pytest.raises(PlanError) as missing:
+        planner.plan(
+            _unit(requested), inventory=Inventory(Holding(twin), Holding(vector))
+        )
+    assert [issue.kind for issue in missing.value.issues] == [IssueKind.MISSING_PART]
+
+
+def test_a_circuit_beyond_the_standard_s_positions_is_refused() -> None:
+    """CIDAR MoClo joins four units, and a fifth has no sites to occupy.
+
+    The kit supplies promoters opening at A, E, F and G and terminators
+    closing at E, F, G and H, so a fifth unit has no span. Reporting that
+    beats building a sequence whose junctions are guessed.
+    """
+    parts = moclo.parts
+    unit = _unit(parts.R0040_pTet, parts.B0034, parts.E0040m_gfp, parts.B0015)
+    bench = Inventory(
+        Holding(parts.R0040_pTet, 20),
+        Holding(parts.B0034, 20),
+        Holding(parts.E0040m_gfp, 20),
+        Holding(parts.B0015, 20),
+        Holding(parts.dva_backbone_core, 20),
+        Holding(parts.dvk_backbone_core, 20),
+    )
+    planner = BuildPlanner(moclo.CIDAR_MOCLO)
+    four = Circuit("Four", *(_unit(*unit.parts, name=f"U{n}") for n in range(4)))
+    assert len(planner.plan(four, inventory=bench).assemblies) == 5
+
+    five = Circuit("Five", *(_unit(*unit.parts, name=f"U{n}") for n in range(5)))
+    with pytest.raises(PlanError) as refused:
+        planner.plan(five, inventory=bench)
+    assert [issue.kind for issue in refused.value.issues] == [IssueKind.NO_SPAN]

@@ -7,17 +7,19 @@ from .design import (
     Feature,
     Part,
     Plasmid,
-    Role,
     Sequence,
     TranscriptionUnit,
 )
 from .inventory import CompetentCells, Holding, Inventory
-from .planner import Assembly, BuildPlanner, Issue, IssueKind, Plan, PlanError
+from .issues import Issue, IssueKind
+from .planner import Assembly, BuildPlanner, Choice, Plan, PlanError
+from .vocab import Role
 
 __all__ = [
     "Assembly",
     "BuildPlanner",
     "Catalog",
+    "Choice",
     "Circuit",
     "CompetentCells",
     "Definition",

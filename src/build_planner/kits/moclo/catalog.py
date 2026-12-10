@@ -3,8 +3,9 @@
 from collections.abc import Mapping
 from typing import Final
 
-from ...catalog import Catalog, PartKit, component_identities
+from ...catalog import Catalog, PartKit
 from ...design import DesignComponent, is_component
+from ...vocab import Role
 from . import parts, plasmids
 from .sbol import SBOL_BINDINGS
 
@@ -24,8 +25,8 @@ PARTS_CATALOG: Final = Catalog(
         parts.BCD2,
         parts.BCD8,
         parts.C0012m_LacI,
-        parts.C0012m_laclI,
-        parts.C0012m_laclI_C0012m_LacI,
+        parts.C0012m_lacI,
+        parts.C0012m_lacI_C0012m_LacI,
         parts.C0040_tetR,
         parts.C0040_TetR,
         parts.C0040_tetR_C0040_TetR,
@@ -159,6 +160,55 @@ _RESISTANCES: Final[Mapping[DesignComponent, str]] = {
     parts.dvk_backbone_core: "kanamycin",
 }
 
+# The names a design calls these parts by: the registry accession and the
+# promoter or protein each one carries. A role word is not a display name,
+# because it names no single part: the five RBSs in this kit would all answer
+# to "RBS", so a design that says only "RBS" resolves through its role.
+_DISPLAY_NAMES: Final[Mapping[DesignComponent, tuple[str, ...]]] = {
+    # The kit's own records spell the lac repressor "laclI", which a design
+    # drawn against them calls it, so that spelling still names this part.
+    parts.C0012m_lacI: ("C0012m", "LacI", "C0012m_laclI"),
+    parts.C0040_tetR: ("C0040", "TetR"),
+    parts.C0062_luxR: ("C0062", "LuxR"),
+    parts.C0080_araC: ("C0080", "AraC"),
+    parts.E0030_yfp: ("E0030", "YFP"),
+    parts.E0040m_gfp: ("E0040m", "E0040", "GFP"),
+    parts.E1010m_rfp: ("E1010m", "E1010", "RFP"),
+    parts.I13453_pBAD: ("I13453", "pBAD"),
+    parts.R0010_pLacI: ("R0010", "pLac", "pLacI"),
+    parts.R0040_pTet: ("R0040", "pTet", "pTetR"),
+    parts.R0063_pLuxR_pR: ("R0063", "pLux", "pLuxR"),
+    parts.ebfp2: ("BFP",),
+}
+
+# The fusion sites this standard joins parts on, each carrying the four-base
+# overhang the collection's storage plasmids begin with.
+_SITES: Final[Mapping[str, DesignComponent]] = {
+    "A": parts.Fusion_Site_A,
+    "B": parts.Fusion_Site_B,
+    "C": parts.Fusion_Site_C,
+    "D": parts.Fusion_Site_D,
+    "E": parts.Fusion_Site_E,
+    "F": parts.Fusion_Site_F,
+    "G": parts.Fusion_Site_G,
+    "H": parts.Fusion_Site_H,
+}
+
+# Where each part of a unit joins on. A promoter joins on the site its unit
+# begins at, which its position decides, and the sites within a unit are the
+# same wherever that unit sits.
+_JUNCTIONS: Final[Mapping[str, str | None]] = {
+    Role.PROMOTER: None,
+    Role.RBS: "B",
+    Role.CDS: "C",
+    Role.TERMINATOR: "D",
+}
+
+# The sites a unit occupies at each position. The collection supplies
+# promoters beginning at A, E, F and G and terminators ending at E, F, G and
+# H, which is what caps a circuit at four units.
+_SPANS: Final = (("A", "E"), ("E", "F"), ("F", "G"), ("G", "H"))
+
 CIDAR_MOCLO: Final = PartKit(
     name="CIDAR MoClo",
     components=tuple(item for item in SBOL_BINDINGS if is_component(item)),
@@ -168,5 +218,8 @@ CIDAR_MOCLO: Final = PartKit(
     ),
     acceptors=(parts.dva_backbone_core, parts.dvk_backbone_core),
     resistances=_RESISTANCES,
-    identities=component_identities(SBOL_BINDINGS),
+    display_names=_DISPLAY_NAMES,
+    sites=_SITES,
+    junctions=_JUNCTIONS,
+    spans=_SPANS,
 )

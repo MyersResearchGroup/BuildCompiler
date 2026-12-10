@@ -7,12 +7,16 @@ built, and which plasmids have been made into competent cells.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 from .catalog import ComponentKey, PartKit, component_key
 from .design import DesignComponent, Plasmid
 
-HoldingItem = DesignComponent
+
+def _check_amount(amount: int | None) -> None:
+    if amount is not None and amount < 0:
+        raise ValueError(f"An amount on the bench is zero or greater, not {amount}")
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,13 +28,12 @@ class Holding:
     ``identity`` is the SBOL Implementation URI when this holding was imported.
     """
 
-    item: HoldingItem
+    item: DesignComponent
     amount: int | None = None
     identity: str | None = None
 
     def __post_init__(self) -> None:
-        if self.amount is not None and self.amount < 0:
-            raise ValueError("A holding amount is zero or greater")
+        _check_amount(self.amount)
 
 
 @dataclass(frozen=True, slots=True)
@@ -47,8 +50,7 @@ class CompetentCells:
     identity: str | None = None
 
     def __post_init__(self) -> None:
-        if self.amount is not None and self.amount < 0:
-            raise ValueError("A competent-cell amount is zero or greater")
+        _check_amount(self.amount)
 
 
 @dataclass(frozen=True, slots=True)
@@ -78,20 +80,63 @@ class Inventory:
         An override whose item is not in the catalog is added. That is how an
         already-built unit sits beside a whole kit.
         """
-        replaced = {
-            component_key(holding.item, catalog.identities): holding
-            for holding in overrides
-        }
+        replaced = {component_key(holding.item): holding for holding in overrides}
         holdings: list[Holding] = []
         seen: set[ComponentKey] = set()
         for member in catalog.components:
-            key = component_key(member, catalog.identities)
+            key = component_key(member)
             if key in seen:
                 continue
             seen.add(key)
             override = replaced.get(key)
             holdings.append(override if override is not None else Holding(member))
-        for holding in overrides:
-            if component_key(holding.item, catalog.identities) not in seen:
-                holdings.append(holding)
+        holdings.extend(
+            holding for holding in overrides if component_key(holding.item) not in seen
+        )
         return cls(*holdings, cells=cells)
+
+
+def stock(inventory: Inventory) -> dict[ComponentKey, int | None]:
+    """Total the uses each holding has left, by component.
+
+    A holding with no amount is unlimited, and one unlimited holding makes the
+    total unlimited.
+    """
+    totals: dict[ComponentKey, int | None] = {}
+    for holding in inventory.holdings:
+        key = component_key(holding.item)
+        current = totals.get(key, 0)
+        if holding.amount is None or current is None:
+            totals[key] = None
+        else:
+            totals[key] = current + holding.amount
+    return totals
+
+
+@dataclass(frozen=True, slots=True)
+class Bench:
+    """What an inventory holds, keyed the way a kit identifies its members.
+
+    An amount of ``None`` is unlimited. A component the bench does not hold
+    has an amount of zero.
+    """
+
+    amounts: Mapping[ComponentKey, int | None]
+
+    @classmethod
+    def of(cls, inventory: Inventory) -> Bench:
+        return cls(stock(inventory))
+
+    def key(self, component: DesignComponent) -> ComponentKey:
+        return component_key(component)
+
+    def holds(self, component: DesignComponent) -> bool:
+        """Whether any holding names this component, exhausted or not."""
+        return self.key(component) in self.amounts
+
+    def amount(self, component: DesignComponent) -> int | None:
+        return self.amounts.get(self.key(component), 0)
+
+    def stocked(self, component: DesignComponent) -> bool:
+        """Whether at least one use of this component is left."""
+        return self.amount(component) != 0

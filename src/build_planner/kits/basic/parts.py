@@ -8,30 +8,21 @@ acceptors.
 from typing import Final
 
 from ...design import Part
+from ...vocab import DNA, SO_CDS, SO_PROMOTER, SO_RBS, SO_TERMINATOR
 
-_DNA = ("https://identifiers.org/SBO:0000251",)
+J23100: Final = Part(name="J23100", types=DNA, roles=(SO_PROMOTER,))
 
-_PROMOTER = ("https://identifiers.org/SO:0000167",)
+J23106: Final = Part(name="J23106", types=DNA, roles=(SO_PROMOTER,))
 
-_RIBOSOME_BINDING_SITE = ("https://identifiers.org/SO:0000139",)
+B0034: Final = Part(name="B0034", types=DNA, roles=(SO_RBS,))
 
-_CODING_SEQUENCE = ("https://identifiers.org/SO:0000316",)
+B0032: Final = Part(name="B0032", types=DNA, roles=(SO_RBS,))
 
-_TERMINATOR = ("https://identifiers.org/SO:0000141",)
+E0040m_gfp: Final = Part(name="E0040m_gfp", types=DNA, roles=(SO_CDS,))
 
-J23100: Final = Part(name="J23100", types=_DNA, roles=_PROMOTER)
+E1010m_rfp: Final = Part(name="E1010m_rfp", types=DNA, roles=(SO_CDS,))
 
-J23106: Final = Part(name="J23106", types=_DNA, roles=_PROMOTER)
-
-B0034: Final = Part(name="B0034", types=_DNA, roles=_RIBOSOME_BINDING_SITE)
-
-B0032: Final = Part(name="B0032", types=_DNA, roles=_RIBOSOME_BINDING_SITE)
-
-E0040m_gfp: Final = Part(name="E0040m_gfp", types=_DNA, roles=_CODING_SEQUENCE)
-
-E1010m_rfp: Final = Part(name="E1010m_rfp", types=_DNA, roles=_CODING_SEQUENCE)
-
-B0015: Final = Part(name="B0015", types=_DNA, roles=_TERMINATOR)
+B0015: Final = Part(name="B0015", types=DNA, roles=(SO_TERMINATOR,))
 
 PARTS: Final = (
     J23100,

@@ -68,23 +68,21 @@ class PlannedProtocol:
 
 def compile_plan(plan: Plan, robot: LiquidHandler | None) -> tuple[Compilation, ...]:
     """Lower the plan and write one bundle for each assembly."""
-    aliases = plan.identities
-    materials = plan_materials(plan, aliases)
+    materials = plan_materials(plan)
     entries = tuple(
-        assembly_protocol(assembly, aliases, materials) for assembly in plan.assemblies
+        assembly_protocol(assembly, materials) for assembly in plan.assemblies
     )
     return compile_protocols(entries, robot, catalog=plan.catalog)
 
 
 def assembly_protocol(
     assembly: Assembly,
-    aliases: Mapping[DesignComponent, str],
     materials: Mapping[ComponentKey, sbol3.Component],
 ) -> PlannedProtocol:
     lab_assembly = LabAssembly(
-        product=materials[component_key(assembly.product, aliases)],
-        backbone=materials[component_key(assembly.backbone, aliases)],
-        parts=tuple(materials[component_key(part, aliases)] for part in assembly.parts),
+        product=materials[component_key(assembly.product)],
+        backbone=materials[component_key(assembly.backbone)],
+        parts=tuple(materials[component_key(part)] for part in assembly.parts),
         restriction_enzyme=BSAI,
     )
     name = assembly.product.name or "component"
@@ -99,14 +97,12 @@ def assembly_protocol(
     )
 
 
-def plan_materials(
-    plan: Plan, aliases: Mapping[DesignComponent, str]
-) -> dict[ComponentKey, sbol3.Component]:
+def plan_materials(plan: Plan) -> dict[ComponentKey, sbol3.Component]:
     """Assign one SBOL component per material for the full plan."""
     nodes: dict[ComponentKey, DesignComponent] = {}
     for assembly in plan.assemblies:
         for node in (assembly.product, assembly.backbone, *assembly.parts):
-            nodes.setdefault(component_key(node, aliases), node)
+            nodes.setdefault(component_key(node), node)
 
     reserved = {uri_name(key) for key in nodes if isinstance(key, str)}
     numbers = count(1)

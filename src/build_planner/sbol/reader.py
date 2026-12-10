@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator, Mapping
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from types import MappingProxyType
 
 import sbol3
 from sbol3.identified import Identified
 from sbol3.toplevel import TopLevel
 
-from ..catalog import Catalog, PartKit, target_key
+from ..catalog import Catalog, PartKit
 from ..design import (
     Annotation,
     Circuit,
@@ -21,21 +21,21 @@ from ..design import (
     Plasmid,
     Sequence,
     TranscriptionUnit,
-    features_of,
     is_component,
     is_vector,
-    role_accession,
 )
 from ..inventory import Holding, Inventory
-from ..kits import KitPreset
+from ..vocab import PART_ROLES, PLASMID_ROLES, accessions
 from .derivation import Derivation, VariantSite
+from .presets import KitPreset
 from .records import (
     COMPONENT_KIND,
+    COMPONENT_KINDS,
     Binding,
     ComponentOccurrence,
     DomainObject,
+    ImportIssue,
     collection_scope,
-    has_plasmid_role,
     identity_of,
     read_feature,
     reference_uri,
@@ -43,28 +43,40 @@ from .records import (
 )
 from .walk import WalkNode
 
-_PART_ROLES = frozenset(
-    {
-        "SO:0000167",
-        "SO:0000139",
-        "SO:0000316",
-        "SO:0000141",
-        "SO:0001953",
-        "SO:0001687",
+
+def design_roots(document: sbol3.Document) -> tuple[str, ...]:
+    """Return the URIs of the DNA constructs this document describes.
+
+    A construct is a DNA component that places other components. One inside
+    another is part of that larger construct, so only the outermost are
+    returned. A canvas document holds a functional module beside the DNA it
+    describes: the module places the same parts to carry the interactions
+    between their products. It is not DNA, and it is not a construct.
+    """
+    constructs = {
+        identity_of(record): record
+        for record in document.objects
+        if isinstance(record, sbol3.Component)
+        and str(sbol3.SBO_DNA) in {str(item) for item in record.types}
+        and any(isinstance(feature, sbol3.SubComponent) for feature in record.features)
     }
-)
-
-
-@dataclass(frozen=True, slots=True)
-class ImportIssue:
-    identity: str
-    message: str
-    reference: str | None = None
+    placed = {
+        reference_uri(feature.instance_of)
+        for record in constructs.values()
+        for feature in record.features
+        if isinstance(feature, sbol3.SubComponent)
+    }
+    return tuple(sorted(uri for uri in constructs if uri not in placed))
 
 
 def toplevel_component(document: sbol3.Document) -> str:
-    """Return the URI of the unique composite that no other component uses."""
-    return identity_of(_extract_toplevel(document))
+    """Return the URI of the one construct this document describes."""
+    roots = design_roots(document)
+    if len(roots) == 1:
+        return roots[0]
+    raise ValueError(
+        f"Expected one top-level design; supply a design URI. Found {list(roots)}"
+    )
 
 
 class Reader:
@@ -157,14 +169,15 @@ class Reader:
             if feature is None:
                 feature = Feature(identity=feature_uri, ref=feature_uri)
             variant_uris = sorted_uris(variable.variants)
-            variants: list[DesignComponent] = []
-            for uri in variant_uris:
-                if isinstance(self._records.get(uri), sbol3.Component):
-                    variants.append(self._read_component(uri))
+            variants = tuple(
+                self._read_component(uri)
+                for uri in variant_uris
+                if isinstance(self._records.get(uri), sbol3.Component)
+            )
             sites.append(
                 VariantSite(
                     feature=feature,
-                    variants=tuple(variants),
+                    variants=variants,
                     variant_uris=variant_uris,
                     cardinality=variable.cardinality or None,
                     identity=identity_of(variable),
@@ -195,11 +208,6 @@ class Reader:
             components=components,
             catalogs=catalogs,
             acceptors=vectors or plasmids,
-            identities={
-                item: self._bindings[item].identity
-                for item in components
-                if item in self._bindings
-            },
         )
 
     def read_inventory(self, collection_uri: str) -> Inventory:
@@ -390,7 +398,7 @@ class Reader:
                 )
             unit = self._as_unit(root, root.identity)
             return Circuit(root.name, unit)
-        child_uris = {target_key(feature, {}) for feature in root.features}
+        child_uris = {feature.target for feature in root.features}
         unknown = units - child_uris
         if unknown:
             raise ValueError(
@@ -398,35 +406,23 @@ class Reader:
                 f"{sorted(unknown)}"
             )
         replaced: dict[Feature, Feature] = {}
-        selected: list[Feature] = []
-        for feature in features_of(root):
-            target = target_key(feature, {})
-            if not isinstance(target, str) or target not in units:
-                selected.append(feature)
-                continue
-            unit = self._as_unit(feature.part, target)
-            placed = replace(feature, part=unit)
-            self._copy_binding(feature, placed)
-            replaced[feature] = placed
-            selected.append(placed)
-        precedence = tuple(
-            (
-                replaced.get(before, before) if isinstance(before, Feature) else before,
-                replaced.get(after, after) if isinstance(after, Feature) else after,
-            )
-            for before, after in (root.precedence or ())
-        )
+        for feature in root.features:
+            target = feature.target
+            if target in units:
+                placed = replace(feature, part=self._as_unit(feature.part, target))
+                self._copy_binding(feature, placed)
+                replaced[feature] = placed
         circuit = Circuit(
             root.name,
-            features=tuple(selected),
+            features=root.features,
             identity=root.identity,
             display_id=root.display_id,
             types=root.types,
             roles=root.roles,
             sequences=root.sequences,
             annotations=root.annotations,
-            precedence=precedence if root.precedence is not None else None,
-        )
+            precedence=root.precedence,
+        ).with_features(replaced)
         self._copy_binding(root, circuit)
         return circuit
 
@@ -466,15 +462,13 @@ class Reader:
 
 
 def _kind(tag: str | None, roles: Iterable[str]) -> type[DesignComponent]:
-    if tag == "circuit":
-        return Circuit
-    if tag == "transcription_unit":
-        return TranscriptionUnit
-    if tag == "part":
-        return Part
-    if tag == "plasmid" or has_plasmid_role(roles):
+    """The model class a record's kind tag names, or else its roles suggest."""
+    if tag in COMPONENT_KINDS:
+        return COMPONENT_KINDS[tag]
+    held = accessions(roles)
+    if not PLASMID_ROLES.isdisjoint(held):
         return Plasmid
-    if _PART_ROLES.intersection(role_accession(role) for role in roles):
+    if not PART_ROLES.isdisjoint(held):
         return Part
     return Definition
 
@@ -535,34 +529,3 @@ def _feature_by_identity(
         if feature.part is not None:
             pending.extend(reversed(feature.part.features))
     return None
-
-
-def _extract_toplevel(document: sbol3.Document) -> sbol3.Component:
-    definitions = [obj for obj in document.objects if isinstance(obj, sbol3.Component)]
-    children = {
-        identity_of(obj): [
-            feature
-            for feature in obj.features
-            if isinstance(feature, sbol3.SubComponent)
-        ]
-        for obj in definitions
-    }
-    used = {
-        reference_uri(feature.instance_of)
-        for features in children.values()
-        for feature in features
-    }
-    candidates = sorted(
-        (
-            obj
-            for obj in definitions
-            if children[identity_of(obj)] and obj.identity not in used
-        ),
-        key=identity_of,
-    )
-    if len(candidates) == 1:
-        return candidates[0]
-    identities = [obj.identity for obj in candidates]
-    raise ValueError(
-        f"Expected one top-level design; supply a design URI. Found {identities}"
-    )
