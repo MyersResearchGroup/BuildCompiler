@@ -87,7 +87,9 @@ A document holds a construct per backbone, and building them all draws on one be
 
 ```python
 build = resolve_all(designs, moclo.CIDAR_MOCLO, on_hand)
-plans = [BuildPlanner(moclo.CIDAR_MOCLO).plan(design, on_hand) for design in build.designs]
+plans = [
+    BuildPlanner(moclo.CIDAR_MOCLO).plan(design, on_hand) for design in build.designs
+]
 ```
 
 `outcome.choices` records what each part became, with the alternatives it was chosen over; `outcome.undetermined` is the choices the design itself did not determine, which are the ones worth reading. `resolve(..., strict=True)` refuses such a choice instead of making it. `outcome.issues` reports a part no member supplies, and a bench too thin for the design names what runs out.
