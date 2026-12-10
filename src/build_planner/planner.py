@@ -11,7 +11,7 @@ ledger of the bench that also decides whether the bench covers it all.
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import NamedTuple
 
 from lab.compiler import Compilation
@@ -77,15 +77,6 @@ class Plan:
     catalog: PartKit | None
     assemblies: tuple[Assembly, ...] = ()
     choices: tuple[Choice, ...] = ()
-    identities: Mapping[DesignComponent, str] = field(
-        default_factory=dict[DesignComponent, str], kw_only=True, repr=False
-    )
-
-    def __post_init__(self) -> None:
-        inherited: Mapping[DesignComponent, str] = (
-            self.catalog.identities if self.catalog is not None else {}
-        )
-        object.__setattr__(self, "identities", {**self.identities, **inherited})
 
     def at(self, level: int) -> tuple[Assembly, ...]:
         return tuple(item for item in self.assemblies if item.level == level)
@@ -147,24 +138,19 @@ class BuildPlanner:
         """
         if not objectives:
             raise ValueError("A plan needs at least one objective")
-        identities: dict[DesignComponent, str] = {}
-        for catalog in reversed(self.catalogs):  # The first catalog's URI wins.
-            identities.update(catalog.identities)
-        bench = Bench.of(inventory, identities)
+        bench = Bench.of(inventory)
         surveyed = survey(objectives, bench)
         if surveyed.issues:
             raise PlanError(surveyed.issues)
         if not surveyed.steps:
-            return Plan(objectives, None, identities=identities)
+            return Plan(objectives, None)
 
         failures: list[Issue] = []
         for catalog in self.catalogs or (PartKit(name="inventory", components=()),):
             outcome = _attempt(surveyed, catalog, bench, selection, strict)
             if isinstance(outcome, _Realized):
                 assemblies, choices = outcome
-                return Plan(
-                    objectives, catalog, assemblies, choices, identities=identities
-                )
+                return Plan(objectives, catalog, assemblies, choices)
             failures.extend(outcome)
         raise PlanError(tuple(failures))
 

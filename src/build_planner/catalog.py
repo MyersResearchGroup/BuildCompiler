@@ -5,12 +5,9 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, TypeAlias
+from typing import TypeAlias
 
-from .design import DesignComponent, Feature, Plasmid, is_component
-
-if TYPE_CHECKING:
-    from .sbol.records import Binding, DomainObject
+from .design import DesignComponent, Plasmid
 
 ComponentKey: TypeAlias = str | DesignComponent
 
@@ -51,22 +48,13 @@ def display_key(name: str) -> str:
     return "".join(words)
 
 
-def component_key(
-    component: DesignComponent, identities: Mapping[DesignComponent, str]
-) -> ComponentKey:
-    """Use the full SBOL URI when known, or the authored object itself."""
-    return component.identity or identities.get(component) or component
+def component_key(component: DesignComponent) -> ComponentKey:
+    """Use the component's SBOL URI when it has one, or the object itself.
 
-
-def target_key(
-    feature: Feature, identities: Mapping[DesignComponent, str]
-) -> ComponentKey | None:
-    """Identify the definition referenced by a placement."""
-    if feature.ref is not None:
-        return feature.ref
-    if feature.part is not None:
-        return component_key(feature.part, identities)
-    return None
+    An authored component that no document defines is identified by itself,
+    so two parts of one name remain two parts.
+    """
+    return component.identity or component
 
 
 @dataclass(frozen=True, slots=True)
@@ -81,9 +69,9 @@ class Catalog:
 class PartKit:
     """Every part and plasmid a standard defines.
 
-    ``acceptors`` are the backbones an assembly can close into. ``identities``
-    maps a member to its SBOL URI when the catalog was loaded from a document or
-    a shipped kit. ``resistances`` names the antibiotic each acceptor selects
+    ``acceptors`` are the backbones an assembly can close into. A member
+    carries its own SBOL URI, so there is one answer to what identifies it.
+    ``resistances`` names the antibiotic each acceptor selects
     for, which is what lets a level be planned against a marker rather than a
     position. ``display_names`` are the names a design calls a member by, such
     as the promoter R0040_pTet drawn as "pTet", so that reading a design against
@@ -94,9 +82,6 @@ class PartKit:
     components: tuple[DesignComponent, ...]
     catalogs: tuple[Catalog, ...] = ()
     acceptors: tuple[DesignComponent, ...] = ()
-    identities: Mapping[DesignComponent, str] = field(
-        default_factory=dict[DesignComponent, str]
-    )
     resistances: Mapping[DesignComponent, str] = field(
         default_factory=dict[DesignComponent, str]
     )
@@ -131,21 +116,9 @@ class PartKit:
 
     def containers(self, part: DesignComponent) -> tuple[DesignComponent, ...]:
         """Members that directly reference this definition."""
-        expected = component_key(part, self.identities)
+        expected = component_key(part)
         return tuple(
             member
             for member in self.components
-            if any(
-                target_key(feature, self.identities) == expected
-                for feature in member.features
-            )
+            if any(feature.target == expected for feature in member.features)
         )
-
-
-def component_identities(
-    bindings: Mapping[DomainObject, Binding],
-) -> dict[DesignComponent, str]:
-    """Copy component URIs out of an SBOL binding map."""
-    return {
-        key: binding.identity for key, binding in bindings.items() if is_component(key)
-    }

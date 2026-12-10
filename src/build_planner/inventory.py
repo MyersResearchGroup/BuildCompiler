@@ -80,30 +80,23 @@ class Inventory:
         An override whose item is not in the catalog is added. That is how an
         already-built unit sits beside a whole kit.
         """
-        replaced = {
-            component_key(holding.item, catalog.identities): holding
-            for holding in overrides
-        }
+        replaced = {component_key(holding.item): holding for holding in overrides}
         holdings: list[Holding] = []
         seen: set[ComponentKey] = set()
         for member in catalog.components:
-            key = component_key(member, catalog.identities)
+            key = component_key(member)
             if key in seen:
                 continue
             seen.add(key)
             override = replaced.get(key)
             holdings.append(override if override is not None else Holding(member))
         holdings.extend(
-            holding
-            for holding in overrides
-            if component_key(holding.item, catalog.identities) not in seen
+            holding for holding in overrides if component_key(holding.item) not in seen
         )
         return cls(*holdings, cells=cells)
 
 
-def stock(
-    inventory: Inventory, identities: Mapping[DesignComponent, str]
-) -> dict[ComponentKey, int | None]:
+def stock(inventory: Inventory) -> dict[ComponentKey, int | None]:
     """Total the uses each holding has left, by component.
 
     A holding with no amount is unlimited, and one unlimited holding makes the
@@ -111,7 +104,7 @@ def stock(
     """
     totals: dict[ComponentKey, int | None] = {}
     for holding in inventory.holdings:
-        key = component_key(holding.item, identities)
+        key = component_key(holding.item)
         current = totals.get(key, 0)
         if holding.amount is None or current is None:
             totals[key] = None
@@ -128,17 +121,14 @@ class Bench:
     has an amount of zero.
     """
 
-    identities: Mapping[DesignComponent, str]
     amounts: Mapping[ComponentKey, int | None]
 
     @classmethod
-    def of(
-        cls, inventory: Inventory, identities: Mapping[DesignComponent, str]
-    ) -> Bench:
-        return cls(identities, stock(inventory, identities))
+    def of(cls, inventory: Inventory) -> Bench:
+        return cls(stock(inventory))
 
     def key(self, component: DesignComponent) -> ComponentKey:
-        return component_key(component, self.identities)
+        return component_key(component)
 
     def holds(self, component: DesignComponent) -> bool:
         """Whether any holding names this component, exhausted or not."""

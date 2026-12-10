@@ -2,7 +2,7 @@
 
 from typing import Final
 
-from ...catalog import Catalog, PartKit, component_identities
+from ...catalog import Catalog, PartKit
 from ...design import is_component
 from . import plasmids
 from .sbol import SBOL_BINDINGS
@@ -26,5 +26,4 @@ OPENPLANT_LOOP: Final = PartKit(
     components=tuple(item for item in SBOL_BINDINGS if is_component(item)),
     catalogs=(CATALOG,),
     acceptors=CATALOG.members,
-    identities=component_identities(SBOL_BINDINGS),
 )

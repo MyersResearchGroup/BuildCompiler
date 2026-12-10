@@ -126,7 +126,8 @@ def test_build_plan_compiles_a_manual_worksheet(monkeypatch: MonkeyPatch) -> Non
 def test_plan_compilation_reuses_material_uris_and_writes_distinct_bundles(
     monkeypatch: MonkeyPatch, tmp_path: Path
 ) -> None:
-    first = Part(name="First")
+    first_uri = "https://example.org/First"
+    first = Part(name="First", identity=first_uri)
     second = Part(name="Second")
     backbone = Plasmid(name="Backbone")
     design = Circuit(
@@ -135,13 +136,7 @@ def test_plan_compilation_reuses_material_uris_and_writes_distinct_bundles(
     catalog = PartKit(
         name="Example", components=(first, second, backbone), acceptors=(backbone,)
     )
-    first_uri = "https://example.org/First"
-    aliases = PartKit(
-        name="Reference catalog", components=(first,), identities={first: first_uri}
-    )
-    plan = BuildPlanner(aliases, catalog).plan(
-        design, inventory=Inventory.entire(catalog)
-    )
+    plan = BuildPlanner(catalog).plan(design, inventory=Inventory.entire(catalog))
     assert plan.catalog is catalog
     assemblies: list[LabAssembly] = []
 

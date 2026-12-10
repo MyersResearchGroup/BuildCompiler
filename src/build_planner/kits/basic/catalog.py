@@ -3,7 +3,7 @@
 from collections.abc import Mapping
 from typing import Final
 
-from ...catalog import Catalog, PartKit, component_identities
+from ...catalog import Catalog, PartKit
 from ...design import DesignComponent, Plasmid, is_component
 from . import parts, plasmids
 from .sbol import SBOL_BINDINGS
@@ -79,7 +79,6 @@ BASIC_SEVA: Final = PartKit(
     catalogs=(CATALOG,),
     acceptors=_ACCEPTORS,
     resistances=_RESISTANCES,
-    identities=component_identities(SBOL_BINDINGS),
 )
 
 PARTS_CATALOG: Final = Catalog(name="BASIC parts", members=parts.PARTS)
@@ -98,5 +97,4 @@ BASIC: Final = PartKit(
     acceptors=_ACCEPTORS,
     resistances=_RESISTANCES,
     display_names=_DISPLAY_NAMES,
-    identities=component_identities(SBOL_BINDINGS),
 )

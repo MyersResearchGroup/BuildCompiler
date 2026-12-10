@@ -60,7 +60,7 @@ def sites(
     paths: dict[ComponentKey, list[Path]] = {}
     requested: dict[ComponentKey, DesignComponent] = {}
     issues: list[Issue] = []
-    defined = frozenset(kit.identities.values())
+    defined = frozenset(member.identity for member in kit.components if member.identity)
     for leaf in opened:
         if not _is_abstract(leaf.part, kit, bench, defined):
             message = f"No holding supplies {label(leaf.part)}."

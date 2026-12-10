@@ -227,14 +227,10 @@ def test_feature_is_a_record_and_keeps_placement_identity():
 
 def test_catalog_containers_use_definition_uris():
     uri = f"{EXAMPLE}/part"
-    part = design.Part(name="Part")
+    part = design.Part(name="Part", identity=uri)
     carrier = design.Plasmid(features=(design.Feature(part), design.Feature(ref=uri)))
     anonymous = design.Part(name="Anonymous")
-    kit = PartKit(
-        name="Catalog",
-        components=(part, carrier, anonymous),
-        identities={part: uri},
-    )
+    kit = PartKit(name="Catalog", components=(part, carrier, anonymous))
 
     assert kit.containers(design.Part(identity=uri)) == (carrier,)
     assert kit.containers(design.Part(identity=f"{EXAMPLE}/other/part")) == ()

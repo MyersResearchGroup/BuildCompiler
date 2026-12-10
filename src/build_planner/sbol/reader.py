@@ -208,11 +208,6 @@ class Reader:
             components=components,
             catalogs=catalogs,
             acceptors=vectors or plasmids,
-            identities={
-                item: self._bindings[item].identity
-                for item in components
-                if item in self._bindings
-            },
         )
 
     def read_inventory(self, collection_uri: str) -> Inventory:

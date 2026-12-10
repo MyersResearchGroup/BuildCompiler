@@ -40,6 +40,7 @@ __all__ = [
 ]
 
 DVA_AB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_AB",
     name=" DVA_AB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -53,6 +54,7 @@ DVA_AB: Final = Plasmid(
 )
 
 DVA_BC: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_BC",
     name=" DVA_BC",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -66,6 +68,7 @@ DVA_BC: Final = Plasmid(
 )
 
 DVA_CD: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_CD",
     name=" DVA_CD",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -79,6 +82,7 @@ DVA_CD: Final = Plasmid(
 )
 
 DVA_DF: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DF",
     name=" DVA_DF",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -92,6 +96,7 @@ DVA_DF: Final = Plasmid(
 )
 
 DVA_DG: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DG",
     name=" DVA_DG",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -105,6 +110,7 @@ DVA_DG: Final = Plasmid(
 )
 
 DVA_DH: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_DH",
     name=" DVA_DH",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -118,6 +124,7 @@ DVA_DH: Final = Plasmid(
 )
 
 DVA_FB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_FB",
     name=" DVA_FB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -131,6 +138,7 @@ DVA_FB: Final = Plasmid(
 )
 
 DVA_GB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/DVA_GB",
     name=" DVA_GB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -144,6 +152,7 @@ DVA_GB: Final = Plasmid(
 )
 
 pB0015_DE: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DE",
     name="pB0015_DE",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -157,6 +166,7 @@ pB0015_DE: Final = Plasmid(
 )
 
 pB0015_DF: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DF",
     name="pB0015_DF",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -170,6 +180,7 @@ pB0015_DF: Final = Plasmid(
 )
 
 pB0015_DG: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DG",
     name="pB0015_DG",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -183,6 +194,7 @@ pB0015_DG: Final = Plasmid(
 )
 
 pB0015_DH: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0015_DH",
     name="pB0015_DH",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -196,6 +208,7 @@ pB0015_DH: Final = Plasmid(
 )
 
 pB0032_BC: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0032_BC",
     name="pB0032_BC",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -209,6 +222,7 @@ pB0032_BC: Final = Plasmid(
 )
 
 pB0033_BC: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0033_BC",
     name="pB0033_BC",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -222,6 +236,7 @@ pB0033_BC: Final = Plasmid(
 )
 
 pB0034_BC: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pB0034_BC",
     name="pB0034_BC",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -235,6 +250,7 @@ pB0034_BC: Final = Plasmid(
 )
 
 pE0030_CD: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0030_CD",
     name="pE0030_CD",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -248,6 +264,7 @@ pE0030_CD: Final = Plasmid(
 )
 
 pE0040_CD: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE0040_CD",
     name="pE0040_CD",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -261,6 +278,7 @@ pE0040_CD: Final = Plasmid(
 )
 
 pE1010_CD: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pE1010_CD",
     name="pE1010_CD",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -274,6 +292,7 @@ pE1010_CD: Final = Plasmid(
 )
 
 pJ23100_AB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_AB",
     name="pJ23100_AB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -287,6 +306,7 @@ pJ23100_AB: Final = Plasmid(
 )
 
 pJ23100_EB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_EB",
     name="pJ23100_EB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -300,6 +320,7 @@ pJ23100_EB: Final = Plasmid(
 )
 
 pJ23100_FB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_FB",
     name="pJ23100_FB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -313,6 +334,7 @@ pJ23100_FB: Final = Plasmid(
 )
 
 pJ23100_GB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23100_GB",
     name="pJ23100_GB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -326,6 +348,7 @@ pJ23100_GB: Final = Plasmid(
 )
 
 pJ23106_AB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_AB",
     name="pJ23106_AB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -339,6 +362,7 @@ pJ23106_AB: Final = Plasmid(
 )
 
 pJ23106_EB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_EB",
     name="pJ23106_EB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -352,6 +376,7 @@ pJ23106_EB: Final = Plasmid(
 )
 
 pJ23106_FB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_FB",
     name="pJ23106_FB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -365,6 +390,7 @@ pJ23106_FB: Final = Plasmid(
 )
 
 pJ23106_GB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23106_GB",
     name="pJ23106_GB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -378,6 +404,7 @@ pJ23106_GB: Final = Plasmid(
 )
 
 pJ23116_AB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_AB",
     name="pJ23116_AB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -391,6 +418,7 @@ pJ23116_AB: Final = Plasmid(
 )
 
 pJ23116_EB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_EB",
     name="pJ23116_EB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -404,6 +432,7 @@ pJ23116_EB: Final = Plasmid(
 )
 
 pJ23116_FB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_FB",
     name="pJ23116_FB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),
@@ -417,6 +446,7 @@ pJ23116_FB: Final = Plasmid(
 )
 
 pJ23116_GB: Final = Plasmid(
+    identity="https://synbiohub.org/user/Gon/CIDARMoCloPlasmidsKit/1/pJ23116_GB",
     name="pJ23116_GB",
     types=CIRCULAR_DNA,
     roles=(SO_ENGINEERED_PLASMID,),

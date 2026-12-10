@@ -41,7 +41,7 @@ def test_plan_reuses_an_objective_record_loaded_from_sbol():
 def test_concrete_part_matches_stock_by_full_uri():
     uri = "https://example.org/required/Part"
     requested = Part(name="Part", identity=uri)
-    member = Part(name="Part")
+    member = Part(name="Part", identity=uri)
     decoy = Part(name="Part", identity="https://example.org/other/Part")
     vector = Plasmid(name="Vector")
     objective = _unit(requested)
@@ -49,7 +49,6 @@ def test_concrete_part_matches_stock_by_full_uri():
         name="Catalog",
         components=(decoy, member, vector),
         acceptors=(vector,),
-        identities={member: uri},
     )
     planner = BuildPlanner(kit)
 
@@ -480,14 +479,13 @@ def test_plan_does_not_substitute_a_part_the_catalog_defines():
     """A design naming a member by URI is asking for that member."""
     uri = "https://example.org/required/Part"
     requested = Part(name="Part", identity=uri)
-    member = Part(name="Part")
+    member = Part(name="Part", identity=uri)
     twin = Part(name="Part", identity="https://example.org/other/Part")
     vector = Plasmid(name="Vector")
     kit = PartKit(
         name="Catalog",
         components=(twin, member, vector),
         acceptors=(vector,),
-        identities={member: uri},
         display_names={twin: ("Part",), member: ("Part",)},
     )
     planner = BuildPlanner(kit)
