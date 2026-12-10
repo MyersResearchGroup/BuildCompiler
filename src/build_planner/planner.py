@@ -147,7 +147,7 @@ class BuildPlanner:
 
         failures: list[Issue] = []
         for catalog in self.catalogs or (PartKit(name="inventory", components=()),):
-            outcome = _attempt(surveyed, catalog, bench, selection, strict)
+            outcome = attempt(surveyed, catalog, bench, selection, strict)
             if isinstance(outcome, Realization):
                 assemblies, choices = outcome
                 return Plan(objectives, catalog, assemblies, choices)
@@ -162,7 +162,7 @@ class Realization(NamedTuple):
     choices: tuple[Choice, ...]
 
 
-def _attempt(
+def attempt(
     surveyed: Survey,
     catalog: PartKit,
     bench: Bench,
