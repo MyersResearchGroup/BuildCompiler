@@ -42,6 +42,7 @@ class IssueKind(StrEnum):
     MISSING_COMPONENT = "missing_component"
     CYCLIC = "cyclic"
     UNORDERED = "unordered"
+    AMBIGUOUS_PART = "ambiguous_part"
 
 
 _STRUCTURAL = frozenset(

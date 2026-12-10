@@ -13,11 +13,13 @@ from .design import (
 )
 from .inventory import CompetentCells, Holding, Inventory
 from .planner import Assembly, BuildPlanner, Issue, IssueKind, Plan, PlanError
+from .resolve import Choice, Resolution, resolve
 
 __all__ = [
     "Assembly",
     "BuildPlanner",
     "Catalog",
+    "Choice",
     "Circuit",
     "CompetentCells",
     "Definition",
@@ -31,7 +33,9 @@ __all__ = [
     "Plan",
     "PlanError",
     "Plasmid",
+    "Resolution",
     "Role",
     "Sequence",
     "TranscriptionUnit",
+    "resolve",
 ]
