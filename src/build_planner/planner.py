@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import Final, NamedTuple
+from typing import NamedTuple
 
 from lab.compiler import Compilation
 from lab.equipment import LiquidHandler
@@ -331,22 +331,17 @@ def opening_site(
     """The site this part joins on, or none when the standard places no part
     of its role: such a part carries its own sites already, which is the case
     for a unit closed into a circuit."""
-    junction = next(
-        (
-            kit.junctions[role]
-            for role in map(role_uri, part.roles)
-            if role in kit.junctions
-        ),
-        _UNPLACED,
-    )
-    if junction is _UNPLACED:
+    placed = [
+        kit.junctions[role]
+        for role in map(role_uri, part.roles)
+        if role in kit.junctions
+    ]
+    if not placed:
         return None
+    # A role the standard places at the site its unit opens on is recorded
+    # as ``None``, which is why an unplaced role is an empty list and not one.
+    junction = placed[0]
     return kit.sites.get(junction if junction is not None else span[0])
-
-
-#: Distinguishes a role the standard does not place from one it places at the
-#: site its unit opens on, which is recorded as ``None``.
-_UNPLACED: Final = object()
 
 
 def bases_of(

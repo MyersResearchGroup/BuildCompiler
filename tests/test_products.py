@@ -396,6 +396,7 @@ def test_a_circuit_closes_on_the_site_its_last_position_ends_at() -> None:
     assert all(bases for bases in fourth.bases)
     assert all(bases for bases in circuit.bases)
     (sequence,) = plan.plasmids[-1].sequences
+    assert sequence.elements is not None
     assert len(sequence.elements) == sum(len(bases or "") for bases in circuit.bases)
 
 
@@ -431,6 +432,7 @@ def test_the_kit_s_bases_rebuild_a_deposited_construct() -> None:
     (deposited,) = [
         found for found in document.objects if isinstance(found, sbol3.Sequence)
     ]
+    assert built.elements is not None and deposited.elements is not None
     assert built.elements.upper() == deposited.elements.upper()
 
 
