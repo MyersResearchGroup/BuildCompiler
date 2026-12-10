@@ -85,6 +85,18 @@ A part is matched by the names the kit records for its members, so a promoter dr
 
 `outcome.choices` records what each part became, with the alternatives it was chosen over; `outcome.undetermined` is the choices the design itself did not determine, which are the ones worth reading. `resolve(..., strict=True)` refuses such a choice instead of making it. `outcome.issues` reports a part no member supplies, and a bench too thin for the design names what runs out.
 
+A plan builds plasmids, and `plan.plasmids` is one per assembly, lowest level first. `plan.product` is the one that is the objective, or `None` when the objective is already held and the plan has no assemblies.
+
+```python
+plasmid = plan.product
+[part.name for part in inserts_of(plasmid)]
+backbone_of(plasmid) is moclo.parts.dva_backbone_core
+```
+
+A built plasmid is circular and carries the engineered plasmid role. It holds the parts the design puts in, in the design's order, and the backbone they close into; it declares no precedence, because a circular molecule has no first feature. `plasmid_markers` reads the antibiotic it selects for from that backbone.
+
+A plasmid carries a sequence only when every input to it has one. The shipped kits describe their parts by name and role without elements, so a plasmid built from them is a structure. Nothing invents a junction between two parts, so a kit whose assembly adds one, as a fusion site, must place that site in the design for it to appear in the sequence.
+
 When protocol names collide within a compilation, the bundle directories get distinct suffixes. To compile prebuilt protocols with their assigned decks, pass `PlannedProtocol` entries to `build_planner.compile.compile_protocols(entries, robot)`. Use `Reader.walk(uri)` to follow a design across its input documents. To re-export imported locations, pass `bindings=reader.bindings` when constructing the writer.
 
 The Python distribution is named `build-planner` and supports Python 3.11 and 3.12. The OT-2 program needs the Opentrons extra. The Hamilton program needs the STAR extra.

@@ -1,0 +1,204 @@
+"""The plasmids a plan builds."""
+
+from pathlib import Path
+
+from build_planner import (
+    BuildPlanner,
+    Circuit,
+    Holding,
+    Inventory,
+    Part,
+    Plasmid,
+    Role,
+    Sequence,
+    TranscriptionUnit,
+    resolve,
+)
+from build_planner.catalog import PartKit
+from build_planner.design import Definition, Order
+from build_planner.kits import moclo
+from build_planner.planner import Assembly
+from build_planner.products import (
+    backbone_of,
+    built_plasmid,
+    inserts_of,
+    plasmid_markers,
+)
+from build_planner.sbol import Reader, design_roots, read_sbol
+
+KIT = moclo.CIDAR_MOCLO
+PARTS = moclo.parts
+FILES = Path(__file__).parent / "test_files"
+
+_VECTOR = ("https://identifiers.org/SO:0000755",)
+_DNA = ("https://identifiers.org/SBO:0000251",)
+_IUPAC = "https://identifiers.org/edam:format_1207"
+
+
+def cidar_bench() -> Inventory:
+    return Inventory(
+        Holding(PARTS.R0040_pTet, 4),
+        Holding(PARTS.C0012m_laclI, 4),
+        Holding(PARTS.B0034, 8),
+        Holding(PARTS.B0015, 4),
+        Holding(PARTS.dva_backbone_core, 4),
+    )
+
+
+def canvas_design(name: str, construct: str):
+    source = read_sbol((FILES / name).read_text())
+    reader = Reader(source.document)
+    for uri in design_roots(source.document):
+        design = reader.read_design(uri)
+        if (design.name or "").strip() == construct:
+            return design
+    raise AssertionError(construct)
+
+
+def toggle_plan():
+    design = canvas_design("sbolcanvas_toggle.xml", "pTet_TU")
+    bench = cidar_bench()
+    outcome = resolve(design, KIT, bench)
+    assert outcome.resolved, outcome.issues
+    return BuildPlanner(KIT).plan(outcome.design, bench)
+
+
+def test_a_plan_builds_one_plasmid_per_assembly() -> None:
+    plan = toggle_plan()
+    assert len(plan.plasmids) == len(plan.assemblies) == 1
+
+
+def test_a_built_plasmid_is_circular_and_engineered() -> None:
+    (plasmid,) = toggle_plan().plasmids
+    assert isinstance(plasmid, Plasmid)
+    assert plasmid.roles == ("https://identifiers.org/SO:0000637",)
+    assert "https://identifiers.org/SO:0000988" in plasmid.types
+
+
+def test_a_built_plasmid_carries_the_design_in_order() -> None:
+    (plasmid,) = toggle_plan().plasmids
+    assert [part.name for part in inserts_of(plasmid)] == [
+        "R0040_pTet",
+        "B0034",
+        "C0012m_laclI",
+        "B0015",
+    ]
+
+
+def test_a_built_plasmid_closes_into_the_acceptor() -> None:
+    (plasmid,) = toggle_plan().plasmids
+    assert backbone_of(plasmid) is PARTS.dva_backbone_core
+
+
+def test_a_circular_plasmid_declares_no_first_feature() -> None:
+    """Precedence would claim a linear order a circle does not have."""
+    (plasmid,) = toggle_plan().plasmids
+    assert plasmid.order is Order.UNSPECIFIED
+    assert plasmid.precedence == ()
+
+
+def test_a_built_plasmid_takes_the_name_of_what_it_builds() -> None:
+    plan = toggle_plan()
+    (plasmid,) = plan.plasmids
+    assert plasmid.name == plan.objective.name
+
+
+def test_the_product_is_the_plasmid_of_the_objective() -> None:
+    plan = toggle_plan()
+    assert plan.product is not None
+    assert plan.product.name == plan.objective.name
+    assert [part.name for part in inserts_of(plan.product)] == [
+        part.name for part in inserts_of(plan.plasmids[-1])
+    ]
+
+
+def test_a_held_objective_builds_nothing() -> None:
+    """A plan with no assemblies has no product: the objective is on hand."""
+    design = canvas_design("sbolcanvas_toggle.xml", "pTet_TU")
+    bench = Inventory(*cidar_bench().holdings, Holding(design))
+    plan = BuildPlanner(KIT).plan(design, bench)
+    assert plan.assemblies == ()
+    assert plan.plasmids == ()
+    assert plan.product is None
+
+
+def test_each_level_builds_its_own_plasmid() -> None:
+    promoter = Part(name="Promoter")
+    unit = TranscriptionUnit("Unit", promoter)
+    objective = Circuit("Design", unit, unit)
+    vector = Plasmid(name="Vector", roles=_VECTOR)
+    kit = PartKit(name="Catalog", components=(promoter, vector), acceptors=(vector,))
+    plan = BuildPlanner(kit).plan(objective, Inventory.entire(kit))
+
+    assert [assembly.level for assembly in plan.assemblies] == [1, 2]
+    first, second = plan.plasmids
+    assert [part.name for part in inserts_of(first)] == ["Promoter"]
+    assert inserts_of(second) == (unit, unit)
+    assert plan.product is not None
+    assert plan.product.name == "Design"
+
+
+def test_a_marker_comes_from_the_backbone() -> None:
+    (plasmid,) = toggle_plan().plasmids
+    assert plasmid_markers([plasmid], KIT.resistances) == {plasmid: "ampicillin"}
+
+
+def assembly_with(*sequences: str | None) -> Assembly:
+    """One assembly whose parts and backbone carry these elements."""
+    parts = tuple(
+        Part(
+            f"part{index}",
+            Role.PROMOTER,
+            sequences=(
+                () if text is None else (Sequence(elements=text, encoding=_IUPAC),)
+            ),
+        )
+        for index, text in enumerate(sequences[:-1])
+    )
+    tail = sequences[-1]
+    backbone = Definition(
+        name="Vector",
+        types=_DNA,
+        roles=_VECTOR,
+        sequences=() if tail is None else (Sequence(elements=tail, encoding=_IUPAC),),
+    )
+    return Assembly(1, TranscriptionUnit("Built", *parts), parts, backbone)
+
+
+def test_a_sequence_is_the_inputs_in_order() -> None:
+    plasmid = built_plasmid(assembly_with("AAA", "CCC", "GGG"))
+    (sequence,) = plasmid.sequences
+    assert sequence.elements == "AAACCCGGG"
+    assert sequence.encoding == _IUPAC
+
+
+def test_no_sequence_when_an_input_has_none() -> None:
+    """The shipped kits describe parts without elements, so this is the rule."""
+    assert built_plasmid(assembly_with("AAA", None, "GGG")).sequences == ()
+    assert built_plasmid(assembly_with("AAA", "CCC", None)).sequences == ()
+
+
+def test_no_sequence_when_the_kit_supplies_none() -> None:
+    (plasmid,) = toggle_plan().plasmids
+    assert plasmid.sequences == ()
+
+
+def test_no_sequence_when_encodings_disagree() -> None:
+    part = Part(
+        "protein",
+        Role.CDS,
+        sequences=(Sequence(elements="MGS", encoding="https://example.org/protein"),),
+    )
+    backbone = Definition(
+        name="Vector",
+        types=_DNA,
+        roles=_VECTOR,
+        sequences=(Sequence(elements="AAA", encoding=_IUPAC),),
+    )
+    assembly = Assembly(1, TranscriptionUnit("Built", part), (part,), backbone)
+    assert built_plasmid(assembly).sequences == ()
+
+
+def test_a_named_plasmid_keeps_that_name() -> None:
+    plasmid = built_plasmid(assembly_with("AAA", "GGG"), "pBuilt_AB")
+    assert plasmid.name == "pBuilt_AB"

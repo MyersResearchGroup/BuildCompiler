@@ -17,8 +17,8 @@ binding site the plan now uses.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
-from itertools import combinations
 from dataclasses import dataclass, replace
+from itertools import combinations
 
 from .catalog import ComponentKey, PartKit, component_key
 from .design import (
@@ -69,7 +69,9 @@ class Resolution:
     def undetermined(self) -> tuple[Choice, ...]:
         """Choices the design did not determine and a reviewer should check."""
         return tuple(
-            choice for choice in self.choices if choice.alternatives and not choice.named
+            choice
+            for choice in self.choices
+            if choice.alternatives and not choice.named
         )
 
 
@@ -367,9 +369,7 @@ def _shortfall(
             max((amounts.get(key) or 0) - charged.get(key, 0), 0) for key in members
         )
         if demand > supply:
-            found.append(
-                _Bottleneck(drawing, tuple(members.values()), demand, supply)
-            )
+            found.append(_Bottleneck(drawing, tuple(members.values()), demand, supply))
     if not found:
         return (
             Issue(
@@ -378,9 +378,7 @@ def _shortfall(
             ),
         )
     tightest = min(found, key=lambda item: (len(item.sites), len(item.members)))
-    asked = ", ".join(
-        dict.fromkeys(label(site.requested) for site in tightest.sites)
-    )
+    asked = ", ".join(dict.fromkeys(label(site.requested) for site in tightest.sites))
     return (
         Issue(
             IssueKind.SHORT_STOCK,

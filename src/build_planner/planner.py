@@ -23,6 +23,7 @@ from .design import (
     role_accession,
 )
 from .inventory import Inventory
+from .products import built_plasmid, plan_plasmids
 
 __all__ = [
     "Assembly",
@@ -98,6 +99,19 @@ class Plan:
 
     def at(self, level: int) -> tuple[Assembly, ...]:
         return tuple(item for item in self.assemblies if item.level == level)
+
+    @property
+    def plasmids(self) -> tuple[Plasmid, ...]:
+        """The plasmid each assembly builds, lowest level first."""
+        return plan_plasmids(self)
+
+    @property
+    def product(self) -> Plasmid | None:
+        """The plasmid that is the objective, or none when it is already held."""
+        for assembly in reversed(self.assemblies):
+            if assembly.product is self.objective:
+                return built_plasmid(assembly)
+        return None
 
     def compile(self, robot: LiquidHandler | None) -> tuple[Compilation, ...]:
         """Write one bundle per assembly.
