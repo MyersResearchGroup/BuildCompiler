@@ -94,7 +94,7 @@ class Writer:
                 for component in iter_components(objective)
             )
         )
-        emission = _Emission(self._namespace, self._bindings, components)
+        emission = Emission(self._namespace, self._bindings, components)
         return ExportedDesigns(
             emission.document(),
             tuple(emission.bindings[objective].identity for objective in objectives),
@@ -102,7 +102,7 @@ class Writer:
         )
 
 
-class _Emission:
+class Emission:
     """One document being written: its identities, and the triples so far."""
 
     def __init__(

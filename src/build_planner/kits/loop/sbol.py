@@ -6,7 +6,7 @@ from typing import Final
 
 from ...sbol.presets import KitPreset
 from ...sbol.records import Binding, DomainObject, catalog_bindings
-from .._resources import catalog_loader
+from ..resources import catalog_loader
 from . import plasmids
 
 _NAMESPACE = "https://github.com/MyersResearchGroup/BuildPlanner/kits/loop"

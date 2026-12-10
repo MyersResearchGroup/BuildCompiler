@@ -13,13 +13,16 @@ a kit chooses for an open leaf enters its step at level zero.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import TypeAlias
 
 from .catalog import ComponentKey
 from .design import DesignComponent, Feature, Order, Plasmid, is_plasmid_role, is_vector
 from .inventory import Bench
 from .issues import Issue, IssueKind, label
 
-Path = tuple[Feature, ...]
+__all__ = ["Input", "Open", "Path", "Step", "Survey", "Taken", "survey"]
+
+Path: TypeAlias = tuple[Feature, ...]
 
 
 @dataclass(frozen=True, slots=True)

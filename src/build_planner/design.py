@@ -107,14 +107,14 @@ Endpoint: TypeAlias = Feature | Annotation | str | None
 Precedence: TypeAlias = tuple[tuple[Endpoint, Endpoint], ...]
 
 
-class _Chain(Enum):
+class Chain(Enum):
     """The default precedence: each feature before the next, as given."""
 
     FEATURES = "features"
 
 
-CHAIN = _Chain.FEATURES
-PrecedenceInput: TypeAlias = Precedence | Literal[_Chain.FEATURES] | None
+CHAIN = Chain.FEATURES
+PrecedenceInput: TypeAlias = Precedence | Literal[Chain.FEATURES] | None
 
 
 def order_features(

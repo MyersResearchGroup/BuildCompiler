@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+__all__ = ["catalog_loader"]
+
 from collections.abc import Callable
 from importlib.resources import files
 

@@ -2,7 +2,7 @@
 
 Planning answers four questions in order. Whether each design is well formed
 where it has to be built, and which steps build it, depend on the design and
-the bench alone, so ``_survey`` answers them once. Which acceptor closes each
+the bench alone, so ``survey`` answers them once. Which acceptor closes each
 step, and which member of a kit supplies each part the design leaves open,
 depend on the kit, so they are answered for each kit in turn, against one
 ledger of the bench that also decides whether the bench covers it all.
@@ -17,14 +17,14 @@ from typing import NamedTuple
 from lab.compiler import Compilation
 from lab.equipment import LiquidHandler
 
-from ._choose import Site, Use, choose, sites
-from ._survey import Input, Step, Survey, Taken, survey
 from .catalog import PartKit
+from .choose import Site, Use, choose, sites
 from .compile import compile_plan
 from .design import DesignComponent, Plasmid
 from .inventory import Bench, Inventory
 from .issues import Issue, IssueKind, label
 from .products import built_plasmid
+from .survey import Input, Step, Survey, Taken, survey
 
 __all__ = ["Assembly", "BuildPlanner", "Choice", "Plan", "PlanError"]
 
@@ -148,14 +148,14 @@ class BuildPlanner:
         failures: list[Issue] = []
         for catalog in self.catalogs or (PartKit(name="inventory", components=()),):
             outcome = _attempt(surveyed, catalog, bench, selection, strict)
-            if isinstance(outcome, _Realized):
+            if isinstance(outcome, Realization):
                 assemblies, choices = outcome
                 return Plan(objectives, catalog, assemblies, choices)
             failures.extend(outcome)
         raise PlanError(tuple(failures))
 
 
-class _Realized(NamedTuple):
+class Realization(NamedTuple):
     """The assemblies one catalog runs, and the choices it made."""
 
     assemblies: tuple[Assembly, ...]
@@ -168,9 +168,9 @@ def _attempt(
     bench: Bench,
     selection: Sequence[str | None],
     strict: bool,
-) -> _Realized | list[Issue]:
+) -> Realization | list[Issue]:
     """Close each step and fill each open part from this catalog, or say why not."""
-    acceptors = _Acceptors(
+    acceptors = Acceptors(
         tuple(item for item in catalog.acceptors if bench.holds(item)),
         catalog.resistances,
         selection,
@@ -219,7 +219,7 @@ def _attempt(
         )
         for step in surveyed.steps
     )
-    return _Realized(assemblies, tuple(map(_choice, found, chosen)))
+    return Realization(assemblies, tuple(map(_choice, found, chosen)))
 
 
 def _choice(site: Site, member: DesignComponent) -> Choice:
@@ -237,7 +237,7 @@ def _wanted(selection: Sequence[str | None], level: int) -> str | None:
     return selection[level - 1] if level <= len(selection) else None
 
 
-class _Acceptors:
+class Acceptors:
     """Choose one stocked acceptor per assembly level, and keep the choice.
 
     A requested marker takes the first acceptor carrying it. Otherwise the level

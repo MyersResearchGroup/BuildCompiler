@@ -14,12 +14,14 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from itertools import combinations
 
-from ._survey import Open, Path
 from .catalog import ComponentKey, PartKit
 from .design import DesignComponent, Part
 from .inventory import Bench
 from .issues import Issue, IssueKind, label
+from .survey import Open, Path
 from .vocab import accessions
+
+__all__ = ["Site", "Use", "choose", "sites"]
 
 #: Past this many candidate pools, a shortfall is reported against all of
 #: them together rather than searched for its smallest cause.
