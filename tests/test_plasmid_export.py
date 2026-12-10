@@ -33,9 +33,7 @@ def bench() -> Inventory:
 def canvas_designs() -> tuple[tuple[DesignComponent, ...], Reader]:
     source = read_sbol((FILES / "sbolcanvas_toggle.xml").read_text())
     reader = Reader(source.document)
-    designs = tuple(
-        reader.read_design(uri) for uri in design_roots(source.document)
-    )
+    designs = tuple(reader.read_design(uri) for uri in design_roots(source.document))
     return designs, reader
 
 
@@ -58,12 +56,8 @@ def test_a_built_plasmid_writes_valid_sbol3() -> None:
     assert list(exported.document.validate()) == []
     record = exported.document.find(exported.objective_uri)
     assert isinstance(record, sbol3.Component)
-    assert "https://identifiers.org/SO:0000988" in [
-        str(item) for item in record.types
-    ]
-    assert "https://identifiers.org/SO:0000637" in [
-        str(role) for role in record.roles
-    ]
+    assert "https://identifiers.org/SO:0000988" in [str(item) for item in record.types]
+    assert "https://identifiers.org/SO:0000637" in [str(role) for role in record.roles]
 
 
 def test_a_written_plasmid_places_every_part_and_the_backbone() -> None:

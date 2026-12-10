@@ -33,7 +33,7 @@ from .design import (
 from .inventory import Inventory
 from .planner import Issue, IssueKind, label, stock
 
-__all__ = ["Choice", "Resolution", "resolve"]
+__all__ = ["Build", "Choice", "Resolution", "resolve", "resolve_all"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,11 +68,37 @@ class Resolution:
     @property
     def undetermined(self) -> tuple[Choice, ...]:
         """Choices the design did not determine and a reviewer should check."""
-        return tuple(
-            choice
-            for choice in self.choices
-            if choice.alternatives and not choice.named
-        )
+        return _undetermined(self.choices)
+
+
+@dataclass(frozen=True, slots=True)
+class Build:
+    """Designs realized together, so that they share one bench.
+
+    A document holds a construct per backbone, and building them all draws on
+    one bench. Resolving them together spends each holding once, which
+    resolving them one at a time cannot do.
+    """
+
+    designs: tuple[DesignComponent, ...]
+    kit: PartKit | None = None
+    choices: tuple[Choice, ...] = ()
+    issues: tuple[Issue, ...] = ()
+
+    @property
+    def resolved(self) -> bool:
+        return not self.issues
+
+    @property
+    def undetermined(self) -> tuple[Choice, ...]:
+        """Choices the designs did not determine and a reviewer should check."""
+        return _undetermined(self.choices)
+
+
+def _undetermined(choices: Iterable[Choice]) -> tuple[Choice, ...]:
+    return tuple(
+        choice for choice in choices if choice.alternatives and not choice.named
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -87,7 +113,7 @@ class _Bottleneck:
 
 @dataclass(frozen=True, slots=True)
 class _Site:
-    """One abstract part, the uses the design makes of it, and what fits."""
+    """One abstract part, the uses the designs make of it, and what fits."""
 
     requested: DesignComponent
     uses: int
@@ -108,19 +134,48 @@ def resolve(
     other part is matched by the names ``kit`` records for its members, and
     by role when no name matches. ``strict`` refuses a part whose role alone
     cannot narrow the kit to one member, rather than choosing among them.
+
+    Designs that will be built from one bench belong in one call to
+    ``resolve_all``, which spends each holding once across all of them.
     """
+    build = resolve_all((objective,), kit, inventory, strict=strict)
+    return Resolution(
+        build.designs[0] if build.designs else objective,
+        build.kit,
+        build.choices,
+        build.issues,
+    )
+
+
+def resolve_all(
+    objectives: Iterable[DesignComponent],
+    kit: PartKit,
+    inventory: Inventory,
+    *,
+    strict: bool = False,
+) -> Build:
+    """Realize several designs against one kit and one bench together.
+
+    A holding spent on one design is not available to the next, so the search
+    covers every design at once: a bench that can supply either design alone
+    but not both is reported rather than planned twice.
+    """
+    designs = tuple(objectives)
+    if not designs:
+        return Build((), kit)
     identities = dict(kit.identities)
     amounts = stock(inventory, identities)
-    sites = _sites(objective, kit, identities, amounts)
+    sites = _sites(designs, kit, identities, amounts)
     refusals = _refusals(sites, strict)
     if refusals:
-        return Resolution(objective, kit, issues=refusals)
+        return Build(designs, kit, issues=refusals)
 
-    charged = _charged(objective, sites, identities, amounts)
+    charged = _charged(designs, sites, identities, amounts)
     chosen = _search(sites, amounts, charged, identities)
     if chosen is None:
-        shortfall = _shortfall(sites, amounts, charged, identities)
-        return Resolution(objective, kit, issues=shortfall)
+        return Build(
+            designs, kit, issues=_shortfall(sites, amounts, charged, identities)
+        )
 
     choices = tuple(
         Choice(
@@ -136,23 +191,27 @@ def resolve(
         component_key(site.requested, identities): member
         for site, member in zip(sites, chosen)
     }
-    return Resolution(_rebuild(objective, selection, identities), kit, choices)
+    return Build(
+        tuple(_rebuild(design, selection, identities) for design in designs),
+        kit,
+        choices,
+    )
 
 
 def _sites(
-    objective: DesignComponent,
+    objectives: Sequence[DesignComponent],
     kit: PartKit,
     identities: Mapping[DesignComponent, str],
     amounts: Mapping[ComponentKey, int | None],
 ) -> tuple[_Site, ...]:
-    """Find the abstract parts in a design, each with the members that fit.
+    """Find the abstract parts in these designs, each with the members that fit.
 
     Two sites that place one part object are one site: a design element is
-    one part, however many times it is placed.
+    one part, however many times it is placed, in however many designs.
     """
     uses: dict[ComponentKey, int] = {}
     requested: dict[ComponentKey, DesignComponent] = {}
-    for part in _leaves(objective):
+    for part in (leaf for design in objectives for leaf in _leaves(design)):
         if not _is_abstract(part, kit, identities, amounts):
             continue
         key = component_key(part, identities)
@@ -287,15 +346,15 @@ def _names(members: Iterable[DesignComponent]) -> str:
 
 
 def _charged(
-    objective: DesignComponent,
+    objectives: Sequence[DesignComponent],
     sites: Sequence[_Site],
     identities: Mapping[DesignComponent, str],
     amounts: Mapping[ComponentKey, int | None],
 ) -> dict[ComponentKey, int]:
-    """Count what the design already spends on parts resolving cannot move."""
+    """Count what the designs already spend on parts resolving cannot move."""
     abstract = {component_key(site.requested, identities) for site in sites}
     charged: dict[ComponentKey, int] = {}
-    for part in _leaves(objective):
+    for part in (leaf for design in objectives for leaf in _leaves(design)):
         key = component_key(part, identities)
         if key in abstract or key not in amounts:
             continue
@@ -374,7 +433,7 @@ def _shortfall(
         return (
             Issue(
                 IssueKind.SHORT_STOCK,
-                "The bench cannot supply every part of this design at once.",
+                "The bench cannot supply every part of this build at once.",
             ),
         )
     tightest = min(found, key=lambda item: (len(item.sites), len(item.members)))
@@ -382,7 +441,7 @@ def _shortfall(
     return (
         Issue(
             IssueKind.SHORT_STOCK,
-            f"This design needs {tightest.demand} of {asked} and the bench "
+            f"This build needs {tightest.demand} of {asked} and the bench "
             f"holds {tightest.supply} between {_names(tightest.members)}.",
         ),
     )

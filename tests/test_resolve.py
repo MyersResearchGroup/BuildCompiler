@@ -12,6 +12,7 @@ from build_planner import (
     Role,
     TranscriptionUnit,
     resolve,
+    resolve_all,
 )
 from build_planner.design import DesignComponent, Order
 from build_planner.kits import moclo
@@ -146,7 +147,7 @@ def test_a_bench_too_thin_names_what_runs_out() -> None:
     (issue,) = outcome.issues
     assert issue.kind is IssueKind.SHORT_STOCK
     assert issue.message == (
-        "This design needs 2 of RBS and the bench holds 1 between B0034."
+        "This build needs 2 of RBS and the bench holds 1 between B0034."
     )
 
 
@@ -212,3 +213,44 @@ def test_resolving_twice_decides_the_same_way() -> None:
     assert [choice.member for choice in first.choices] == [
         choice.member for choice in second.choices
     ]
+
+
+def test_designs_built_together_share_one_bench() -> None:
+    """Either unit alone fits on one B0034; the two of them do not."""
+    designs = canvas_designs("sbolcanvas_toggle.xml")
+    thin = stocked(B0034=1)
+    assert resolve(designs["pTet_TU"], KIT, thin).resolved
+    assert resolve(designs["pLac_TU"], KIT, thin).resolved is False
+
+    together = resolve_all(designs.values(), KIT, thin)
+    assert not together.resolved
+    (issue,) = together.issues
+    assert issue.kind is IssueKind.SHORT_STOCK
+
+
+def test_designs_built_together_spend_each_holding_once() -> None:
+    """The toggle draws three ribosome binding sites across its two units."""
+    designs = canvas_designs("sbolcanvas_toggle.xml")
+    enough = resolve_all(designs.values(), KIT, stocked(B0034=3))
+    assert enough.resolved, enough.issues
+    assert len(enough.designs) == 2
+    assert (
+        sum(choice.uses for choice in enough.choices if choice.member is PARTS.B0034)
+        == 3
+    )
+
+    assert not resolve_all(designs.values(), KIT, stocked(B0034=2)).resolved
+
+
+def test_one_part_shared_across_designs_is_one_choice() -> None:
+    """Two designs placing one part object make one decision about it."""
+    shared = Part("RBS", Role.RBS)
+    build = resolve_all((unit(shared), unit(shared)), KIT, stocked(B0034=4))
+    (choice,) = build.choices
+    assert choice.uses == 2
+
+
+def test_resolving_no_designs_decides_nothing() -> None:
+    build = resolve_all((), KIT, stocked())
+    assert build.designs == ()
+    assert build.resolved
