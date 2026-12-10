@@ -15,13 +15,15 @@ from itertools import pairwise
 from types import EllipsisType
 from typing import TypeAlias, TypeGuard
 
-_DNA = ("https://identifiers.org/SBO:0000251",)
-_VECTOR_ROLE = "https://identifiers.org/SO:0000755"
-_PLASMID_ROLES = frozenset(
-    {
-        "https://identifiers.org/SO:0000155",
-        "https://identifiers.org/SO:0000637",
-    }
+from .vocab import (
+    DNA,
+    PLASMID_ROLES,
+    SO_RECOGNITION_SITE,
+    SO_VECTOR,
+    Role,
+    accessions,
+    role_accession,
+    role_uri,
 )
 
 
@@ -30,36 +32,6 @@ class Order(StrEnum):
     UNSPECIFIED = "unspecified"
     CYCLIC = "cyclic"
     UNRESOLVED = "unresolved"
-
-
-class Role(StrEnum):
-    PROMOTER = "https://identifiers.org/SO:0000167"
-    RBS = "https://identifiers.org/SO:0000139"
-    CDS = "https://identifiers.org/SO:0000316"
-    TERMINATOR = "https://identifiers.org/SO:0000141"
-
-
-def role_uri(role: Role | str) -> str:
-    """Return the identifiers.org form of a Sequence Ontology role."""
-    accession = role_accession(str(role))
-    if accession.startswith("SO:"):
-        return f"https://identifiers.org/{accession}"
-    return accession
-
-
-def role_accession(role: str) -> str:
-    for scheme in ("http://", "https://"):
-        for namespace in (
-            "identifiers.org/so/",
-            "identifiers.org/",
-            "purl.obolibrary.org/obo/",
-        ):
-            prefix = scheme + namespace
-            if role.startswith(prefix):
-                accession = role.removeprefix(prefix).replace("SO_", "SO:")
-                if accession.startswith("SO:"):
-                    return accession
-    return role
 
 
 @dataclass(frozen=True, slots=True, eq=False)
@@ -149,10 +121,10 @@ def _sequences(sequence: str | Sequence | None) -> tuple[Sequence, ...]:
 
 def _as_role(role: str) -> Role | str:
     uri = role_uri(role)
-    for item in Role:
-        if item.value == uri:
-            return item
-    return uri
+    try:
+        return Role(uri)
+    except ValueError:
+        return uri
 
 
 Endpoint: TypeAlias = Feature | Annotation | str | None
@@ -325,7 +297,7 @@ class Part(Component):
                 raise ValueError("role must agree with roles")
             roles = roles or (uri,)
         if (role is not None or len(roles) == 1) and not types:
-            types = _DNA
+            types = DNA
         Component.__init__(
             self,
             name,
@@ -553,17 +525,15 @@ def roles_of(node: object) -> tuple[str, ...]:
 
 
 def has_role(node: object, role: Role | str) -> bool:
-    accession = role_accession(role_uri(role))
-    return any(role_accession(item) == accession for item in roles_of(node))
+    return role_accession(role_uri(role)) in accessions(roles_of(node))
 
 
 def is_plasmid_role(node: object) -> bool:
-    accessions = {role_accession(role) for role in roles_of(node)}
-    return bool(accessions & {role_accession(role) for role in _PLASMID_ROLES})
+    return not PLASMID_ROLES.isdisjoint(accessions(roles_of(node)))
 
 
 def is_vector(node: object) -> bool:
-    return has_role(node, _VECTOR_ROLE)
+    return has_role(node, SO_VECTOR)
 
 
 def features_with_role(node: object, role: str) -> tuple[Feature, ...]:
@@ -571,7 +541,7 @@ def features_with_role(node: object, role: str) -> tuple[Feature, ...]:
     return tuple(
         feature
         for feature in features_of(node)
-        if any(role_accession(item) == accession for item in feature.roles)
+        if accession in accessions(feature.roles)
     )
 
 
@@ -581,12 +551,9 @@ def annotations_of(node: object) -> tuple[Annotation, ...]:
 
 def recognition_sites(node: object) -> tuple[Feature | Annotation, ...]:
     """Features and annotations whose roles include a recognition site."""
-    accession = role_accession("SO:0001687")
-    sites: list[Feature | Annotation] = []
-    for feature in features_of(node):
-        if any(role_accession(item) == accession for item in feature.roles):
-            sites.append(feature)
-    for note in annotations_of(node):
-        if any(role_accession(item) == accession for item in note.roles):
-            sites.append(note)
-    return tuple(sites)
+    accession = role_accession(SO_RECOGNITION_SITE)
+    return tuple(
+        item
+        for item in (*features_of(node), *annotations_of(node))
+        if accession in accessions(item.roles)
+    )

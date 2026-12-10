@@ -7,7 +7,6 @@ from .design import (
     Feature,
     Part,
     Plasmid,
-    Role,
     Sequence,
     TranscriptionUnit,
 )
@@ -15,6 +14,7 @@ from .inventory import CompetentCells, Holding, Inventory
 from .issues import Issue, IssueKind
 from .planner import Assembly, BuildPlanner, Plan, PlanError
 from .resolve import Build, Choice, Resolution, resolve, resolve_all
+from .vocab import Role
 
 __all__ = [
     "Assembly",

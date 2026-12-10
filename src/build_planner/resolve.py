@@ -28,10 +28,10 @@ from .design import (
     Part,
     TranscriptionUnit,
     is_component,
-    role_accession,
 )
 from .inventory import Inventory, stock
 from .issues import Issue, IssueKind, label
+from .vocab import accessions
 
 __all__ = ["Build", "Choice", "Resolution", "resolve", "resolve_all"]
 
@@ -277,19 +277,15 @@ def _candidates(
     """
     named = tuple(kit.named(part.name or ""))
     pool = named or kit.components
-    roles = {role_accession(role) for role in part.roles}
+    roles = accessions(part.roles)
     fitting = tuple(
         member
         for member in pool
         if not member.features
         and _stocked(member, identities, amounts)
-        and (not roles or not roles.isdisjoint(_roles(member)))
+        and (not roles or not roles.isdisjoint(accessions(member.roles)))
     )
     return fitting, bool(named)
-
-
-def _roles(member: DesignComponent) -> set[str]:
-    return {role_accession(role) for role in member.roles}
 
 
 def _stocked(

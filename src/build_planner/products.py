@@ -24,6 +24,7 @@ from .design import (
     Sequence,
     is_vector,
 )
+from .vocab import CIRCULAR_DNA, SO_ENGINEERED_PLASMID
 
 if TYPE_CHECKING:
     from .planner import Assembly, Plan
@@ -35,12 +36,6 @@ __all__ = [
     "plan_plasmids",
     "plasmid_markers",
 ]
-
-_CIRCULAR = (
-    "https://identifiers.org/SBO:0000251",
-    "https://identifiers.org/SO:0000988",
-)
-_ENGINEERED_PLASMID = ("https://identifiers.org/SO:0000637",)
 
 
 def built_plasmid(assembly: Assembly, name: str | None = None) -> Plasmid:
@@ -55,8 +50,8 @@ def built_plasmid(assembly: Assembly, name: str | None = None) -> Plasmid:
     product = assembly.product
     return Plasmid(
         name=name if name is not None else product.name,
-        types=_CIRCULAR,
-        roles=_ENGINEERED_PLASMID,
+        types=CIRCULAR_DNA,
+        roles=(SO_ENGINEERED_PLASMID,),
         features=(*inserts, backbone),
         sequences=_joined(assembly.parts, assembly.backbone),
         display_id=product.display_id,

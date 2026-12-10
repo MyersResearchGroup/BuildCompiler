@@ -3,177 +3,156 @@
 from typing import Final
 
 from ...design import Definition, Feature, Part
-
-_DNA = ("https://identifiers.org/SBO:0000251",)
-
-_PROMOTER = ("https://identifiers.org/SO:0000167",)
-
-_RIBOSOME_BINDING_SITE = ("https://identifiers.org/SO:0000139",)
-
-_CODING_SEQUENCE = ("https://identifiers.org/SO:0000316",)
-
-_FUSION_SITE = ("https://identifiers.org/SO:0001953",)
-
-AraC_u43_Arabinose: Final = Definition(
-    name="AraC+Arabinose", types=("https://identifiers.org/SBO:0000253",)
+from ...vocab import (
+    CIRCULAR_DNA,
+    DNA,
+    SBO_COMPLEX,
+    SBO_FUNCTIONAL_ENTITY,
+    SBO_PROTEIN,
+    SBO_SIMPLE_CHEMICAL,
+    SO_CDS,
+    SO_ENGINEERED_REGION,
+    SO_FUSION_SITE,
+    SO_ORIGIN_OF_REPLICATION,
+    SO_PROMOTER,
+    SO_RBS,
+    SO_SEQUENCE_FEATURE,
+    SO_TERMINATOR,
+    SO_VECTOR,
 )
 
-Arabinose: Final = Definition(
-    name="Arabinose", types=("https://identifiers.org/SBO:0000247",)
-)
+AraC_u43_Arabinose: Final = Definition(name="AraC+Arabinose", types=(SBO_COMPLEX,))
 
-C0080_AraC: Final = Definition(
-    name="C0080_AraC", types=("https://identifiers.org/SBO:0000252",)
-)
+Arabinose: Final = Definition(name="Arabinose", types=(SBO_SIMPLE_CHEMICAL,))
 
-B0015: Final = Part(
-    name="B0015", types=_DNA, roles=("https://identifiers.org/SO:0000141",)
-)
+C0080_AraC: Final = Definition(name="C0080_AraC", types=(SBO_PROTEIN,))
 
-B0032: Final = Part(name="B0032", types=_DNA, roles=_RIBOSOME_BINDING_SITE)
+B0015: Final = Part(name="B0015", types=DNA, roles=(SO_TERMINATOR,))
 
-B0033: Final = Part(name="B0033", types=_DNA, roles=_RIBOSOME_BINDING_SITE)
+B0032: Final = Part(name="B0032", types=DNA, roles=(SO_RBS,))
 
-B0034: Final = Part(name="B0034", types=_DNA, roles=_RIBOSOME_BINDING_SITE)
+B0033: Final = Part(name="B0033", types=DNA, roles=(SO_RBS,))
 
-BCD12: Final = Part(name="BCD12", types=_DNA, roles=_RIBOSOME_BINDING_SITE)
+B0034: Final = Part(name="B0034", types=DNA, roles=(SO_RBS,))
 
-BCD2: Final = Part(name="BCD2", types=_DNA, roles=_RIBOSOME_BINDING_SITE)
+BCD12: Final = Part(name="BCD12", types=DNA, roles=(SO_RBS,))
 
-BCD8: Final = Part(name="BCD8", types=_DNA, roles=_RIBOSOME_BINDING_SITE)
+BCD2: Final = Part(name="BCD2", types=DNA, roles=(SO_RBS,))
 
-C0012m_LacI: Final = Definition(
-    name="C0012m_LacI", types=("https://identifiers.org/SBO:0000252",)
-)
+BCD8: Final = Part(name="BCD8", types=DNA, roles=(SO_RBS,))
 
-C0012m_laclI: Final = Part(name="C0012m_laclI", types=_DNA, roles=_CODING_SEQUENCE)
+C0012m_LacI: Final = Definition(name="C0012m_LacI", types=(SBO_PROTEIN,))
 
-C0040_TetR: Final = Definition(
-    name="C0040_TetR", types=("https://identifiers.org/SBO:0000252",)
-)
+C0012m_laclI: Final = Part(name="C0012m_laclI", types=DNA, roles=(SO_CDS,))
 
-C0040_tetR: Final = Part(name="C0040_tetR", types=_DNA, roles=_CODING_SEQUENCE)
+C0040_TetR: Final = Definition(name="C0040_TetR", types=(SBO_PROTEIN,))
 
-C0062_LuxR: Final = Definition(
-    name="C0062_LuxR", types=("https://identifiers.org/SBO:0000252",)
-)
+C0040_tetR: Final = Part(name="C0040_tetR", types=DNA, roles=(SO_CDS,))
 
-C0062_luxR: Final = Part(name="C0062_luxR", types=_DNA, roles=_CODING_SEQUENCE)
+C0062_LuxR: Final = Definition(name="C0062_LuxR", types=(SBO_PROTEIN,))
 
-C0080_araC: Final = Part(name="C0080_araC", types=_DNA, roles=_CODING_SEQUENCE)
+C0062_luxR: Final = Part(name="C0062_luxR", types=DNA, roles=(SO_CDS,))
 
-C6_HSL: Final = Definition(
-    name="C6_HSL", types=("https://identifiers.org/SBO:0000247",)
-)
+C0080_araC: Final = Part(name="C0080_araC", types=DNA, roles=(SO_CDS,))
 
-CRE: Final = Definition(name="CRE", types=("https://identifiers.org/SBO:0000252",))
+C6_HSL: Final = Definition(name="C6_HSL", types=(SBO_SIMPLE_CHEMICAL,))
 
-E0030_YFP: Final = Definition(
-    name="E0030_YFP", types=("https://identifiers.org/SBO:0000252",)
-)
+CRE: Final = Definition(name="CRE", types=(SBO_PROTEIN,))
 
-E0030_yfp: Final = Part(name="E0030_yfp", types=_DNA, roles=_CODING_SEQUENCE)
+E0030_YFP: Final = Definition(name="E0030_YFP", types=(SBO_PROTEIN,))
 
-E0040m_GFP: Final = Definition(
-    name="E0040m_GFP", types=("https://identifiers.org/SBO:0000252",)
-)
+E0030_yfp: Final = Part(name="E0030_yfp", types=DNA, roles=(SO_CDS,))
 
-E0040m_gfp: Final = Part(name="E0040m_gfp", types=_DNA, roles=_CODING_SEQUENCE)
+E0040m_GFP: Final = Definition(name="E0040m_GFP", types=(SBO_PROTEIN,))
 
-E1010m_RFP: Final = Definition(
-    name="E1010m_RFP", types=("https://identifiers.org/SBO:0000252",)
-)
+E0040m_gfp: Final = Part(name="E0040m_gfp", types=DNA, roles=(SO_CDS,))
 
-E1010m_rfp: Final = Part(name="E1010m_rfp", types=_DNA, roles=_CODING_SEQUENCE)
+E1010m_RFP: Final = Definition(name="E1010m_RFP", types=(SBO_PROTEIN,))
 
-Fusion_Site_A: Final = Part(name="Fusion_Site_A", types=_DNA, roles=_FUSION_SITE)
+E1010m_rfp: Final = Part(name="E1010m_rfp", types=DNA, roles=(SO_CDS,))
 
-Fusion_Site_B: Final = Part(name="Fusion_Site_B", types=_DNA, roles=_FUSION_SITE)
+Fusion_Site_A: Final = Part(name="Fusion_Site_A", types=DNA, roles=(SO_FUSION_SITE,))
 
-Fusion_Site_C: Final = Part(name="Fusion_Site_C", types=_DNA, roles=_FUSION_SITE)
+Fusion_Site_B: Final = Part(name="Fusion_Site_B", types=DNA, roles=(SO_FUSION_SITE,))
 
-Fusion_Site_D: Final = Part(name="Fusion_Site_D", types=_DNA, roles=_FUSION_SITE)
+Fusion_Site_C: Final = Part(name="Fusion_Site_C", types=DNA, roles=(SO_FUSION_SITE,))
 
-Fusion_Site_E: Final = Part(name="Fusion_Site_E", types=_DNA, roles=_FUSION_SITE)
+Fusion_Site_D: Final = Part(name="Fusion_Site_D", types=DNA, roles=(SO_FUSION_SITE,))
 
-Fusion_Site_F: Final = Part(name="Fusion_Site_F", types=_DNA, roles=_FUSION_SITE)
+Fusion_Site_E: Final = Part(name="Fusion_Site_E", types=DNA, roles=(SO_FUSION_SITE,))
 
-Fusion_Site_G: Final = Part(name="Fusion_Site_G", types=_DNA, roles=_FUSION_SITE)
+Fusion_Site_F: Final = Part(name="Fusion_Site_F", types=DNA, roles=(SO_FUSION_SITE,))
 
-Fusion_Site_H: Final = Part(name="Fusion_Site_H", types=_DNA, roles=_FUSION_SITE)
+Fusion_Site_G: Final = Part(name="Fusion_Site_G", types=DNA, roles=(SO_FUSION_SITE,))
 
-I13453_pBAD: Final = Part(name="I13453_pBAD", types=_DNA, roles=_PROMOTER)
+Fusion_Site_H: Final = Part(name="Fusion_Site_H", types=DNA, roles=(SO_FUSION_SITE,))
 
-IPTG: Final = Definition(name="IPTG", types=("https://identifiers.org/SBO:0000247",))
+I13453_pBAD: Final = Part(name="I13453_pBAD", types=DNA, roles=(SO_PROMOTER,))
 
-J23100: Final = Part(name="J23100", types=_DNA, roles=_PROMOTER)
+IPTG: Final = Definition(name="IPTG", types=(SBO_SIMPLE_CHEMICAL,))
 
-J23102: Final = Part(name="J23102", types=_DNA, roles=_PROMOTER)
+J23100: Final = Part(name="J23100", types=DNA, roles=(SO_PROMOTER,))
 
-J23103: Final = Part(name="J23103", types=_DNA, roles=_PROMOTER)
+J23102: Final = Part(name="J23102", types=DNA, roles=(SO_PROMOTER,))
 
-J23106: Final = Part(name="J23106", types=_DNA, roles=_PROMOTER)
+J23103: Final = Part(name="J23103", types=DNA, roles=(SO_PROMOTER,))
 
-J23107: Final = Part(name="J23107", types=_DNA, roles=_PROMOTER)
+J23106: Final = Part(name="J23106", types=DNA, roles=(SO_PROMOTER,))
 
-J23116: Final = Part(name="J23116", types=_DNA, roles=_PROMOTER)
+J23107: Final = Part(name="J23107", types=DNA, roles=(SO_PROMOTER,))
 
-LacI_u43_IPTG: Final = Definition(
-    name="LacI+IPTG", types=("https://identifiers.org/SBO:0000253",)
-)
+J23116: Final = Part(name="J23116", types=DNA, roles=(SO_PROMOTER,))
+
+LacI_u43_IPTG: Final = Definition(name="LacI+IPTG", types=(SBO_COMPLEX,))
 
 LacZ_cassette: Final = Definition(
-    name="LacZ_cassette", types=_DNA, roles=("https://identifiers.org/SO:0000804",)
+    name="LacZ_cassette", types=DNA, roles=(SO_ENGINEERED_REGION,)
 )
 
 LacZ_cassette2: Final = Definition(
-    name="LacZ_cassette2", types=_DNA, roles=("https://identifiers.org/SO:0000804",)
+    name="LacZ_cassette2", types=DNA, roles=(SO_ENGINEERED_REGION,)
 )
 
-LuxR_u43_C6_HSL: Final = Definition(
-    name="LuxR+C6_HSL", types=("https://identifiers.org/SBO:0000253",)
-)
+LuxR_u43_C6_HSL: Final = Definition(name="LuxR+C6_HSL", types=(SBO_COMPLEX,))
 
-R0010_pLacI: Final = Part(name="R0010_pLacI", types=_DNA, roles=_PROMOTER)
+R0010_pLacI: Final = Part(name="R0010_pLacI", types=DNA, roles=(SO_PROMOTER,))
 
-R0040_pTet: Final = Part(name="R0040_pTet", types=_DNA, roles=_PROMOTER)
+R0040_pTet: Final = Part(name="R0040_pTet", types=DNA, roles=(SO_PROMOTER,))
 
-R0063_pLuxR_pR: Final = Part(name="R0063_pLuxR-pR", types=_DNA, roles=_PROMOTER)
+R0063_pLuxR_pR: Final = Part(name="R0063_pLuxR-pR", types=DNA, roles=(SO_PROMOTER,))
 
-TetR_u43_aTc: Final = Definition(
-    name="TetR+aTc", types=("https://identifiers.org/SBO:0000253",)
-)
+TetR_u43_aTc: Final = Definition(name="TetR+aTc", types=(SBO_COMPLEX,))
 
-aTc: Final = Definition(name="aTc", types=("https://identifiers.org/SBO:0000247",))
+aTc: Final = Definition(name="aTc", types=(SBO_SIMPLE_CHEMICAL,))
 
 amp_region: Final = Definition(
-    types=_DNA,
+    types=DNA,
     roles=(
-        "https://identifiers.org/SO:0000804",
+        SO_ENGINEERED_REGION,
         "https://identifiers.org/ncit/NCIT:C17449",
     ),
 )
 
-cre: Final = Part(name="cre", types=_DNA, roles=_CODING_SEQUENCE)
+cre: Final = Part(name="cre", types=DNA, roles=(SO_CDS,))
 
 origin_of_replication_pSB1A2: Final = Definition(
-    types=_DNA, roles=("https://identifiers.org/SO:0000296",)
+    types=DNA, roles=(SO_ORIGIN_OF_REPLICATION,)
 )
 
 kan_region: Final = Definition(
-    types=_DNA,
+    types=DNA,
     roles=(
-        "https://identifiers.org/SO:0000804",
+        SO_ENGINEERED_REGION,
         "https://identifiers.org/ncit/NCIT:C17449",
     ),
 )
 
-eBFP2: Final = Definition(name="eBFP2", types=("https://identifiers.org/SBO:0000252",))
+eBFP2: Final = Definition(name="eBFP2", types=(SBO_PROTEIN,))
 
-ebfp2: Final = Part(name="ebfp2", types=_DNA, roles=_CODING_SEQUENCE)
+ebfp2: Final = Part(name="ebfp2", types=DNA, roles=(SO_CDS,))
 
 AraC_u43_Arabinose_complex_formation: Final = Definition(
-    types=("https://identifiers.org/SBO:0000241",),
+    types=(SBO_FUNCTIONAL_ENTITY,),
     features=(
         Feature(part=AraC_u43_Arabinose),
         Feature(part=Arabinose),
@@ -183,7 +162,7 @@ AraC_u43_Arabinose_complex_formation: Final = Definition(
 )
 
 C0012m_laclI_C0012m_LacI: Final = Definition(
-    types=("https://identifiers.org/SBO:0000241",),
+    types=(SBO_FUNCTIONAL_ENTITY,),
     features=(
         Feature(part=C0012m_LacI),
         Feature(part=C0012m_laclI),
@@ -192,7 +171,7 @@ C0012m_laclI_C0012m_LacI: Final = Definition(
 )
 
 C0040_tetR_C0040_TetR: Final = Definition(
-    types=("https://identifiers.org/SBO:0000241",),
+    types=(SBO_FUNCTIONAL_ENTITY,),
     features=(
         Feature(part=C0040_TetR),
         Feature(part=C0040_tetR),
@@ -201,7 +180,7 @@ C0040_tetR_C0040_TetR: Final = Definition(
 )
 
 C0062_luxR_C0062_LuxR: Final = Definition(
-    types=("https://identifiers.org/SBO:0000241",),
+    types=(SBO_FUNCTIONAL_ENTITY,),
     features=(
         Feature(part=C0062_LuxR),
         Feature(part=C0062_luxR),
@@ -210,7 +189,7 @@ C0062_luxR_C0062_LuxR: Final = Definition(
 )
 
 C0080_araC_C0080_AraC: Final = Definition(
-    types=("https://identifiers.org/SBO:0000241",),
+    types=(SBO_FUNCTIONAL_ENTITY,),
     features=(
         Feature(part=C0080_AraC),
         Feature(part=C0080_araC),
@@ -219,7 +198,7 @@ C0080_araC_C0080_AraC: Final = Definition(
 )
 
 E0030_yfp_E0030_YFP: Final = Definition(
-    types=("https://identifiers.org/SBO:0000241",),
+    types=(SBO_FUNCTIONAL_ENTITY,),
     features=(
         Feature(part=E0030_YFP),
         Feature(part=E0030_yfp),
@@ -228,7 +207,7 @@ E0030_yfp_E0030_YFP: Final = Definition(
 )
 
 E0040m_gfp_E0040m_GFP: Final = Definition(
-    types=("https://identifiers.org/SBO:0000241",),
+    types=(SBO_FUNCTIONAL_ENTITY,),
     features=(
         Feature(part=E0040m_GFP),
         Feature(part=E0040m_gfp),
@@ -237,7 +216,7 @@ E0040m_gfp_E0040m_GFP: Final = Definition(
 )
 
 E1010m_rfp_E1010m_RFP: Final = Definition(
-    types=("https://identifiers.org/SBO:0000241",),
+    types=(SBO_FUNCTIONAL_ENTITY,),
     features=(
         Feature(part=E1010m_RFP),
         Feature(part=E1010m_rfp),
@@ -246,7 +225,7 @@ E1010m_rfp_E1010m_RFP: Final = Definition(
 )
 
 LacI_u43_IPTG_complex_formation: Final = Definition(
-    types=("https://identifiers.org/SBO:0000241",),
+    types=(SBO_FUNCTIONAL_ENTITY,),
     features=(
         Feature(part=C0012m_LacI),
         Feature(part=IPTG),
@@ -257,14 +236,14 @@ LacI_u43_IPTG_complex_formation: Final = Definition(
 
 NfMLZo6X: Final = Definition(
     name=" ",
-    types=_DNA,
-    roles=("https://identifiers.org/SO:0000110",),
+    types=DNA,
+    roles=(SO_SEQUENCE_FEATURE,),
     features=(Feature(part=LacZ_cassette2),),
     constraints=(),
 )
 
 LuxR_u43_C6_HSL_complex_formation: Final = Definition(
-    types=("https://identifiers.org/SBO:0000241",),
+    types=(SBO_FUNCTIONAL_ENTITY,),
     features=(
         Feature(part=C0062_LuxR),
         Feature(part=C6_HSL),
@@ -274,7 +253,7 @@ LuxR_u43_C6_HSL_complex_formation: Final = Definition(
 )
 
 TetR_u43_aTc_complex_formation: Final = Definition(
-    types=("https://identifiers.org/SBO:0000241",),
+    types=(SBO_FUNCTIONAL_ENTITY,),
     features=(
         Feature(part=C0040_TetR),
         Feature(part=TetR_u43_aTc),
@@ -284,7 +263,7 @@ TetR_u43_aTc_complex_formation: Final = Definition(
 )
 
 cre_CRE: Final = Definition(
-    types=("https://identifiers.org/SBO:0000241",),
+    types=(SBO_FUNCTIONAL_ENTITY,),
     features=(
         Feature(part=CRE),
         Feature(part=cre),
@@ -293,8 +272,8 @@ cre_CRE: Final = Definition(
 )
 
 dva_backbone_core: Final = Definition(
-    types=_DNA,
-    roles=("https://identifiers.org/SO:0000755",),
+    types=DNA,
+    roles=(SO_VECTOR,),
     features=(
         Feature(part=amp_region),
         Feature(part=origin_of_replication_pSB1A2),
@@ -303,8 +282,8 @@ dva_backbone_core: Final = Definition(
 )
 
 dvk_backbone_core: Final = Definition(
-    types=_DNA,
-    roles=("https://identifiers.org/SO:0000755",),
+    types=DNA,
+    roles=(SO_VECTOR,),
     features=(
         Feature(part=kan_region),
         Feature(part=origin_of_replication_pSB1A2),
@@ -313,7 +292,7 @@ dvk_backbone_core: Final = Definition(
 )
 
 ebfp2_eBFP2: Final = Definition(
-    types=("https://identifiers.org/SBO:0000241",),
+    types=(SBO_FUNCTIONAL_ENTITY,),
     features=(
         Feature(part=eBFP2),
         Feature(part=ebfp2),
@@ -323,9 +302,9 @@ ebfp2_eBFP2: Final = Definition(
 
 DVA_AF: Final = Definition(
     name=" DVA_AF",
-    types=("https://identifiers.org/SBO:0000251", "https://identifiers.org/SO:0000988"),
+    types=CIRCULAR_DNA,
     roles=(
-        "https://identifiers.org/SO:0000804",
+        SO_ENGINEERED_REGION,
         "https://identifiers.org/ncit/NCIT:C1919",
     ),
     features=(
@@ -339,9 +318,9 @@ DVA_AF: Final = Definition(
 
 DVA_AF2: Final = Definition(
     name=" DVA_AF2",
-    types=("https://identifiers.org/SBO:0000251", "https://identifiers.org/SO:0000988"),
+    types=CIRCULAR_DNA,
     roles=(
-        "https://identifiers.org/SO:0000804",
+        SO_ENGINEERED_REGION,
         "https://identifiers.org/ncit/NCIT:C1919",
     ),
     features=(
@@ -355,9 +334,9 @@ DVA_AF2: Final = Definition(
 
 DVK_AE: Final = Definition(
     name=" DVK_AE",
-    types=("https://identifiers.org/SBO:0000251", "https://identifiers.org/SO:0000988"),
+    types=CIRCULAR_DNA,
     roles=(
-        "https://identifiers.org/SO:0000804",
+        SO_ENGINEERED_REGION,
         "https://identifiers.org/ncit/NCIT:C1919",
     ),
     features=(
@@ -371,9 +350,9 @@ DVK_AE: Final = Definition(
 
 DVK_EF: Final = Definition(
     name="DVK_EF",
-    types=("https://identifiers.org/SBO:0000251", "https://identifiers.org/SO:0000988"),
+    types=CIRCULAR_DNA,
     roles=(
-        "https://identifiers.org/SO:0000804",
+        SO_ENGINEERED_REGION,
         "https://identifiers.org/ncit/NCIT:C1919",
     ),
     features=(
@@ -387,9 +366,9 @@ DVK_EF: Final = Definition(
 
 DVK_FG: Final = Definition(
     name="DVK_FG",
-    types=("https://identifiers.org/SBO:0000251", "https://identifiers.org/SO:0000988"),
+    types=CIRCULAR_DNA,
     roles=(
-        "https://identifiers.org/SO:0000804",
+        SO_ENGINEERED_REGION,
         "https://identifiers.org/ncit/NCIT:C1919",
     ),
     features=(
@@ -403,9 +382,9 @@ DVK_FG: Final = Definition(
 
 DVK_GH: Final = Definition(
     name="DVK_GH",
-    types=("https://identifiers.org/SBO:0000251", "https://identifiers.org/SO:0000988"),
+    types=CIRCULAR_DNA,
     roles=(
-        "https://identifiers.org/SO:0000804",
+        SO_ENGINEERED_REGION,
         "https://identifiers.org/ncit/NCIT:C1919",
     ),
     features=(
@@ -418,7 +397,7 @@ DVK_GH: Final = Definition(
 )
 
 module1: Final = Definition(
-    types=("https://identifiers.org/SBO:0000241",),
+    types=(SBO_FUNCTIONAL_ENTITY,),
     features=(Feature(part=DVA_AF2),),
     constraints=(),
 )

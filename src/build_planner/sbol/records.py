@@ -26,7 +26,6 @@ COMPONENT_KINDS: dict[str, type[design.DesignComponent]] = {
     "circuit": design.Circuit,
     "plasmid": design.Plasmid,
 }
-_PLASMID_ROLES = {"SO:0000155", "SO:0000637"}
 
 DomainObject = (
     design.Part
@@ -113,10 +112,6 @@ def reference_uri(value: str | None) -> str | None:
 
 def sorted_uris(values: Iterable[str]) -> tuple[str, ...]:
     return tuple(sorted(set(map(str, values))))
-
-
-def has_plasmid_role(roles: Iterable[str]) -> bool:
-    return bool(_PLASMID_ROLES.intersection(map(design.role_accession, roles)))
 
 
 def read_feature(feature: Feature, objects: Mapping[str, TopLevel]) -> FeatureRecord:

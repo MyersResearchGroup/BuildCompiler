@@ -24,10 +24,10 @@ from ..design import (
     features_of,
     is_component,
     is_vector,
-    role_accession,
 )
 from ..inventory import Holding, Inventory
 from ..kits import KitPreset
+from ..vocab import PART_ROLES, PLASMID_ROLES, accessions
 from .derivation import Derivation, VariantSite
 from .records import (
     COMPONENT_KIND,
@@ -35,24 +35,12 @@ from .records import (
     ComponentOccurrence,
     DomainObject,
     collection_scope,
-    has_plasmid_role,
     identity_of,
     read_feature,
     reference_uri,
     sorted_uris,
 )
 from .walk import WalkNode
-
-_PART_ROLES = frozenset(
-    {
-        "SO:0000167",
-        "SO:0000139",
-        "SO:0000316",
-        "SO:0000141",
-        "SO:0001953",
-        "SO:0001687",
-    }
-)
 
 
 @dataclass(frozen=True, slots=True)
@@ -502,9 +490,10 @@ def _kind(tag: str | None, roles: Iterable[str]) -> type[DesignComponent]:
         return TranscriptionUnit
     if tag == "part":
         return Part
-    if tag == "plasmid" or has_plasmid_role(roles):
+    held = accessions(roles)
+    if tag == "plasmid" or not PLASMID_ROLES.isdisjoint(held):
         return Plasmid
-    if _PART_ROLES.intersection(role_accession(role) for role in roles):
+    if not PART_ROLES.isdisjoint(held):
         return Part
     return Definition
 
