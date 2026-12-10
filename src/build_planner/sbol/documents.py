@@ -86,9 +86,7 @@ def design_roots(document: sbol3.Document) -> tuple[str, ...]:
         for record in document.objects
         if isinstance(record, sbol3.Component)
         and _DNA in {str(item) for item in record.types}
-        and any(
-            isinstance(feature, sbol3.SubComponent) for feature in record.features
-        )
+        and any(isinstance(feature, sbol3.SubComponent) for feature in record.features)
     }
     placed = {
         reference_uri(feature.instance_of)

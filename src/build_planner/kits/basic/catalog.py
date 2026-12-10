@@ -84,11 +84,19 @@ BASIC_SEVA: Final = PartKit(
 
 PARTS_CATALOG: Final = Catalog(name="BASIC parts", members=parts.PARTS)
 
+# The protein each coding sequence carries. The promoters and terminators in
+# this kit are known by their registry accession, which is already their name.
+_DISPLAY_NAMES: Final[Mapping[DesignComponent, tuple[str, ...]]] = {
+    parts.E0040m_gfp: ("E0040m", "E0040", "GFP"),
+    parts.E1010m_rfp: ("E1010m", "E1010", "RFP"),
+}
+
 BASIC: Final = PartKit(
     name="BASIC",
     components=(*parts.PARTS, *BASIC_SEVA.components),
     catalogs=(PARTS_CATALOG, CATALOG),
     acceptors=_ACCEPTORS,
     resistances=_RESISTANCES,
+    display_names=_DISPLAY_NAMES,
     identities=component_identities(SBOL_BINDINGS),
 )

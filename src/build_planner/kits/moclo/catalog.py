@@ -159,6 +159,25 @@ _RESISTANCES: Final[Mapping[DesignComponent, str]] = {
     parts.dvk_backbone_core: "kanamycin",
 }
 
+# The names a design calls these parts by: the registry accession and the
+# promoter or protein each one carries. A role word is not a display name,
+# because it names no single part: the five RBSs in this kit would all answer
+# to "RBS", so a design that says only "RBS" resolves through its role.
+_DISPLAY_NAMES: Final[Mapping[DesignComponent, tuple[str, ...]]] = {
+    parts.C0012m_laclI: ("C0012m", "LacI"),
+    parts.C0040_tetR: ("C0040", "TetR"),
+    parts.C0062_luxR: ("C0062", "LuxR"),
+    parts.C0080_araC: ("C0080", "AraC"),
+    parts.E0030_yfp: ("E0030", "YFP"),
+    parts.E0040m_gfp: ("E0040m", "E0040", "GFP"),
+    parts.E1010m_rfp: ("E1010m", "E1010", "RFP"),
+    parts.I13453_pBAD: ("I13453", "pBAD"),
+    parts.R0010_pLacI: ("R0010", "pLac", "pLacI"),
+    parts.R0040_pTet: ("R0040", "pTet", "pTetR"),
+    parts.R0063_pLuxR_pR: ("R0063", "pLux", "pLuxR"),
+    parts.ebfp2: ("BFP",),
+}
+
 CIDAR_MOCLO: Final = PartKit(
     name="CIDAR MoClo",
     components=tuple(item for item in SBOL_BINDINGS if is_component(item)),
@@ -168,5 +187,6 @@ CIDAR_MOCLO: Final = PartKit(
     ),
     acceptors=(parts.dva_backbone_core, parts.dvk_backbone_core),
     resistances=_RESISTANCES,
+    display_names=_DISPLAY_NAMES,
     identities=component_identities(SBOL_BINDINGS),
 )
