@@ -7,3 +7,16 @@ repos:
         args: [ --fix ]
 
       - id: ruff-format
+
+  - repo: local
+    hooks:
+      # Pyright reads the files to check from [tool.pyright] rather than the
+      # ones staged, because a change to one file can only be type-checked
+      # against the rest. It runs the version and the interpreter CI runs, so
+      # what passes here passes there.
+      - id: pyright
+        name: pyright
+        entry: uvx --from pyright==1.1.414 pyright --pythonpath .venv/bin/python
+        language: system
+        types: [python]
+        pass_filenames: false
