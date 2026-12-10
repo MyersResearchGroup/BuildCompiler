@@ -348,6 +348,7 @@ Fusion_Site_H: Final = Part(
     name="Fusion_Site_H",
     types=DNA,
     roles=(SO_FUSION_SITE,),
+    sequences=(sequences.Fusion_Site_H,),
 )
 
 I13453_pBAD: Final = Part(

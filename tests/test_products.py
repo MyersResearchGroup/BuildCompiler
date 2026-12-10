@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import sbol3
+
 from build_planner import (
     BuildPlanner,
     Circuit,
@@ -373,12 +375,12 @@ def test_a_unit_the_bench_holds_contributes_what_its_design_says() -> None:
     ]
 
 
-def test_an_unknown_base_leaves_the_rest_of_the_plasmid_known() -> None:
-    """Site H opens no span in the kit's records, so it carries no bases.
+def test_a_circuit_closes_on_the_site_its_last_position_ends_at() -> None:
+    """Four units fill the standard's positions, the last closing on site H.
 
-    The plasmid reporting them would be reporting a sequence missing the
-    middle of itself, so it reports none. What is known is still recorded,
-    which is what lets a reader see where the gap falls.
+    No span begins at H, so the kit reads its overhang from the vector that
+    closes on it. With that overhang the whole circle is known, and a circuit
+    of every position the standard defines carries its bases.
     """
     parts = moclo.parts
     units = [
@@ -389,12 +391,75 @@ def test_an_unknown_base_leaves_the_rest_of_the_plasmid_known() -> None:
     ]
     plan = BuildPlanner(KIT).plan(Circuit("Four", *units), inventory=circuit_bench())
     fourth, circuit = plan.assemblies[3], plan.assemblies[-1]
-    assert plan.plasmids[3].sequences == ()
+    assert [item.name for item in fourth.contents][-2] == "Fusion_Site_H"
+    assert fourth.contents[-1] is fourth.backbone
+    assert all(bases for bases in fourth.bases)
+    assert all(bases for bases in circuit.bases)
+    (sequence,) = plan.plasmids[-1].sequences
+    assert len(sequence.elements) == sum(len(bases or "") for bases in circuit.bases)
+
+
+def test_the_kit_s_bases_rebuild_a_deposited_construct() -> None:
+    """The plasmid this plans is the one the depositor recorded.
+
+    pJ02B2Rm_AE is a level 1 construct Addgene deposits beside the parts it
+    is built from, so planning it from those parts and comparing the result
+    with the record checks every base the kit carries and the order the
+    planner puts them in, against a molecule someone made.
+    """
+    parts = moclo.parts
+    unit = TranscriptionUnit(
+        "pJ02B2Rm", parts.J23102, parts.BCD2, parts.E1010m_rfp, parts.B0015
+    )
+    bench = Inventory(
+        *(
+            Holding(part, 8)
+            for part in (
+                parts.J23102,
+                parts.BCD2,
+                parts.E1010m_rfp,
+                parts.B0015,
+                parts.dva_backbone_core,
+            )
+        )
+    )
+    (plasmid,) = BuildPlanner(KIT).plan(unit, inventory=bench).plasmids
+    (built,) = plasmid.sequences
+
+    document = sbol3.Document()
+    document.read(str(FILES / "pJ02B2Rm_AE.sbol3.ttl"))
+    (deposited,) = [
+        found for found in document.objects if isinstance(found, sbol3.Sequence)
+    ]
+    assert built.elements.upper() == deposited.elements.upper()
+
+
+def test_an_unknown_base_leaves_the_rest_of_the_plasmid_known() -> None:
+    """A unit the bench holds is taken whole, and nothing looks inside it.
+
+    Where the kit describes none of the parts a holding is drawn from, what
+    it contributes cannot be known. A plasmid reporting the rest would be
+    reporting a sequence missing the middle of itself, so it reports none,
+    while what is known stays recorded: that is what lets a reader see
+    where the gap falls.
+    """
+    opaque = TranscriptionUnit("Opaque", Part(name="Promoter"))
+    _, rfp = reporter_units()
+    plan = BuildPlanner(KIT).plan(
+        Circuit("Both", opaque, rfp), inventory=circuit_bench(Holding(opaque, 4))
+    )
+    circuit = plan.assemblies[-1]
+    assert [assembly.product.name for assembly in plan.assemblies] == ["RFP", "Both"]
     assert plan.plasmids[-1].sequences == ()
     unknown = [
         item.name
-        for item, bases in zip(fourth.contents, fourth.bases, strict=True)
+        for item, bases in zip(circuit.contents, circuit.bases, strict=True)
         if bases is None
     ]
-    assert unknown == ["Fusion_Site_H"]
-    assert sum(1 for bases in circuit.bases if bases) == len(circuit.bases) - 1
+    assert unknown == ["Opaque"]
+    assert [len(bases) if bases else None for bases in circuit.bases] == [
+        None,
+        883,
+        4,
+        2227,
+    ]

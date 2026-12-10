@@ -110,12 +110,16 @@ def sites_and_bodies(
     )
 
 
-def vector_backbone(path: Path) -> tuple[str, str, str] | None:
-    """A circular vector's parent, its backbone's fusion site, and its body.
+def vector_backbone(path: Path) -> tuple[str, str, str, str] | None:
+    """A circular vector's parent, the site it closes on, that site's
+    overhang, and the backbone's body.
 
     Two inward-pointing BsaI sites split the vector into the dropout cassette,
     which begins at the span's left site, and the backbone, which begins at
     its right one. A partial record holds no whole circle and yields nothing.
+
+    The overhang a vector closes on is the only record of a site that never
+    begins a span, so a site reached only at the end of a circle is read here.
     """
     graph = Graph().parse(path, format="turtle")
     components = list(graph.subjects(RDF.type, SBOL3.Component))
@@ -155,28 +159,52 @@ def vector_backbone(path: Path) -> tuple[str, str, str] | None:
         cassette, backbone = backbone, cassette
     if backbone[:4] != elements[second % size : second % size + 4] and not cassette:
         raise Disagreement(f"{path.name} splits into no two fragments")
-    return parent[1], span[2], backbone[4:]
+    return parent[1], span[2], backbone[:4], backbone[4:]
 
 
-def backbone_bodies(paths: list[Path]) -> dict[str, str]:
-    """The body every vector built on one parent shares."""
+def vector_sites_and_bodies(
+    paths: list[Path],
+) -> tuple[dict[str, str], dict[str, str]]:
+    """The overhang each vector closes on, and each parent's backbone body."""
+    sites: dict[str, set[str]] = defaultdict(set)
     found: dict[str, set[str]] = defaultdict(set)
     for path in paths:
         read = vector_backbone(path)
         if read is not None:
-            parent, _, body = read
+            parent, site, overhang, body = read
+            sites[site].add(overhang)
             found[parent].add(body)
+    for site, overhangs in sorted(sites.items()):
+        if len(overhangs) > 1:
+            raise Disagreement(
+                f"the vectors closing on fusion site {site} open their "
+                f"backbones on {', '.join(sorted(overhangs))}"
+            )
     for parent, bodies in sorted(found.items()):
         if len(bodies) > 1:
             raise Disagreement(
                 f"{parent} backbones disagree past their overhang: "
                 f"{len(bodies)} distinct bodies"
             )
-    return {
-        BACKBONE_NAMES[parent]: bodies.pop()
-        for parent, bodies in found.items()
-        if parent in BACKBONE_NAMES
-    }
+    return (
+        {site: overhangs.pop() for site, overhangs in sites.items()},
+        {
+            BACKBONE_NAMES[parent]: bodies.pop()
+            for parent, bodies in found.items()
+            if parent in BACKBONE_NAMES
+        },
+    )
+
+
+def merged(collection: dict[str, str], vectors: dict[str, str]) -> dict[str, str]:
+    """The fusion sites both sources give, which must agree where they meet."""
+    for site in sorted(set(collection) & set(vectors)):
+        if collection[site] != vectors[site]:
+            raise Disagreement(
+                f"fusion site {site} opens spans as {collection[site]} but "
+                f"closes vectors as {vectors[site]}"
+            )
+    return dict(sorted((vectors | collection).items()))
 
 
 def wrapped(elements: str, width: int = 60, indent: str = " " * 8) -> str:
@@ -233,7 +261,10 @@ def main() -> int:
     try:
         inserts = collection_inserts(next(data.glob("*_collection.xml")))
         sites, bodies = sites_and_bodies(inserts)
-        bodies |= backbone_bodies(sorted(data.glob("addgene-plasmid-*.ttl")))
+        closing, backbones = vector_sites_and_bodies(
+            sorted(data.glob("addgene-plasmid-*.ttl"))
+        )
+        sites, bodies = merged(sites, closing), bodies | backbones
     except Disagreement as disagreement:
         print(f"The records disagree: {disagreement}", file=sys.stderr)
         return 1

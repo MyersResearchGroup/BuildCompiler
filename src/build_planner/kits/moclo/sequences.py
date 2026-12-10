@@ -44,6 +44,7 @@ __all__ = [
     "Fusion_Site_E",
     "Fusion_Site_F",
     "Fusion_Site_G",
+    "Fusion_Site_H",
     "I13453_pBAD",
     "R0010_pLacI",
     "R0040_pTet",
@@ -93,6 +94,12 @@ Fusion_Site_F: Final = Sequence(
 
 Fusion_Site_G: Final = Sequence(
     elements=("TGCC"),
+    encoding=EDAM_DNA,
+)
+
+
+Fusion_Site_H: Final = Sequence(
+    elements=("ACTA"),
     encoding=EDAM_DNA,
 )
 
