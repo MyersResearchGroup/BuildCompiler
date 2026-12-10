@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
-from functools import partial
 from typing import cast
 
 import sbol3
@@ -134,23 +133,20 @@ def read_feature(feature: Feature, objects: Mapping[str, TopLevel]) -> FeatureRe
         )
         else ()
     )
-    create = (
-        partial(
-            ComponentOccurrence,
-            definition=definition_uri,
-            source_location_uris=sorted_uris(
-                map(identity_of, cast(Iterable[Identified], feature.source_locations))
-            ),
-        )
-        if isinstance(feature, sbol3.SubComponent)
-        else FeatureRecord
-    )
-    return create(
+    common = FeatureRecord(
         identity=identity_of(feature),
         name=feature.name,
         roles=sorted_uris(roles),
         orientation=feature.orientation,
         location_uris=sorted_uris(map(identity_of, locations)),
+    )
+    if not isinstance(feature, sbol3.SubComponent):
+        return common
+    sources = cast(Iterable[Identified], feature.source_locations)
+    return ComponentOccurrence(
+        **vars(common),
+        definition=definition_uri,
+        source_location_uris=sorted_uris(map(identity_of, sources)),
     )
 
 

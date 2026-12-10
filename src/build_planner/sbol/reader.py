@@ -30,6 +30,7 @@ from .derivation import Derivation, VariantSite
 from .presets import KitPreset
 from .records import (
     COMPONENT_KIND,
+    COMPONENT_KINDS,
     Binding,
     ComponentOccurrence,
     DomainObject,
@@ -465,14 +466,11 @@ class Reader:
 
 
 def _kind(tag: str | None, roles: Iterable[str]) -> type[DesignComponent]:
-    if tag == "circuit":
-        return Circuit
-    if tag == "transcription_unit":
-        return TranscriptionUnit
-    if tag == "part":
-        return Part
+    """The model class a record's kind tag names, or else its roles suggest."""
+    if tag in COMPONENT_KINDS:
+        return COMPONENT_KINDS[tag]
     held = accessions(roles)
-    if tag == "plasmid" or not PLASMID_ROLES.isdisjoint(held):
+    if not PLASMID_ROLES.isdisjoint(held):
         return Plasmid
     if not PART_ROLES.isdisjoint(held):
         return Part

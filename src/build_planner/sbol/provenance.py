@@ -1,5 +1,7 @@
 """Trace the activity and lineage already recorded in SBOL exports."""
 
+from __future__ import annotations
+
 from collections import defaultdict
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
@@ -10,14 +12,14 @@ from sbol3.toplevel import TopLevel
 from .records import identity_of, index_top_levels, reference_uri, sorted_uris
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Usage:
     identity: str
     entity: str | None
     roles: tuple[str, ...]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Association:
     identity: str
     agent: str | None
@@ -25,21 +27,21 @@ class Association:
     roles: tuple[str, ...]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Participation:
     participant: str | None
     definition: str | None
     roles: tuple[str, ...]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Interaction:
     identity: str
     types: tuple[str, ...]
     participations: tuple[Participation, ...]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class ProcessRecord:
     identity: str
     kind: str
@@ -48,12 +50,12 @@ class ProcessRecord:
     derived_from: tuple[str, ...]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class ImplementationRecord(ProcessRecord):
     built: str | None
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class ActivityRecord(ProcessRecord):
     types: tuple[str, ...]
     outputs: tuple[str, ...]
@@ -62,13 +64,13 @@ class ActivityRecord(ProcessRecord):
     informed_by: tuple[str, ...]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class ComponentRecord(ProcessRecord):
     components: tuple[str, ...]
     interactions: tuple[Interaction, ...]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class ProcessTrace:
     target: str
     records: Mapping[str, ProcessRecord]

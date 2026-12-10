@@ -3,28 +3,30 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterator
-from typing import Literal
+from dataclasses import KW_ONLY, dataclass
+from enum import StrEnum
 
 from ..design import DesignComponent, Feature
 
-Resolution = Literal["resolved", "missing_reference", "unresolved", "cycle"]
+
+class WalkState(StrEnum):
+    """How a walk reached the definition at one position."""
+
+    RESOLVED = "resolved"
+    MISSING_REFERENCE = "missing_reference"
+    UNRESOLVED = "unresolved"
+    CYCLE = "cycle"
 
 
+@dataclass(frozen=True, slots=True, eq=False)
 class WalkNode:
     """One position in a design, identified by the feature path from the root."""
 
-    def __init__(
-        self,
-        node: DesignComponent | None,
-        *,
-        parent: WalkNode | None = None,
-        feature: Feature | None = None,
-        resolve: Callable[[str], DesignComponent | None] | None = None,
-    ) -> None:
-        self.node = node
-        self.parent = parent
-        self.feature = feature
-        self.resolve = resolve
+    node: DesignComponent | None
+    _: KW_ONLY
+    parent: WalkNode | None = None
+    feature: Feature | None = None
+    resolve: Callable[[str], DesignComponent | None] | None = None
 
     @property
     def definition(self) -> DesignComponent | None:
@@ -50,14 +52,14 @@ class WalkNode:
         return None
 
     @property
-    def resolution(self) -> Resolution:
+    def resolution(self) -> WalkState:
         if self.cyclic_ancestor() is not None:
-            return "cycle"
+            return WalkState.CYCLE
         if self.node is not None:
-            return "resolved"
+            return WalkState.RESOLVED
         if self.definition_uri is None:
-            return "missing_reference"
-        return "unresolved"
+            return WalkState.MISSING_REFERENCE
+        return WalkState.UNRESOLVED
 
     @property
     def path(self) -> tuple[str, ...]:
@@ -75,13 +77,13 @@ class WalkNode:
 
     @property
     def child_order(self) -> str | None:
-        if self.resolution != "resolved" or self.node is None:
+        if self.resolution is not WalkState.RESOLVED or self.node is None:
             return None
         return self.node.order.value
 
     def children(self) -> tuple[WalkNode, ...]:
         """Direct child features in recorded order. A cycle has no children."""
-        if self.resolution == "cycle" or self.node is None:
+        if self.resolution is WalkState.CYCLE or self.node is None:
             return ()
         children: list[WalkNode] = []
         for feature in self.node.features:
