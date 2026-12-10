@@ -10,6 +10,9 @@ fragment the dropout cassette is not on.
 Every claim this rests on is checked against the records first, and a
 disagreement stops the run rather than reaching the kit.
 
+The destination vectors are read from SBOL 3 Turtle converted from Addgene's
+GenBank records.
+
     uv run python scripts/derive_moclo_sequences.py \
         src/build_planner/kits/moclo/cidar \
         src/build_planner/kits/moclo/sequences.py
@@ -23,8 +26,13 @@ from collections import defaultdict
 from pathlib import Path
 from xml.etree import ElementTree
 
-RDF = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.namespace import RDF
+from sbol3 import SO_CIRCULAR
+
+RDF_XML = f"{{{RDF}}}"
 SBOL = "{http://sbols.org/v2#}"
+SBOL3 = Namespace("http://sbols.org/v3#")
 BSAI = "GGTCTC"
 BSAI_REVERSE = "GAGACC"
 EDAM_DNA = "https://identifiers.org/edam:format_1207"
@@ -59,7 +67,7 @@ def collection_inserts(path: Path) -> dict[str, dict[str, str]]:
     """Each part's sequenced span variants, as span -> elements."""
     tree = ElementTree.parse(path)
     sequences = {
-        node.get(f"{RDF}about"): node.findtext(f"{SBOL}elements") or ""
+        node.get(f"{RDF_XML}about"): node.findtext(f"{SBOL}elements") or ""
         for node in tree.iter(f"{SBOL}Sequence")
     }
     found: dict[str, dict[str, str]] = defaultdict(dict)
@@ -68,7 +76,7 @@ def collection_inserts(path: Path) -> dict[str, dict[str, str]]:
         if entry is None:
             continue
         refs = (
-            child.get(f"{RDF}resource") for child in node.findall(f"{SBOL}sequence")
+            child.get(f"{RDF_XML}resource") for child in node.findall(f"{SBOL}sequence")
         )
         elements = next((sequences[ref] for ref in refs if sequences.get(ref)), "")
         if elements:
@@ -109,16 +117,28 @@ def vector_backbone(path: Path) -> tuple[str, str, str] | None:
     which begins at the span's left site, and the backbone, which begins at
     its right one. A partial record holds no whole circle and yields nothing.
     """
-    text = path.read_text()
-    if "circular" not in text.split("\n", 1)[0]:
+    graph = Graph().parse(path, format="turtle")
+    components = list(graph.subjects(RDF.type, SBOL3.Component))
+    if len(components) != 1:
+        raise Disagreement(f"{path.name} must describe one SBOL 3 component")
+    (component,) = components
+    if (component, SBOL3.type, URIRef(SO_CIRCULAR)) not in graph:
         return None
-    parent = re.search(r"based on (\w+)", text)
-    span = re.search(r"\[([A-H]):[^:]+:([A-H])\]", text)
+
+    description = str(graph.value(component, SBOL3.description) or "")
+    parent = re.search(r"based on (\w+)", description)
+    span = re.search(r"\[([A-H]):[^:]+:([A-H])\]", description)
     if parent is None or span is None:
         raise Disagreement(f"{path.name} names no parent or no span")
-    elements = "".join(
-        re.findall(r"[acgtACGT]", text.split("ORIGIN")[1].split("//")[0])
-    ).upper()
+
+    sequences = list(graph.objects(component, SBOL3.hasSequence))
+    if len(sequences) != 1:
+        raise Disagreement(f"{path.name} must link to one sequence")
+    (sequence,) = sequences
+    bases = graph.value(sequence, SBOL3.elements)
+    if not isinstance(bases, Literal) or not bases:
+        raise Disagreement(f"{path.name} has no sequence elements")
+    elements = str(bases).upper()
     size = len(elements)
     forward = [at for at in range(size) if elements.startswith(BSAI, at)]
     reverse = [at for at in range(size) if elements.startswith(BSAI_REVERSE, at)]
@@ -213,7 +233,7 @@ def main() -> int:
     try:
         inserts = collection_inserts(next(data.glob("*_collection.xml")))
         sites, bodies = sites_and_bodies(inserts)
-        bodies |= backbone_bodies(sorted(data.glob("addgene-plasmid-*.gbk")))
+        bodies |= backbone_bodies(sorted(data.glob("addgene-plasmid-*.ttl")))
     except Disagreement as disagreement:
         print(f"The records disagree: {disagreement}", file=sys.stderr)
         return 1

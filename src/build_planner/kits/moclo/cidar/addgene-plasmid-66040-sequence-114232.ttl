@@ -1,0 +1,556 @@
+@prefix ns1: <http://www.ncbi.nlm.nih.gov/genbank#featureQualifier#> .
+@prefix ns2: <http://www.ncbi.nlm.nih.gov/genbank#> .
+@prefix ns3: <http://www.ncbi.nlm.nih.gov/genbank#GenbankReference#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sbol: <http://sbols.org/v3#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_> a sbol:Component ;
+    sbol:description "MoClo Destination Vector: (based on pSB1A2 with fixed illegal site) [A:LacZa:E]" ;
+    sbol:displayId "sequence_114232_" ;
+    sbol:hasFeature <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature1>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature10>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature11>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature12>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature13>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature14>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature15>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature16>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature17>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature18>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature19>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature2>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature20>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature21>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature22>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature3>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature4>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature5>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature6>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature7>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature8>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature9> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar> ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:role <https://identifiers.org/SO:0000804> ;
+    sbol:type <https://identifiers.org/SBO:0000251>,
+        <https://identifiers.org/SO:0000988> ;
+    ns2:accession "." ;
+    ns2:comment """SGRef: number: 1; type: "Journal Article"; doi:
+"10.1021/acssynbio.5b00124"; journalName: "ACS Synth Biol"; date:
+"2016-01-15- 15"; volume: "5"; issue: "1"; pages: "99-103"
+Sequence Label: DVA_AE""" ;
+    ns2:date "04-SEP-2026" ;
+    ns2:division "SYN" ;
+    ns2:id "." ;
+    ns2:keywords "" ;
+    ns2:locus "sequence-114232-" ;
+    ns2:molecule "DNA" ;
+    ns2:name "sequence-114232-" ;
+    ns2:organism "synthetic DNA construct" ;
+    ns2:reference <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/GenbankReference1>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/GenbankReference2> ;
+    ns2:source "synthetic DNA construct" ;
+    ns2:taxonomy "" ;
+    ns2:topology "circular" ;
+    prov:wasDerivedFrom <https://www.addgene.org/66040/sequences/> .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/GenbankReference1> a sbol:Identified,
+        ns2:GenbankReference ;
+    sbol:displayId "GenbankReference1" ;
+    ns3:authors "Iverson SV, Haddock TL, Beal J, Densmore DM" ;
+    ns3:comment "" ;
+    ns3:component "sequence_114232_" ;
+    ns3:consrtm "" ;
+    ns3:journal "ACS Synth Biol. 2016 Jan 15;5(1):99-103. doi: 10.1021/acssynbio.5b00124. Epub 2015 Nov 4." ;
+    ns3:location <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/GenbankReference1/Range1> ;
+    ns3:medline_id "" ;
+    ns3:pubmed_id "26479688" ;
+    ns3:title "CIDAR MoClo: Improved MoClo Assembly Standard and New E. coli Part Library Enable Rapid Combinatorial Design for Synthetic and Traditional Biology." .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/GenbankReference1/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 2606 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start 1 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/GenbankReference2> a sbol:Identified,
+        ns2:GenbankReference ;
+    sbol:displayId "GenbankReference2" ;
+    ns3:authors "." ;
+    ns3:comment "" ;
+    ns3:component "sequence_114232_" ;
+    ns3:consrtm "" ;
+    ns3:journal "Exported Sep 4, 2026 from SnapGene Server 8.0.1 https://www.snapgene.com" ;
+    ns3:location <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/GenbankReference2/Range1> ;
+    ns3:medline_id "" ;
+    ns3:pubmed_id "" ;
+    ns3:title "Direct Submission" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/GenbankReference2/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 2606 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start 1 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature1> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature1" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature1/Range1> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:role <https://identifiers.org/SO:0000149> ;
+    ns1:key "0:mol_type",
+        "1:organism" ;
+    ns1:value "0:other DNA",
+        "1:synthetic DNA construct" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature1/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 2606 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start 1 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature10> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature10" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature10/Range1>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature10/Range2>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature10/Range3> ;
+    sbol:name "lac promoter" ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:lac promoter",
+        "1:promoter for the E. coli lac operon" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature10/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 378 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:order 1 ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 373 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature10/Range2> a sbol:Range ;
+    sbol:displayId "Range2" ;
+    sbol:end 372 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:order 2 ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 355 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature10/Range3> a sbol:Range ;
+    sbol:displayId "Range3" ;
+    sbol:end 354 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:order 3 ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 348 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature11> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature11" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature11/Range1> ;
+    sbol:name "CAP binding site" ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:role <https://identifiers.org/SO:0000410> ;
+    ns1:key "0:label",
+        "1:bound_moiety",
+        "2:note" ;
+    ns1:value "0:CAP binding site",
+        "1:E. coli catabolite activator protein",
+        "2:CAP binding activates transcription in the presence of cAMP." .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature11/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 414 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start 393 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature12> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature12" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature12/Range1> ;
+    sbol:name "BioBrick suffix" ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:role <https://identifiers.org/SO:0000001> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:BioBrick suffix",
+        "1:universal suffix for all parts" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature12/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 534 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start 514 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature13> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature13" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature13/Range1> ;
+    sbol:name "L4440" ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:role <https://identifiers.org/SO:0005850> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:L4440",
+        "1:L4440 vector, forward primer" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature13/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 557 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 540 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature14> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature14" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature14/Range1> ;
+    sbol:name "ori" ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:role <https://identifiers.org/SO:0000296> ;
+    ns1:key "0:direction",
+        "1:label",
+        "2:note" ;
+    ns1:value "0:LEFT",
+        "1:ori",
+        "2:high-copy-number ColE1/pMB1/pBR322/pUC origin of replication" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature14/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 1299 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 711 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature15> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature15" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature15/Range1> ;
+    sbol:name "pBR322ori-F" ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:role <https://identifiers.org/SO:0005850> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:pBR322ori-F",
+        "1:pBR322 origin, forward primer" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature15/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 810 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 791 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature16> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature16" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature16/Range1>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature16/Range2> ;
+    sbol:name "AmpR" ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    ns1:key "0:codon_start",
+        "1:gene",
+        "2:product",
+        "3:label",
+        "4:note",
+        "5:translation" ;
+    ns1:value "0:1",
+        "1:bla",
+        "2:beta-lactamase",
+        "3:AmpR",
+        "4:confers resistance to ampicillin, carbenicillin, and related antibiotics",
+        "5:MSIQHFRVALIPFFAAFCLPVFAHPETLVKVKDAEDQLGARVGYIELDLNSGKILESFRPEERFPMMSTFKVLLCGAVLSRIDAGQEQLGRRIHYSQNDLVEYSPVTEKHLTDGMTVRELCSAAITMSDNTAANLLLTTIGGPKELTAFLHNMGDHVTRLDRWEPELNEAIPNDERDTTMPVAMATTLRKLLTGELLTLASRQQLIDWMEADKVAGPLLRSALPAGWFIADKSGAGERGSRGIIAALGPDGKPSRIVVIYTTGSQATMDERNRQIAEIGASLIKHW" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature16/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 2330 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:order 1 ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 2262 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature16/Range2> a sbol:Range ;
+    sbol:displayId "Range2" ;
+    sbol:end 2261 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:order 2 ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 1470 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature17> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature17" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature17/Range1> ;
+    sbol:name "Amp-R" ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:role <https://identifiers.org/SO:0005850> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:Amp-R",
+        "1:Ampicillin resistance gene, reverse primer" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature17/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 2112 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start 2093 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature18> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature18" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature18/Range1> ;
+    sbol:name "AmpR promoter" ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:role <https://identifiers.org/SO:0000167> ;
+    ns1:key "0:gene",
+        "1:label" ;
+    ns1:value "0:bla",
+        "1:AmpR promoter" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature18/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 2435 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 2331 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature19> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature19" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature19/Range1> ;
+    sbol:name "pBRforEco" ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:role <https://identifiers.org/SO:0005850> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:pBRforEco",
+        "1:pBR322 vectors, upsteam of EcoRI site, forward primer" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature19/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 2521 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start 2503 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature2> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature2" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature2/Range1> ;
+    sbol:name "M13/pUC Forward" ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:role <https://identifiers.org/SO:0005850> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:M13/pUC Forward",
+        "1:In lacZ gene" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature2/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 221 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start 199 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature20> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature20" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature20/Range1> ;
+    sbol:name "bacterial terminator" ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:role <https://identifiers.org/SO:0000141> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:bacterial terminator",
+        "1:putative bacterial transcription terminator" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature20/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 2568 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 2525 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature21> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature21" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature21/Range1> ;
+    sbol:name "BioBrick prefix" ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:role <https://identifiers.org/SO:0000001> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:BioBrick prefix",
+        "1:BioBrick prefix for parts that do not start with \"ATG\"" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature21/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 2592 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start 2571 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature22> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature22" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature22/Range1>,
+        <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature22/Range2> ;
+    sbol:name "lacZ-alpha" ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:role <https://identifiers.org/SO:0000316> ;
+    ns1:key "0:codon_start",
+        "1:gene",
+        "2:product",
+        "3:label",
+        "4:translation" ;
+    ns1:value "0:1",
+        "1:lacZ fragment",
+        "2:LacZ-alpha fragment of beta-galactosidase",
+        "3:lacZ-alpha",
+        "4:MTMITPSLHACRSTLEDPRVPSSNSLAVVLQRRDWENPGVTQLNRLAAHPPFASWRNSEEARTDRPSQQLRSLNGEWRLMRYFLLTHLCGISHRIWCRRHLLRPTSL" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature22/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 304 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:order 1 ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 1 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature22/Range2> a sbol:Range ;
+    sbol:displayId "Range2" ;
+    sbol:end 2606 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:order 2 ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 2587 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature3> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature3" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature3/Range1> ;
+    sbol:name "M13 Forward" ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:role <https://identifiers.org/SO:0005850> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:M13 Forward",
+        "1:In lacZ gene. Also called M13-F20 or M13 (-21) Forward" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature3/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 230 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start 213 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature4> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature4" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature4/Range1> ;
+    sbol:name "M13 fwd" ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:role <https://identifiers.org/SO:0005850> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:M13 fwd",
+        "1:common sequencing primer, one of multiple similar variants" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature4/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 230 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start 214 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature5> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature5" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature5/Range1> ;
+    sbol:name "MCS" ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:role <https://identifiers.org/SO:0000001> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:MCS",
+        "1:pUC18/19 multiple cloning site" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature5/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 287 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start 231 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature6> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature6" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature6/Range1> ;
+    sbol:name "M13 rev" ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:role <https://identifiers.org/SO:0005850> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:M13 rev",
+        "1:common sequencing primer, one of multiple similar variants" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature6/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 316 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 300 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature7> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature7" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature7/Range1> ;
+    sbol:name "M13 Reverse" ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:role <https://identifiers.org/SO:0005850> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:M13 Reverse",
+        "1:In lacZ gene. Also called M13-rev" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature7/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 316 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 300 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature8> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature8" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature8/Range1> ;
+    sbol:name "M13/pUC Reverse" ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:role <https://identifiers.org/SO:0005850> ;
+    ns1:key "0:label",
+        "1:note" ;
+    ns1:value "0:M13/pUC Reverse",
+        "1:In lacZ gene" .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature8/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 335 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001031> ;
+    sbol:start 313 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature9> a sbol:SequenceFeature ;
+    sbol:displayId "SequenceFeature9" ;
+    sbol:hasLocation <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature9/Range1> ;
+    sbol:name "lac operator" ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:role <https://identifiers.org/SO:0000410> ;
+    ns1:key "0:label",
+        "1:bound_moiety",
+        "2:note" ;
+    ns1:value "0:lac operator",
+        "1:lac repressor encoded by lacI",
+        "2:The lac repressor binds to the lac operator to inhibit transcription in E. coli. This inhibition can be relieved by adding lactose or isopropyl-beta-D-thiogalactopyranoside (IPTG)." .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232_/SequenceFeature9/Range1> a sbol:Range ;
+    sbol:displayId "Range1" ;
+    sbol:end 340 ;
+    sbol:hasSequence <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> ;
+    sbol:orientation <https://identifiers.org/SO:0001030> ;
+    sbol:start 324 .
+
+<https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar/sequence_114232__sequence> a sbol:Sequence ;
+    sbol:displayId "sequence_114232__sequence" ;
+    sbol:elements "ggagatgtcttctgcaccatatgcggtgtgaaataccgcacagatgcgtaaggagaaaataccgcatcaggcgccattcgccattcaggctgcgcaactgttgggaagggcgatcggtgcgggcctcttcgctattacgccagctggcgaaagggggatgtgctgcaaggcgattaagttgggtaacgccagggttttcccagtcacgacgttgtaaaacgacggccagtgaattcgagctcggtacccggggatcctctagagtcgacctgcaggcatgcaagcttggcgtaatcatggtcatagctgtttcctgtgtgaaattgttatccgctcacaattccacacaacatacgagccggaagcataaagtgtaaagcctggggtgcctaatgagtgagctaactcacattaattgcgttgcgctcactgcccgctttccagtcgggaaacctgtcgtgccagctgcattaatgaatcggccaacgcgcggggaagacgtgcttagagacctactagtagcggccgctgcaggcttcctcgctcactgactcgctgcgctcggtcgttcggctgcggcgagcggtatcagctcactcaaaggcggtaatacggttatccacagaatcaggggataacgcaggaaagaacatgtgagcaaaaggccagcaaaaggccaggaaccgtaaaaaggccgcgttgctggcgtttttccacaggctccgcccccctgacgagcatcacaaaaatcgacgctcaagtcagaggtggcgaaacccgacaggactataaagataccaggcgtttccccctggaagctccctcgtgcgctctcctgttccgaccctgccgcttaccggatacctgtccgcctttctcccttcgggaagcgtggcgctttctcatagctcacgctgtaggtatctcagttcggtgtaggtcgttcgctccaagctgggctgtgtgcacgaaccccccgttcagcccgaccgctgcgccttatccggtaactatcgtcttgagtccaacccggtaagacacgacttatcgccactggcagcagccactggtaacaggattagcagagcgaggtatgtaggcggtgctacagagttcttgaagtggtggcctaactacggctacactagaagaacagtatttggtatctgcgctctgctgaagccagttaccttcggaaaaagagttggtagctcttgatccggcaaacaaaccaccgctggtagcggtggtttttttgtttgcaagcagcagattacgcgcagaaaaaaaggatctcaagaagatcctttgatcttttctacggggtctgacgctcagtggaacgaaaactcacgttaagggattttggtcatgagattatcaaaaaggatcttcacctagatccttttaaattaaaaatgaagttttaaatcaatctaaagtatatatgagtaaacttggtctgacagttaccaatgcttaatcagtgaggcacctatctcagcgatctgtctatttcgttcatccatagttgcctgactccccgtcgtgtagataactacgatacgggagggcttaccatctggccccagtgctgcaatgataccgcgcgacccacgctcaccggctccagatttatcagcaataaaccagccagccggaagggccgagcgcagaagtggtcctgcaactttatccgcctccatccagtctattaattgttgccgggaagctagagtaagtagttcgccagttaatagtttgcgcaacgttgttgccattgctacaggcatcgtggtgtcacgctcgtcgtttggtatggcttcattcagctccggttcccaacgatcaaggcgagttacatgatcccccatgttgtgcaaaaaagcggttagctccttcggtcctccgatcgttgtcagaagtaagttggccgcagtgttatcactcatggttatggcagcactgcataattctcttactgtcatgccatccgtaagatgcttttctgtgactggtgagtactcaaccaagtcattctgagaatagtgtatgcggcgaccgagttgctcttgcccggcgtcaatacgggataataccgcgccacatagcagaactttaaaagtgctcatcattggaaaacgttcttcggggcgaaaactctcaaggatcttaccgctgttgagatccagttcgatgtaacccactcgtgcacccaactgatcttcagcatcttttactttcaccagcgtttctgggtgagcaaaaacaggaaggcaaaatgccgcaaaaaagggaataagggcgacacggaaatgttgaatactcatactcttcctttttcaatattattgaagcatttatcagggttattgtctcatgagcggatacatatttgaatgtatttagaaaaataaacaaataggggttccgcgcacatttccccgaaaagtgccacctgacgtctaagaaaccattattatcatgacattaacctataaaaataggcgtatcacgaggcagaatttcagataaaaaaaatccttagctttcgctaaggatgatttctggaattcgcggccgcttctagagactagtgggtctca" ;
+    sbol:encoding <https://identifiers.org/edam:format_1207> ;
+    sbol:hasNamespace <https://github.com/MyersResearchGroup/BuildPlanner/kits/moclo/cidar> .
