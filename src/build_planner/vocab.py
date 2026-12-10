@@ -43,6 +43,7 @@ class Role(StrEnum):
     RBS = SO_RBS
     CDS = SO_CDS
     TERMINATOR = SO_TERMINATOR
+    FUSION_SITE = SO_FUSION_SITE
 
 
 _SO_TERM = re.compile(
