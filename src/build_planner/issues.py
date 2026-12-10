@@ -22,6 +22,7 @@ class IssueKind(StrEnum):
     CYCLIC = "cyclic"
     UNORDERED = "unordered"
     AMBIGUOUS_PART = "ambiguous_part"
+    NO_SPAN = "no_span"
 
 
 @dataclass(frozen=True, slots=True)

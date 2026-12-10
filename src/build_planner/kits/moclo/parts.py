@@ -20,6 +20,7 @@ from ...vocab import (
     SO_TERMINATOR,
     SO_VECTOR,
 )
+from . import sequences
 
 __all__ = [
     "B0015",
@@ -131,6 +132,7 @@ B0015: Final = Part(
     name="B0015",
     types=DNA,
     roles=(SO_TERMINATOR,),
+    sequences=(sequences.B0015,),
 )
 
 B0032: Final = Part(
@@ -138,6 +140,7 @@ B0032: Final = Part(
     name="B0032",
     types=DNA,
     roles=(SO_RBS,),
+    sequences=(sequences.B0032,),
 )
 
 B0033: Final = Part(
@@ -145,6 +148,7 @@ B0033: Final = Part(
     name="B0033",
     types=DNA,
     roles=(SO_RBS,),
+    sequences=(sequences.B0033,),
 )
 
 B0034: Final = Part(
@@ -152,6 +156,7 @@ B0034: Final = Part(
     name="B0034",
     types=DNA,
     roles=(SO_RBS,),
+    sequences=(sequences.B0034,),
 )
 
 BCD12: Final = Part(
@@ -159,6 +164,7 @@ BCD12: Final = Part(
     name="BCD12",
     types=DNA,
     roles=(SO_RBS,),
+    sequences=(sequences.BCD12,),
 )
 
 BCD2: Final = Part(
@@ -166,6 +172,7 @@ BCD2: Final = Part(
     name="BCD2",
     types=DNA,
     roles=(SO_RBS,),
+    sequences=(sequences.BCD2,),
 )
 
 BCD8: Final = Part(
@@ -173,6 +180,7 @@ BCD8: Final = Part(
     name="BCD8",
     types=DNA,
     roles=(SO_RBS,),
+    sequences=(sequences.BCD8,),
 )
 
 C0012m_LacI: Final = Definition(
@@ -186,6 +194,7 @@ C0012m_lacI: Final = Part(
     name="C0012m_lacI",
     types=DNA,
     roles=(SO_CDS,),
+    sequences=(sequences.C0012m_lacI,),
 )
 
 C0040_TetR: Final = Definition(
@@ -199,6 +208,7 @@ C0040_tetR: Final = Part(
     name="C0040_tetR",
     types=DNA,
     roles=(SO_CDS,),
+    sequences=(sequences.C0040_tetR,),
 )
 
 C0062_LuxR: Final = Definition(
@@ -212,6 +222,7 @@ C0062_luxR: Final = Part(
     name="C0062_luxR",
     types=DNA,
     roles=(SO_CDS,),
+    sequences=(sequences.C0062_luxR,),
 )
 
 C0080_araC: Final = Part(
@@ -219,6 +230,7 @@ C0080_araC: Final = Part(
     name="C0080_araC",
     types=DNA,
     roles=(SO_CDS,),
+    sequences=(sequences.C0080_araC,),
 )
 
 C6_HSL: Final = Definition(
@@ -244,6 +256,7 @@ E0030_yfp: Final = Part(
     name="E0030_yfp",
     types=DNA,
     roles=(SO_CDS,),
+    sequences=(sequences.E0030_yfp,),
 )
 
 E0040m_GFP: Final = Definition(
@@ -257,6 +270,7 @@ E0040m_gfp: Final = Part(
     name="E0040m_gfp",
     types=DNA,
     roles=(SO_CDS,),
+    sequences=(sequences.E0040m_gfp,),
 )
 
 E1010m_RFP: Final = Definition(
@@ -270,6 +284,7 @@ E1010m_rfp: Final = Part(
     name="E1010m_rfp",
     types=DNA,
     roles=(SO_CDS,),
+    sequences=(sequences.E1010m_rfp,),
 )
 
 Fusion_Site_A: Final = Part(
@@ -277,6 +292,7 @@ Fusion_Site_A: Final = Part(
     name="Fusion_Site_A",
     types=DNA,
     roles=(SO_FUSION_SITE,),
+    sequences=(sequences.Fusion_Site_A,),
 )
 
 Fusion_Site_B: Final = Part(
@@ -284,6 +300,7 @@ Fusion_Site_B: Final = Part(
     name="Fusion_Site_B",
     types=DNA,
     roles=(SO_FUSION_SITE,),
+    sequences=(sequences.Fusion_Site_B,),
 )
 
 Fusion_Site_C: Final = Part(
@@ -291,6 +308,7 @@ Fusion_Site_C: Final = Part(
     name="Fusion_Site_C",
     types=DNA,
     roles=(SO_FUSION_SITE,),
+    sequences=(sequences.Fusion_Site_C,),
 )
 
 Fusion_Site_D: Final = Part(
@@ -298,6 +316,7 @@ Fusion_Site_D: Final = Part(
     name="Fusion_Site_D",
     types=DNA,
     roles=(SO_FUSION_SITE,),
+    sequences=(sequences.Fusion_Site_D,),
 )
 
 Fusion_Site_E: Final = Part(
@@ -305,6 +324,7 @@ Fusion_Site_E: Final = Part(
     name="Fusion_Site_E",
     types=DNA,
     roles=(SO_FUSION_SITE,),
+    sequences=(sequences.Fusion_Site_E,),
 )
 
 Fusion_Site_F: Final = Part(
@@ -312,6 +332,7 @@ Fusion_Site_F: Final = Part(
     name="Fusion_Site_F",
     types=DNA,
     roles=(SO_FUSION_SITE,),
+    sequences=(sequences.Fusion_Site_F,),
 )
 
 Fusion_Site_G: Final = Part(
@@ -319,6 +340,7 @@ Fusion_Site_G: Final = Part(
     name="Fusion_Site_G",
     types=DNA,
     roles=(SO_FUSION_SITE,),
+    sequences=(sequences.Fusion_Site_G,),
 )
 
 Fusion_Site_H: Final = Part(
@@ -333,6 +355,7 @@ I13453_pBAD: Final = Part(
     name="I13453_pBAD",
     types=DNA,
     roles=(SO_PROMOTER,),
+    sequences=(sequences.I13453_pBAD,),
 )
 
 IPTG: Final = Definition(
@@ -346,6 +369,7 @@ J23100: Final = Part(
     name="J23100",
     types=DNA,
     roles=(SO_PROMOTER,),
+    sequences=(sequences.J23100,),
 )
 
 J23102: Final = Part(
@@ -353,6 +377,7 @@ J23102: Final = Part(
     name="J23102",
     types=DNA,
     roles=(SO_PROMOTER,),
+    sequences=(sequences.J23102,),
 )
 
 J23103: Final = Part(
@@ -360,6 +385,7 @@ J23103: Final = Part(
     name="J23103",
     types=DNA,
     roles=(SO_PROMOTER,),
+    sequences=(sequences.J23103,),
 )
 
 J23106: Final = Part(
@@ -367,6 +393,7 @@ J23106: Final = Part(
     name="J23106",
     types=DNA,
     roles=(SO_PROMOTER,),
+    sequences=(sequences.J23106,),
 )
 
 J23107: Final = Part(
@@ -374,6 +401,7 @@ J23107: Final = Part(
     name="J23107",
     types=DNA,
     roles=(SO_PROMOTER,),
+    sequences=(sequences.J23107,),
 )
 
 J23116: Final = Part(
@@ -381,6 +409,7 @@ J23116: Final = Part(
     name="J23116",
     types=DNA,
     roles=(SO_PROMOTER,),
+    sequences=(sequences.J23116,),
 )
 
 LacI_u43_IPTG: Final = Definition(
@@ -414,6 +443,7 @@ R0010_pLacI: Final = Part(
     name="R0010_pLacI",
     types=DNA,
     roles=(SO_PROMOTER,),
+    sequences=(sequences.R0010_pLacI,),
 )
 
 R0040_pTet: Final = Part(
@@ -421,6 +451,7 @@ R0040_pTet: Final = Part(
     name="R0040_pTet",
     types=DNA,
     roles=(SO_PROMOTER,),
+    sequences=(sequences.R0040_pTet,),
 )
 
 R0063_pLuxR_pR: Final = Part(
@@ -428,6 +459,7 @@ R0063_pLuxR_pR: Final = Part(
     name="R0063_pLuxR-pR",
     types=DNA,
     roles=(SO_PROMOTER,),
+    sequences=(sequences.R0063_pLuxR_pR,),
 )
 
 TetR_u43_aTc: Final = Definition(
@@ -456,6 +488,7 @@ cre: Final = Part(
     name="cre",
     types=DNA,
     roles=(SO_CDS,),
+    sequences=(sequences.cre,),
 )
 
 origin_of_replication_pSB1A2: Final = Definition(
@@ -484,6 +517,7 @@ ebfp2: Final = Part(
     name="ebfp2",
     types=DNA,
     roles=(SO_CDS,),
+    sequences=(sequences.ebfp2,),
 )
 
 AraC_u43_Arabinose_complex_formation: Final = Definition(
@@ -628,6 +662,7 @@ dva_backbone_core: Final = Definition(
         Feature(part=origin_of_replication_pSB1A2),
     ),
     precedence=(),
+    sequences=(sequences.dva_backbone_core,),
 )
 
 dvk_backbone_core: Final = Definition(
@@ -639,6 +674,7 @@ dvk_backbone_core: Final = Definition(
         Feature(part=origin_of_replication_pSB1A2),
     ),
     precedence=(),
+    sequences=(sequences.dvk_backbone_core,),
 )
 
 ebfp2_eBFP2: Final = Definition(

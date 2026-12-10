@@ -76,6 +76,12 @@ class PartKit:
     position. ``display_names`` are the names a design calls a member by, such
     as the promoter R0040_pTet drawn as "pTet", so that reading a design against
     this kit is an auditable mapping rather than a string coincidence.
+
+    ``sites`` are the junctions this standard joins parts on, each under the
+    name the standard gives it. ``junctions`` names the site that precedes a
+    part of each role, and ``spans`` the pair of sites a unit occupies at each
+    position, so what sits between a product's parts is read from the standard
+    rather than invented. A kit leaving these empty joins its parts directly.
     """
 
     name: str
@@ -88,6 +94,11 @@ class PartKit:
     display_names: Mapping[DesignComponent, tuple[str, ...]] = field(
         default_factory=dict[DesignComponent, tuple[str, ...]]
     )
+    sites: Mapping[str, DesignComponent] = field(
+        default_factory=dict[str, DesignComponent]
+    )
+    junctions: Mapping[str, str | None] = field(default_factory=dict[str, str | None])
+    spans: tuple[tuple[str, str], ...] = ()
     _by_display_key: Mapping[str, tuple[DesignComponent, ...]] = field(
         init=False, repr=False, compare=False
     )

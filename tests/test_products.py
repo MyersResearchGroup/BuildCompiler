@@ -79,13 +79,55 @@ def test_a_built_plasmid_is_circular_and_engineered() -> None:
 
 
 def test_a_built_plasmid_carries_the_design_in_order() -> None:
+    """Each part follows the fusion site it joins on, the backbone last."""
     (plasmid,) = toggle_plan().plasmids
     assert [part.name for part in inserts_of(plasmid)] == [
+        "Fusion_Site_A",
+        "R0040_pTet",
+        "Fusion_Site_B",
+        "B0034",
+        "Fusion_Site_C",
+        "C0012m_lacI",
+        "Fusion_Site_D",
+        "B0015",
+        "Fusion_Site_E",
+    ]
+
+
+def test_a_built_plasmid_draws_on_fewer_materials_than_it_holds() -> None:
+    """Fusion sites come with the parts, so no bench is charged for one."""
+    (assembly,) = toggle_plan().assemblies
+    assert [part.name for part in assembly.parts] == [
         "R0040_pTet",
         "B0034",
         "C0012m_lacI",
         "B0015",
     ]
+    assert len(assembly.contents) == 10
+
+
+def test_a_built_plasmid_joins_its_parts_on_their_overhangs() -> None:
+    """The bases of a unit and the backbone it closes into, with no junction
+    invented between them: the sites supply every one.
+
+    The backbone carries the two BsaI sites, which is what lets the product be
+    cut again for the assembly above it, so the insert carries none.
+    """
+    (plasmid,) = toggle_plan().plasmids
+    (sequence,) = plasmid.sequences
+    elements = sequence.elements
+    assert elements is not None
+
+    backbone = PARTS.dva_backbone_core.sequences[0].elements
+    assert backbone is not None
+    # The span closes at E, whose overhang opens the backbone.
+    assert len(elements) == 1348 + len(backbone) + 4 == 3452
+    assert elements.startswith("GGAG")
+    assert elements.endswith(backbone)
+
+    insert = elements[: -len(backbone) - 4]
+    assert insert.count("GGTCTC") == insert.count("GAGACC") == 0
+    assert elements.count("GGTCTC") == elements.count("GAGACC") == 1
 
 
 def test_a_built_plasmid_closes_into_the_acceptor() -> None:
@@ -184,7 +226,13 @@ def test_no_sequence_when_an_input_has_none() -> None:
 
 
 def test_no_sequence_when_the_kit_supplies_none() -> None:
-    (plasmid,) = toggle_plan().plasmids
+    """A kit without bases builds a plasmid that claims no sequence."""
+    promoter = Part(name="Promoter")
+    unit = TranscriptionUnit("Unit", promoter)
+    vector = Plasmid(name="Vector", roles=_VECTOR)
+    kit = PartKit(name="Catalog", components=(promoter, vector), acceptors=(vector,))
+    plan = BuildPlanner(kit).plan(unit, inventory=Inventory.entire(kit))
+    (plasmid,) = plan.plasmids
     assert plasmid.sequences == ()
 
 

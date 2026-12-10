@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from typing import NamedTuple
+from typing import Final, NamedTuple
 
 from lab.compiler import Compilation
 from lab.equipment import LiquidHandler
@@ -25,6 +25,7 @@ from .inventory import Bench, Inventory
 from .issues import Issue, IssueKind, label
 from .products import built_plasmid
 from .survey import Input, Step, Survey, Taken, survey
+from .vocab import role_uri
 
 __all__ = ["Assembly", "BuildPlanner", "Choice", "Plan", "PlanError"]
 
@@ -40,12 +41,21 @@ class PlanError(Exception):
 
 @dataclass(frozen=True, slots=True)
 class Assembly:
-    """One Golden Gate reaction."""
+    """One Golden Gate reaction.
+
+    ``parts`` are the materials the reaction draws on, which is what a bench
+    is charged for. ``contents`` are the components the product holds in
+    order, which for a standard joining parts on fusion sites puts each site
+    before the part that joins on it and before the backbone. It is empty for
+    a standard that joins its parts directly, where the product holds the
+    parts and the backbone alone.
+    """
 
     level: int
     product: DesignComponent
     parts: tuple[DesignComponent, ...]
     backbone: DesignComponent
+    contents: tuple[DesignComponent, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -210,16 +220,123 @@ def attempt(
             return entry.item
         return members[bench.key(entry.part)]
 
-    assemblies = tuple(
-        Assembly(
-            step.level,
-            step.product,
-            tuple(map(supplied, step.parts)),
-            supplied(step.backbone) if step.backbone is not None else closing[step],
+    spans = spans_of(surveyed.steps, catalog)
+    if catalog.spans:
+        for step in surveyed.steps:
+            # A step that spans nothing because an input of it spans nothing
+            # is reporting that input's shortfall, not one of its own.
+            if id(step) not in spans and all(
+                id(item) in spans for item in step.parts if isinstance(item, Step)
+            ):
+                message = (
+                    f"{catalog.name} joins parts on {len(catalog.spans)} "
+                    f"positions, and {label(step.product)} needs more."
+                )
+                issues.append(Issue(IssueKind.NO_SPAN, message, step.path))
+        if issues:
+            return issues
+
+    assemblies: list[Assembly] = []
+    for step in surveyed.steps:
+        parts = tuple(map(supplied, step.parts))
+        backbone = (
+            supplied(step.backbone) if step.backbone is not None else closing[step]
         )
-        for step in surveyed.steps
-    )
-    return Realization(assemblies, tuple(map(_choice, found, chosen)))
+        span = spans.get(id(step))
+        assemblies.append(
+            Assembly(
+                step.level,
+                step.product,
+                parts,
+                backbone,
+                contents_of(step, parts, backbone, span, catalog)
+                if span is not None
+                else (),
+            )
+        )
+    return Realization(tuple(assemblies), tuple(map(_choice, found, chosen)))
+
+
+def spans_of(steps: Sequence[Step], kit: PartKit) -> dict[int, tuple[str, str]]:
+    """The pair of sites each step's product spans, by the step's identity.
+
+    A unit's position among the steps that close into one product decides the
+    sites it occupies. A product built from such steps spans from the first
+    one's opening site to the last one's closing site. A kit that names no
+    spans leaves every step out.
+    """
+    if not kit.spans:
+        return {}
+    position = {
+        id(part): index
+        for step in steps
+        for index, part in enumerate(
+            [item for item in step.parts if isinstance(item, Step)]
+        )
+    }
+    found: dict[int, tuple[str, str]] = {}
+
+    def resolve(step: Step) -> tuple[str, str] | None:
+        if id(step) in found:
+            return found[id(step)]
+        children = [item for item in step.parts if isinstance(item, Step)]
+        if children:
+            opening, closing = resolve(children[0]), resolve(children[-1])
+            if opening is None or closing is None:
+                return None
+            span = (opening[0], closing[1])
+        else:
+            index = position.get(id(step), 0)
+            if index >= len(kit.spans):
+                return None
+            span = kit.spans[index]
+        found[id(step)] = span
+        return span
+
+    for step in steps:
+        resolve(step)
+    return found
+
+
+def contents_of(
+    step: Step,
+    parts: Sequence[DesignComponent],
+    backbone: DesignComponent,
+    span: tuple[str, str],
+    kit: PartKit,
+) -> tuple[DesignComponent, ...]:
+    """What the product holds in order, each part behind the site it joins on.
+
+    A part whose role the standard places joins on a named site, and one it
+    does not place carries its own sites already, which is the case for a
+    unit closed into a circuit. The backbone joins on the site the span
+    closes at.
+    """
+    held: list[DesignComponent] = []
+    for part in parts:
+        junction = next(
+            (
+                kit.junctions[role]
+                for role in map(role_uri, part.roles)
+                if role in kit.junctions
+            ),
+            _UNPLACED,
+        )
+        if junction is not _UNPLACED:
+            site = kit.sites.get(junction if junction is not None else span[0])
+            if site is not None:
+                held.append(site)
+        held.append(part)
+    closing = kit.sites.get(span[1])
+    if closing is not None:
+        held.append(closing)
+    held.append(backbone)
+    return tuple(held)
+
+
+#: Distinguishes a role the standard does not place from one it places at the
+#: site its unit opens on, which is recorded as ``None``.
+_UNPLACED: Final = object()
 
 
 def _choice(site: Site, member: DesignComponent) -> Choice:

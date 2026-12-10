@@ -495,3 +495,30 @@ def test_plan_does_not_substitute_a_part_the_catalog_defines():
             _unit(requested), inventory=Inventory(Holding(twin), Holding(vector))
         )
     assert [issue.kind for issue in missing.value.issues] == [IssueKind.MISSING_PART]
+
+
+def test_a_circuit_beyond_the_standard_s_positions_is_refused() -> None:
+    """CIDAR MoClo joins four units, and a fifth has no sites to occupy.
+
+    The kit supplies promoters opening at A, E, F and G and terminators
+    closing at E, F, G and H, so a fifth unit has no span. Reporting that
+    beats building a sequence whose junctions are guessed.
+    """
+    parts = moclo.parts
+    unit = _unit(parts.R0040_pTet, parts.B0034, parts.E0040m_gfp, parts.B0015)
+    bench = Inventory(
+        Holding(parts.R0040_pTet, 20),
+        Holding(parts.B0034, 20),
+        Holding(parts.E0040m_gfp, 20),
+        Holding(parts.B0015, 20),
+        Holding(parts.dva_backbone_core, 20),
+        Holding(parts.dvk_backbone_core, 20),
+    )
+    planner = BuildPlanner(moclo.CIDAR_MOCLO)
+    four = Circuit("Four", *(_unit(*unit.parts, name=f"U{n}") for n in range(4)))
+    assert len(planner.plan(four, inventory=bench).assemblies) == 5
+
+    five = Circuit("Five", *(_unit(*unit.parts, name=f"U{n}") for n in range(5)))
+    with pytest.raises(PlanError) as refused:
+        planner.plan(five, inventory=bench)
+    assert [issue.kind for issue in refused.value.issues] == [IssueKind.NO_SPAN]

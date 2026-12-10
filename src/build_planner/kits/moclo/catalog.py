@@ -5,6 +5,7 @@ from typing import Final
 
 from ...catalog import Catalog, PartKit
 from ...design import DesignComponent, is_component
+from ...vocab import Role
 from . import parts, plasmids
 from .sbol import SBOL_BINDINGS
 
@@ -180,6 +181,34 @@ _DISPLAY_NAMES: Final[Mapping[DesignComponent, tuple[str, ...]]] = {
     parts.ebfp2: ("BFP",),
 }
 
+# The fusion sites this standard joins parts on, each carrying the four-base
+# overhang the collection's storage plasmids begin with.
+_SITES: Final[Mapping[str, DesignComponent]] = {
+    "A": parts.Fusion_Site_A,
+    "B": parts.Fusion_Site_B,
+    "C": parts.Fusion_Site_C,
+    "D": parts.Fusion_Site_D,
+    "E": parts.Fusion_Site_E,
+    "F": parts.Fusion_Site_F,
+    "G": parts.Fusion_Site_G,
+    "H": parts.Fusion_Site_H,
+}
+
+# Where each part of a unit joins on. A promoter joins on the site its unit
+# begins at, which its position decides, and the sites within a unit are the
+# same wherever that unit sits.
+_JUNCTIONS: Final[Mapping[str, str | None]] = {
+    Role.PROMOTER: None,
+    Role.RBS: "B",
+    Role.CDS: "C",
+    Role.TERMINATOR: "D",
+}
+
+# The sites a unit occupies at each position. The collection supplies
+# promoters beginning at A, E, F and G and terminators ending at E, F, G and
+# H, which is what caps a circuit at four units.
+_SPANS: Final = (("A", "E"), ("E", "F"), ("F", "G"), ("G", "H"))
+
 CIDAR_MOCLO: Final = PartKit(
     name="CIDAR MoClo",
     components=tuple(item for item in SBOL_BINDINGS if is_component(item)),
@@ -190,4 +219,7 @@ CIDAR_MOCLO: Final = PartKit(
     acceptors=(parts.dva_backbone_core, parts.dvk_backbone_core),
     resistances=_RESISTANCES,
     display_names=_DISPLAY_NAMES,
+    sites=_SITES,
+    junctions=_JUNCTIONS,
+    spans=_SPANS,
 )

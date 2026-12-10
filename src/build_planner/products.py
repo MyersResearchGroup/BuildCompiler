@@ -41,18 +41,19 @@ def built_plasmid(assembly: Assembly, name: str | None = None) -> Plasmid:
     """The plasmid one assembly builds.
 
     The parts come first, in the order the assembly received them, and the
-    backbone last, which is how the shipped kits record a plasmid. A circular
-    molecule has no first feature, so the record declares no precedence.
+    backbone last, which is how the shipped kits record a plasmid. A standard
+    that joins its parts on fusion sites records those too, each before the
+    part that joins on it, as the assembly ordered them. A circular molecule
+    has no first feature, so the record declares no precedence.
     """
-    inserts = tuple(Feature(part=part) for part in assembly.parts)
-    backbone = Feature(part=assembly.backbone)
+    held = assembly.contents or (*assembly.parts, assembly.backbone)
     product = assembly.product
     return Plasmid(
         name=name if name is not None else product.name,
         types=CIRCULAR_DNA,
         roles=(SO_ENGINEERED_PLASMID,),
-        features=(*inserts, backbone),
-        sequences=_joined(assembly.parts, assembly.backbone),
+        features=tuple(Feature(part=part) for part in held),
+        sequences=_joined(held[:-1], held[-1]),
         display_id=product.display_id,
         precedence=(),
     )
