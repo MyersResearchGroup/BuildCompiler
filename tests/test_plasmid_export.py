@@ -6,7 +6,7 @@ import pytest
 import sbol3
 from sbol_utilities.convert import downgrade
 
-from build_planner import BuildPlanner, Holding, Inventory, Plan, resolve
+from build_planner import BuildPlanner, Holding, Inventory, Plan
 from build_planner.design import DesignComponent
 from build_planner.kits import moclo
 from build_planner.sbol import Reader, Writer, design_roots, read_sbol
@@ -41,15 +41,20 @@ def toggle_plans() -> tuple[tuple[Plan, ...], Reader]:
     designs, reader = canvas_designs()
     on_hand = bench()
     plans = tuple(
-        BuildPlanner(KIT).plan(resolve(design, KIT, on_hand).design, on_hand)
-        for design in designs
+        BuildPlanner(KIT).plan(design, inventory=on_hand) for design in designs
     )
     return plans, reader
 
 
+def only_product(plan: Plan):
+    """The plasmid of a plan's single objective."""
+    (objective,) = plan.objectives
+    return plan.products[objective]
+
+
 def test_a_built_plasmid_writes_valid_sbol3() -> None:
     plans, reader = toggle_plans()
-    plasmid = plans[0].product
+    plasmid = only_product(plans[0])
     assert plasmid is not None
     writer = Writer(namespace=NAMESPACE, bindings=reader.bindings)
     exported = writer.write_design(plasmid)
@@ -62,7 +67,7 @@ def test_a_built_plasmid_writes_valid_sbol3() -> None:
 
 def test_a_written_plasmid_places_every_part_and_the_backbone() -> None:
     plans, reader = toggle_plans()
-    plasmid = plans[0].product
+    plasmid = only_product(plans[0])
     assert plasmid is not None
     exported = Writer(namespace=NAMESPACE, bindings=reader.bindings).write_design(
         plasmid
@@ -75,7 +80,7 @@ def test_a_written_plasmid_places_every_part_and_the_backbone() -> None:
 def test_both_plasmids_share_one_document_and_one_copy_of_a_part() -> None:
     """Both units use B0034, which the document records once."""
     plans, reader = toggle_plans()
-    plasmids = [plan.product for plan in plans]
+    plasmids = [only_product(plan) for plan in plans]
     assert all(plasmid is not None for plasmid in plasmids)
     writer = Writer(namespace=NAMESPACE, bindings=reader.bindings)
     exported = writer.write_designs(*[p for p in plasmids if p is not None])
@@ -96,7 +101,7 @@ def test_writing_nothing_is_refused() -> None:
 
 def test_a_written_plasmid_reads_back_as_the_same_structure() -> None:
     plans, reader = toggle_plans()
-    plasmid = plans[0].product
+    plasmid = only_product(plans[0])
     assert plasmid is not None
     exported = Writer(namespace=NAMESPACE, bindings=reader.bindings).write_design(
         plasmid
@@ -113,7 +118,7 @@ def test_a_written_plasmid_reads_back_as_the_same_structure() -> None:
 def test_a_built_plasmid_downgrades_for_a_canvas_round_trip() -> None:
     """SBOLCanvas reads SBOL 2, so a result it can reopen must downgrade."""
     plans, reader = toggle_plans()
-    plasmid = plans[0].product
+    plasmid = only_product(plans[0])
     assert plasmid is not None
     exported = Writer(namespace=NAMESPACE, bindings=reader.bindings).write_design(
         plasmid

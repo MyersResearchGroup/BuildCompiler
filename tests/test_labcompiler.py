@@ -139,7 +139,9 @@ def test_plan_compilation_reuses_material_uris_and_writes_distinct_bundles(
     aliases = PartKit(
         name="Reference catalog", components=(first,), identities={first: first_uri}
     )
-    plan = BuildPlanner(aliases, catalog).plan(design, Inventory.entire(catalog))
+    plan = BuildPlanner(aliases, catalog).plan(
+        design, inventory=Inventory.entire(catalog)
+    )
     assert plan.catalog is catalog
     assemblies: list[LabAssembly] = []
 
@@ -169,7 +171,7 @@ def test_plan_compilation_reports_conflicting_compiler_labels(
     catalog = PartKit(
         name="Example", components=(left, right, backbone), acceptors=(backbone,)
     )
-    plan = BuildPlanner(catalog).plan(design, Inventory.entire(catalog))
+    plan = BuildPlanner(catalog).plan(design, inventory=Inventory.entire(catalog))
     monkeypatch.setenv("LAB_HOME", str(tmp_path))
 
     with raises(ValueError, match="Two part IRIs extract to the same name"):

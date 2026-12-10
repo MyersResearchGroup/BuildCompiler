@@ -22,12 +22,13 @@ circuit = Circuit(
 )
 
 bench = Inventory.entire(moclo.CIDAR_MOCLO)
-plan = BuildPlanner(moclo.CIDAR_MOCLO).plan(circuit, bench)
+plan = BuildPlanner(moclo.CIDAR_MOCLO).plan(circuit, inventory=bench)
 
 plan.choices  # Part.cds("GFP") became moclo.parts.E0040m_gfp
 [assembly.product.name for assembly in plan.at(1)]  # the units, built first
-inserts_of(plan.product)  # those units, in the circuit's order
-backbone_of(plan.product) is moclo.parts.dvk_backbone_core
+product = plan.products[circuit]
+inserts_of(product)  # those units, in the circuit's order
+backbone_of(product) is moclo.parts.dvk_backbone_core
 
 for compiled in plan.compile(LiquidHandler.OT2):
     print(compiled.directory)
@@ -39,7 +40,7 @@ A circuit is a series of transcription units, a unit is an ordered series of par
 
 A design need not name the kit member that supplies a part. `Part.cds("GFP")` gives a role and a label, which is all a design drawn in SBOLCanvas carries, and planning matches it against the kit being tried: by the display names the kit records for its members, and by role when no name matches. One choice constrains the next, because two parts drawing on one holding cannot both take the last of it, so a design is realized as a whole rather than a member chosen per part. `plan.choices` records what each part became and the alternatives it was chosen over. A part carrying a URI the kit defines is asking for that member, and a member sharing its display name is not a substitute for it.
 
-`resolve` makes those choices without planning, and `resolve_all` makes them for several designs against one bench, so a bench that can supply either of two constructs but not both is reported rather than planned twice. `strict=True` refuses a choice the design did not determine instead of making it.
+`plan(*objectives, inventory=...)` plans several constructs as one session: each holding is spent once across all of them, so a bench that can supply either of two constructs but not both is reported rather than planned twice, and a unit they share is built once. `strict=True` refuses a choice the design did not determine instead of making it. A design the bench already holds is taken whole, so what it is made of decides nothing and spends nothing.
 
 ## Kits and inventories
 
@@ -49,7 +50,7 @@ A design need not name the kit member that supplies a part. `Part.cds("GFP")` gi
 
 ## Plans
 
-`plan.at(level)` is the assemblies at one depth, level 1 first. `plan.plasmids` is what each assembly builds, and `plan.product` is the objective's plasmid, or `None` when the objective is already held. A build that cannot be planned raises `PlanError`, whose issues name the part no member supplies or the holding the design exhausts.
+`plan.at(level)` is the assemblies at one depth, level 1 first. `plan.plasmids` is what each assembly builds, and `plan.products[objective]` is that objective's plasmid, or `None` when the bench already holds it. A build that cannot be planned raises `PlanError`, whose issues name the part no member supplies or the holding the design exhausts.
 
 A built plasmid is circular, carries the engineered plasmid role, and holds the design's parts in order with the backbone they close into. It declares no precedence, because a circular molecule has no first feature. It carries a sequence only when every input to it has one, and nothing invents a junction between two parts, so a kit whose assembly adds a fusion site must place that site in the design for it to appear. `backbone_of`, `inserts_of`, and `plasmid_markers` read a plasmid.
 

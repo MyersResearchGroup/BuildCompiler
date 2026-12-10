@@ -8,11 +8,11 @@ from build_planner import (
     Holding,
     Inventory,
     Part,
+    Plan,
     Plasmid,
     Role,
     Sequence,
     TranscriptionUnit,
-    resolve,
 )
 from build_planner.catalog import PartKit
 from build_planner.design import Definition, Order
@@ -57,10 +57,13 @@ def canvas_design(name: str, construct: str):
 
 def toggle_plan():
     design = canvas_design("sbolcanvas_toggle.xml", "pTet_TU")
-    bench = cidar_bench()
-    outcome = resolve(design, KIT, bench)
-    assert outcome.resolved, outcome.issues
-    return BuildPlanner(KIT).plan(outcome.design, bench)
+    return BuildPlanner(KIT).plan(design, inventory=cidar_bench())
+
+
+def only_product(plan: Plan) -> Plasmid | None:
+    """The plasmid of a plan's single objective."""
+    (objective,) = plan.objectives
+    return plan.products[objective]
 
 
 def test_a_plan_builds_one_plasmid_per_assembly() -> None:
@@ -100,14 +103,15 @@ def test_a_circular_plasmid_declares_no_first_feature() -> None:
 def test_a_built_plasmid_takes_the_name_of_what_it_builds() -> None:
     plan = toggle_plan()
     (plasmid,) = plan.plasmids
-    assert plasmid.name == plan.objective.name
+    assert plasmid.name == plan.objectives[0].name
 
 
 def test_the_product_is_the_plasmid_of_the_objective() -> None:
     plan = toggle_plan()
-    assert plan.product is not None
-    assert plan.product.name == plan.objective.name
-    assert [part.name for part in inserts_of(plan.product)] == [
+    product = only_product(plan)
+    assert product is not None
+    assert product.name == plan.objectives[0].name
+    assert [part.name for part in inserts_of(product)] == [
         part.name for part in inserts_of(plan.plasmids[-1])
     ]
 
@@ -116,10 +120,10 @@ def test_a_held_objective_builds_nothing() -> None:
     """A plan with no assemblies has no product: the objective is on hand."""
     design = canvas_design("sbolcanvas_toggle.xml", "pTet_TU")
     bench = Inventory(*cidar_bench().holdings, Holding(design))
-    plan = BuildPlanner(KIT).plan(design, bench)
+    plan = BuildPlanner(KIT).plan(design, inventory=bench)
     assert plan.assemblies == ()
     assert plan.plasmids == ()
-    assert plan.product is None
+    assert only_product(plan) is None
 
 
 def test_each_level_builds_its_own_plasmid() -> None:
@@ -128,14 +132,15 @@ def test_each_level_builds_its_own_plasmid() -> None:
     objective = Circuit("Design", unit, unit)
     vector = Plasmid(name="Vector", roles=_VECTOR)
     kit = PartKit(name="Catalog", components=(promoter, vector), acceptors=(vector,))
-    plan = BuildPlanner(kit).plan(objective, Inventory.entire(kit))
+    plan = BuildPlanner(kit).plan(objective, inventory=Inventory.entire(kit))
 
     assert [assembly.level for assembly in plan.assemblies] == [1, 2]
     first, second = plan.plasmids
     assert [part.name for part in inserts_of(first)] == ["Promoter"]
     assert inserts_of(second) == (unit, unit)
-    assert plan.product is not None
-    assert plan.product.name == "Design"
+    product = only_product(plan)
+    assert product is not None
+    assert product.name == "Design"
 
 
 def test_a_marker_comes_from_the_backbone() -> None:

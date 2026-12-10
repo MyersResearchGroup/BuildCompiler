@@ -27,13 +27,12 @@ from .design import (
 from .vocab import CIRCULAR_DNA, SO_ENGINEERED_PLASMID
 
 if TYPE_CHECKING:
-    from .planner import Assembly, Plan
+    from .planner import Assembly
 
 __all__ = [
     "backbone_of",
     "built_plasmid",
     "inserts_of",
-    "plan_plasmids",
     "plasmid_markers",
 ]
 
@@ -57,14 +56,6 @@ def built_plasmid(assembly: Assembly, name: str | None = None) -> Plasmid:
         display_id=product.display_id,
         precedence=(),
     )
-
-
-def plan_plasmids(plan: Plan) -> tuple[Plasmid, ...]:
-    """The plasmid each assembly in a plan builds, lowest level first.
-
-    A plan with no assemblies builds nothing: its objective is already held.
-    """
-    return tuple(built_plasmid(assembly) for assembly in plan.assemblies)
 
 
 def _joined(
