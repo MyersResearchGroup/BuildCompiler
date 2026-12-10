@@ -6,6 +6,39 @@ from ...design import Feature, Plasmid
 from ...vocab import CIRCULAR_DNA, SO_ENGINEERED_PLASMID
 from . import parts
 
+__all__ = [
+    "DVA_AB",
+    "DVA_BC",
+    "DVA_CD",
+    "DVA_DF",
+    "DVA_DG",
+    "DVA_DH",
+    "DVA_FB",
+    "DVA_GB",
+    "pB0015_DE",
+    "pB0015_DF",
+    "pB0015_DG",
+    "pB0015_DH",
+    "pB0032_BC",
+    "pB0033_BC",
+    "pB0034_BC",
+    "pE0030_CD",
+    "pE0040_CD",
+    "pE1010_CD",
+    "pJ23100_AB",
+    "pJ23100_EB",
+    "pJ23100_FB",
+    "pJ23100_GB",
+    "pJ23106_AB",
+    "pJ23106_EB",
+    "pJ23106_FB",
+    "pJ23106_GB",
+    "pJ23116_AB",
+    "pJ23116_EB",
+    "pJ23116_FB",
+    "pJ23116_GB",
+]
+
 DVA_AB: Final = Plasmid(
     name=" DVA_AB",
     types=CIRCULAR_DNA,

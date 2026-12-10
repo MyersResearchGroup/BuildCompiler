@@ -5,6 +5,17 @@ from typing import Final
 from ...design import Plasmid
 from ...vocab import DNA, SO_PLASMID
 
+__all__ = [
+    "pEven_1",
+    "pEven_2",
+    "pEven_3",
+    "pEven_4",
+    "pOdd_1",
+    "pOdd_2",
+    "pOdd_3",
+    "pOdd_4",
+]
+
 pEven_1: Final = Plasmid(name="pEven 1", types=DNA, roles=(SO_PLASMID,))
 
 pEven_2: Final = Plasmid(name="pEven 2", types=DNA, roles=(SO_PLASMID,))
