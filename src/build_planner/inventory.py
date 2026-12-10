@@ -13,7 +13,10 @@ from dataclasses import dataclass
 from .catalog import ComponentKey, PartKit, component_key
 from .design import DesignComponent, Plasmid
 
-HoldingItem = DesignComponent
+
+def _check_amount(amount: int | None) -> None:
+    if amount is not None and amount < 0:
+        raise ValueError(f"An amount on the bench is zero or greater, not {amount}")
 
 
 @dataclass(frozen=True, slots=True)
@@ -25,13 +28,12 @@ class Holding:
     ``identity`` is the SBOL Implementation URI when this holding was imported.
     """
 
-    item: HoldingItem
+    item: DesignComponent
     amount: int | None = None
     identity: str | None = None
 
     def __post_init__(self) -> None:
-        if self.amount is not None and self.amount < 0:
-            raise ValueError("A holding amount is zero or greater")
+        _check_amount(self.amount)
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,8 +50,7 @@ class CompetentCells:
     identity: str | None = None
 
     def __post_init__(self) -> None:
-        if self.amount is not None and self.amount < 0:
-            raise ValueError("A competent-cell amount is zero or greater")
+        _check_amount(self.amount)
 
 
 @dataclass(frozen=True, slots=True)

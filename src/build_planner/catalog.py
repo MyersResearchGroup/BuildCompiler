@@ -5,14 +5,14 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, TypeAlias
 
 from .design import DesignComponent, Feature, Plasmid, is_component
 
 if TYPE_CHECKING:
     from .sbol.records import Binding, DomainObject
 
-ComponentKey = str | DesignComponent
+ComponentKey: TypeAlias = str | DesignComponent
 
 #: Words that name a part's role rather than the part. A design tool labels a
 #: glyph "GFP_CDS" or "pTet promoter", so a role word is dropped before a name
@@ -103,6 +103,18 @@ class PartKit:
     display_names: Mapping[DesignComponent, tuple[str, ...]] = field(
         default_factory=dict[DesignComponent, tuple[str, ...]]
     )
+    _by_display_key: Mapping[str, tuple[DesignComponent, ...]] = field(
+        init=False, repr=False, compare=False
+    )
+
+    def __post_init__(self) -> None:
+        index: dict[str, list[DesignComponent]] = {}
+        for member in self.components:
+            spellings = (member.name, *self.display_names.get(member, ()))
+            for key in {display_key(spelling) for spelling in spellings if spelling}:
+                index.setdefault(key, []).append(member)
+        frozen = {key: tuple(members) for key, members in index.items()}
+        object.__setattr__(self, "_by_display_key", frozen)
 
     def named(self, name: str) -> tuple[DesignComponent, ...]:
         """Members this name identifies, by catalog name or by display name.
@@ -111,25 +123,7 @@ class PartKit:
         design that labels a part with nothing but its role.
         """
         key = display_key(name)
-        if not key:
-            return ()
-        return tuple(
-            member
-            for member in self.components
-            if key
-            in {
-                display_key(spelling)
-                for spelling in (
-                    member.name or "",
-                    *self.display_names.get(member, ()),
-                )
-                if spelling
-            }
-        )
-
-    @property
-    def parts(self) -> tuple[DesignComponent, ...]:
-        return self.components
+        return self._by_display_key.get(key, ()) if key else ()
 
     @property
     def plasmids(self) -> tuple[Plasmid, ...]:
@@ -147,11 +141,6 @@ class PartKit:
             )
         )
 
-    def plasmids_containing(self, part: DesignComponent) -> tuple[Plasmid, ...]:
-        return tuple(
-            item for item in self.containers(part) if isinstance(item, Plasmid)
-        )
-
 
 def component_identities(
     bindings: Mapping[DomainObject, Binding],
@@ -159,12 +148,4 @@ def component_identities(
     """Copy component URIs out of an SBOL binding map."""
     return {
         key: binding.identity for key, binding in bindings.items() if is_component(key)
-    }
-
-
-def feature_bindings(bindings: Mapping[DomainObject, Binding]) -> dict[Feature, str]:
-    return {
-        key: binding.identity
-        for key, binding in bindings.items()
-        if isinstance(key, Feature)
     }
