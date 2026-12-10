@@ -16,18 +16,19 @@ binding site the plan now uses.
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping, Sequence
+from collections import Counter
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
 from itertools import combinations
 
-from .catalog import ComponentKey, PartKit, component_key
+from .catalog import ComponentKey, PartKit
 from .design import (
     DesignComponent,
     Feature,
     Part,
     iter_components,
 )
-from .inventory import Inventory, stock
+from .inventory import Bench, Inventory
 from .issues import Issue, IssueKind, label
 from .vocab import accessions
 
@@ -50,14 +51,12 @@ class Choice:
     uses: int = 1
 
 
-@dataclass(frozen=True, slots=True)
-class Resolution:
-    """A design realized against a kit, and what resolving it decided."""
+class _Outcome:
+    """What resolving decided, read the same way for one design or several."""
 
-    design: DesignComponent
-    kit: PartKit | None = None
-    choices: tuple[Choice, ...] = ()
-    issues: tuple[Issue, ...] = ()
+    __slots__ = ()
+    choices: tuple[Choice, ...]
+    issues: tuple[Issue, ...]
 
     @property
     def resolved(self) -> bool:
@@ -66,11 +65,25 @@ class Resolution:
     @property
     def undetermined(self) -> tuple[Choice, ...]:
         """Choices the design did not determine and a reviewer should check."""
-        return _undetermined(self.choices)
+        return tuple(
+            choice
+            for choice in self.choices
+            if choice.alternatives and not choice.named
+        )
 
 
 @dataclass(frozen=True, slots=True)
-class Build:
+class Resolution(_Outcome):
+    """A design realized against a kit, and what resolving it decided."""
+
+    design: DesignComponent
+    kit: PartKit | None = None
+    choices: tuple[Choice, ...] = ()
+    issues: tuple[Issue, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class Build(_Outcome):
     """Designs realized together, so that they share one bench.
 
     A document holds a construct per backbone, and building them all draws on
@@ -82,21 +95,6 @@ class Build:
     kit: PartKit | None = None
     choices: tuple[Choice, ...] = ()
     issues: tuple[Issue, ...] = ()
-
-    @property
-    def resolved(self) -> bool:
-        return not self.issues
-
-    @property
-    def undetermined(self) -> tuple[Choice, ...]:
-        """Choices the designs did not determine and a reviewer should check."""
-        return _undetermined(self.choices)
-
-
-def _undetermined(choices: Iterable[Choice]) -> tuple[Choice, ...]:
-    return tuple(
-        choice for choice in choices if choice.alternatives and not choice.named
-    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -117,6 +115,11 @@ class _Site:
     uses: int
     candidates: tuple[DesignComponent, ...]
     named: bool
+
+
+#: Past this many candidate pools, a shortfall is reported against all of
+#: them together rather than searched for its smallest cause.
+_MAX_EXHAUSTIVE_POOLS = 10
 
 
 def resolve(
@@ -161,19 +164,16 @@ def resolve_all(
     designs = tuple(objectives)
     if not designs:
         return Build((), kit)
-    identities = dict(kit.identities)
-    amounts = stock(inventory, identities)
-    sites = _sites(designs, kit, identities, amounts)
+    bench = Bench.of(inventory, kit.identities)
+    sites = _sites(designs, kit, bench)
     refusals = _refusals(sites, strict)
     if refusals:
         return Build(designs, kit, issues=refusals)
 
-    charged = _charged(designs, sites, identities, amounts)
-    chosen = _search(sites, amounts, charged, identities)
+    charged = _charged(designs, sites, bench)
+    chosen = _search(sites, bench, charged)
     if chosen is None:
-        return Build(
-            designs, kit, issues=_shortfall(sites, amounts, charged, identities)
-        )
+        return Build(designs, kit, issues=_shortfall(sites, bench, charged))
 
     choices = tuple(
         Choice(
@@ -183,58 +183,53 @@ def resolve_all(
             named=site.named,
             uses=site.uses,
         )
-        for site, member in zip(sites, chosen)
+        for site, member in zip(sites, chosen, strict=True)
     )
     selection = {
-        component_key(site.requested, identities): member
-        for site, member in zip(sites, chosen)
+        bench.key(site.requested): member
+        for site, member in zip(sites, chosen, strict=True)
     }
     return Build(
-        tuple(_rebuild(design, selection, identities) for design in designs),
+        tuple(_rebuild(design, selection, bench) for design in designs),
         kit,
         choices,
     )
 
 
+def _placements(objectives: Iterable[DesignComponent]) -> Iterator[DesignComponent]:
+    """Every leaf these designs place, once per placement."""
+    for design in objectives:
+        yield from iter_components(design, leaves=True)
+
+
 def _sites(
-    objectives: Sequence[DesignComponent],
-    kit: PartKit,
-    identities: Mapping[DesignComponent, str],
-    amounts: Mapping[ComponentKey, int | None],
+    objectives: Sequence[DesignComponent], kit: PartKit, bench: Bench
 ) -> tuple[_Site, ...]:
     """Find the abstract parts in these designs, each with the members that fit.
 
     Two sites that place one part object are one site: a design element is
     one part, however many times it is placed, in however many designs.
     """
-    uses: dict[ComponentKey, int] = {}
+    uses: Counter[ComponentKey] = Counter()
     requested: dict[ComponentKey, DesignComponent] = {}
     defined = frozenset(kit.identities.values())
-    for part in (
-        leaf for design in objectives for leaf in iter_components(design, leaves=True)
-    ):
-        if not _is_abstract(part, kit, identities, amounts, defined):
-            continue
-        key = component_key(part, identities)
-        uses[key] = uses.get(key, 0) + 1
-        requested.setdefault(key, part)
+    for part in _placements(objectives):
+        if _is_abstract(part, kit, bench, defined):
+            key = bench.key(part)
+            uses[key] += 1
+            requested.setdefault(key, part)
 
-    sites: list[_Site] = []
-    for key, count in uses.items():
-        part = requested[key]
-        candidates, named = _candidates(part, kit, identities, amounts)
-        sites.append(_Site(part, count, candidates, named))
+    sites = [
+        _Site(requested[key], count, *_candidates(requested[key], kit, bench))
+        for key, count in uses.items()
+    ]
     # The most constrained site first, so a search fails early. Ties keep the
     # design's own order, which keeps a resolution reproducible.
     return tuple(sorted(sites, key=lambda site: len(site.candidates)))
 
 
 def _is_abstract(
-    part: DesignComponent,
-    kit: PartKit,
-    identities: Mapping[DesignComponent, str],
-    amounts: Mapping[ComponentKey, int | None],
-    defined: frozenset[str],
+    part: DesignComponent, kit: PartKit, bench: Bench, defined: frozenset[str]
 ) -> bool:
     """Whether this part still needs a member of the kit to supply it.
 
@@ -245,45 +240,32 @@ def _is_abstract(
     """
     if not isinstance(part, Part) or part.features:
         return False
-    key = component_key(part, identities)
-    if key in amounts or part in kit.components:
+    if bench.holds(part) or part in kit.components:
         return False
+    key = bench.key(part)
     if isinstance(key, str) and key in defined:
         return False
     return bool(part.name) or bool(part.roles)
 
 
 def _candidates(
-    part: DesignComponent,
-    kit: PartKit,
-    identities: Mapping[DesignComponent, str],
-    amounts: Mapping[ComponentKey, int | None],
+    part: DesignComponent, kit: PartKit, bench: Bench
 ) -> tuple[tuple[DesignComponent, ...], bool]:
     """The members that could supply this part, and whether a name chose them.
 
     A name the kit records narrows the kit by itself. Without one, the role
     does, which is how a design that labels a glyph with its role resolves.
     """
-    named = tuple(kit.named(part.name or ""))
-    pool = named or kit.components
+    named = kit.named(part.name or "")
     roles = accessions(part.roles)
     fitting = tuple(
         member
-        for member in pool
+        for member in named or kit.components
         if not member.features
-        and _stocked(member, identities, amounts)
+        and bench.stocked(member)
         and (not roles or not roles.isdisjoint(accessions(member.roles)))
     )
     return fitting, bool(named)
-
-
-def _stocked(
-    member: DesignComponent,
-    identities: Mapping[DesignComponent, str],
-    amounts: Mapping[ComponentKey, int | None],
-) -> bool:
-    amount = amounts.get(component_key(member, identities), 0)
-    return amount is None or amount > 0
 
 
 def _refusals(sites: Sequence[_Site], strict: bool) -> tuple[Issue, ...]:
@@ -294,14 +276,8 @@ def _refusals(sites: Sequence[_Site], strict: bool) -> tuple[Issue, ...]:
     one problem, not four.
     """
     missing = _group(site for site in sites if not site.candidates)
-    unclear = (
-        _group(
-            site
-            for site in sites
-            if site.candidates and not site.named and len(site.candidates) > 1
-        )
-        if strict
-        else {}
+    unclear = _group(
+        site for site in sites if strict and not site.named and len(site.candidates) > 1
     )
     issues = [
         Issue(
@@ -323,12 +299,11 @@ def _refusals(sites: Sequence[_Site], strict: bool) -> tuple[Issue, ...]:
 
 def _group(
     sites: Iterable[_Site],
-) -> dict[tuple[str, tuple[DesignComponent, ...]], int]:
+) -> Counter[tuple[str, tuple[DesignComponent, ...]]]:
     """Count sites that ask the same question, keyed by name and candidates."""
-    counted: dict[tuple[str, tuple[DesignComponent, ...]], int] = {}
+    counted: Counter[tuple[str, tuple[DesignComponent, ...]]] = Counter()
     for site in sites:
-        key = (label(site.requested), site.candidates)
-        counted[key] = counted.get(key, 0) + site.uses
+        counted[label(site.requested), site.candidates] += site.uses
     return counted
 
 
@@ -341,38 +316,27 @@ def _names(members: Iterable[DesignComponent]) -> str:
 
 
 def _charged(
-    objectives: Sequence[DesignComponent],
-    sites: Sequence[_Site],
-    identities: Mapping[DesignComponent, str],
-    amounts: Mapping[ComponentKey, int | None],
-) -> dict[ComponentKey, int]:
+    objectives: Sequence[DesignComponent], sites: Sequence[_Site], bench: Bench
+) -> Counter[ComponentKey]:
     """Count what the designs already spend on parts resolving cannot move."""
-    abstract = {component_key(site.requested, identities) for site in sites}
-    charged: dict[ComponentKey, int] = {}
-    for part in (
-        leaf for design in objectives for leaf in iter_components(design, leaves=True)
-    ):
-        key = component_key(part, identities)
-        if key in abstract or key not in amounts:
-            continue
-        charged[key] = charged.get(key, 0) + 1
-    return charged
+    abstract = {bench.key(site.requested) for site in sites}
+    return Counter(
+        key
+        for part in _placements(objectives)
+        if (key := bench.key(part)) not in abstract and bench.holds(part)
+    )
 
 
 def _search(
-    sites: Sequence[_Site],
-    amounts: Mapping[ComponentKey, int | None],
-    charged: Mapping[ComponentKey, int],
-    identities: Mapping[DesignComponent, str],
+    sites: Sequence[_Site], bench: Bench, charged: Mapping[ComponentKey, int]
 ) -> tuple[DesignComponent, ...] | None:
     """Assign one member per site so that no holding is overspent."""
-    spent = dict(charged)
+    spent = Counter(charged)
     chosen: list[DesignComponent] = []
 
     def fits(member: DesignComponent, uses: int) -> bool:
-        key = component_key(member, identities)
-        amount = amounts.get(key)
-        return amount is None or spent.get(key, 0) + uses <= amount
+        amount = bench.amount(member)
+        return amount is None or spent[bench.key(member)] + uses <= amount
 
     def walk(index: int) -> bool:
         if index == len(sites):
@@ -381,8 +345,8 @@ def _search(
         for member in site.candidates:
             if not fits(member, site.uses):
                 continue
-            key = component_key(member, identities)
-            spent[key] = spent.get(key, 0) + site.uses
+            key = bench.key(member)
+            spent[key] += site.uses
             chosen.append(member)
             if walk(index + 1):
                 return True
@@ -394,10 +358,7 @@ def _search(
 
 
 def _shortfall(
-    sites: Sequence[_Site],
-    amounts: Mapping[ComponentKey, int | None],
-    charged: Mapping[ComponentKey, int],
-    identities: Mapping[DesignComponent, str],
+    sites: Sequence[_Site], bench: Bench, charged: Mapping[ComponentKey, int]
 ) -> tuple[Issue, ...]:
     """Name the holdings a design outruns, not every site that wanted one.
 
@@ -408,21 +369,19 @@ def _shortfall(
     pools = sorted({site.candidates for site in sites}, key=len)
     found: list[_Bottleneck] = []
     for selected in _subsets(pools):
-        members = {
-            component_key(item, identities): item for pool in selected for item in pool
-        }
-        if any(amounts.get(key) is None for key in members):
+        members = {bench.key(item): item for pool in selected for item in pool}
+        amounts = {key: bench.amount(item) for key, item in members.items()}
+        if None in amounts.values():
             continue
         drawing = tuple(
             site
             for site in sites
-            if all(
-                component_key(item, identities) in members for item in site.candidates
-            )
+            if all(bench.key(item) in members for item in site.candidates)
         )
         demand = sum(site.uses for site in drawing)
         supply = sum(
-            max((amounts.get(key) or 0) - charged.get(key, 0), 0) for key in members
+            max((amount or 0) - charged.get(key, 0), 0)
+            for key, amount in amounts.items()
         )
         if demand > supply:
             found.append(_Bottleneck(drawing, tuple(members.values()), demand, supply))
@@ -446,10 +405,9 @@ def _shortfall(
 
 def _subsets(
     pools: Sequence[tuple[DesignComponent, ...]],
-) -> Iterable[tuple[tuple[DesignComponent, ...], ...]]:
+) -> Iterator[tuple[tuple[DesignComponent, ...], ...]]:
     """Every group of pools, smallest first, while the count stays tractable."""
-    limit = 10
-    if len(pools) > limit:
+    if len(pools) > _MAX_EXHAUSTIVE_POOLS:
         yield tuple(pools)
         return
     for size in range(1, len(pools) + 1):
@@ -459,21 +417,17 @@ def _subsets(
 def _rebuild(
     node: DesignComponent,
     selection: Mapping[ComponentKey, DesignComponent],
-    identities: Mapping[DesignComponent, str],
+    bench: Bench,
 ) -> DesignComponent:
     """Rewrite a design so each abstract part is the member chosen for it."""
-    chosen = selection.get(component_key(node, identities))
+    chosen = selection.get(bench.key(node))
     if chosen is not None:
         return chosen
-    if not node.features:
-        return node
-
     replaced: dict[Feature, Feature] = {}
     for feature in node.features:
-        part = feature.part
-        if part is None:
+        if feature.part is None:
             continue
-        rebuilt = _rebuild(part, selection, identities)
-        if rebuilt is not part:
+        rebuilt = _rebuild(feature.part, selection, bench)
+        if rebuilt is not feature.part:
             replaced[feature] = replace(feature, part=rebuilt, ref=None)
     return node.with_features(replaced)

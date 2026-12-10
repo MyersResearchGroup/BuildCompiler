@@ -115,3 +115,35 @@ def stock(
         else:
             totals[key] = current + holding.amount
     return totals
+
+
+@dataclass(frozen=True, slots=True)
+class Bench:
+    """What an inventory holds, keyed the way a kit identifies its members.
+
+    An amount of ``None`` is unlimited. A component the bench does not hold
+    has an amount of zero.
+    """
+
+    identities: Mapping[DesignComponent, str]
+    amounts: Mapping[ComponentKey, int | None]
+
+    @classmethod
+    def of(
+        cls, inventory: Inventory, identities: Mapping[DesignComponent, str]
+    ) -> Bench:
+        return cls(identities, stock(inventory, identities))
+
+    def key(self, component: DesignComponent) -> ComponentKey:
+        return component_key(component, self.identities)
+
+    def holds(self, component: DesignComponent) -> bool:
+        """Whether any holding names this component, exhausted or not."""
+        return self.key(component) in self.amounts
+
+    def amount(self, component: DesignComponent) -> int | None:
+        return self.amounts.get(self.key(component), 0)
+
+    def stocked(self, component: DesignComponent) -> bool:
+        """Whether at least one use of this component is left."""
+        return self.amount(component) != 0
