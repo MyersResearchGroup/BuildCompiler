@@ -1,7 +1,7 @@
 import pytest
 import sbol3
 
-from build_planner import sbol
+from build_planner import IssueKind, sbol
 from build_planner.catalog import PartKit
 from build_planner.design import (
     Circuit,
@@ -13,7 +13,7 @@ from build_planner.design import (
 )
 from build_planner.inventory import CompetentCells, Holding, Inventory
 from build_planner.kits import basic, moclo
-from build_planner.planner import BuildPlanner, IssueKind, Plan, PlanError
+from build_planner.planner import BuildPlanner, Plan, PlanError
 
 
 def _unit(*parts: Part, name: str = "Unit") -> TranscriptionUnit:
