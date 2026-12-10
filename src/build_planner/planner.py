@@ -260,41 +260,32 @@ def attempt(
 def spans_of(steps: Sequence[Step], kit: PartKit) -> dict[int, tuple[str, str]]:
     """The pair of sites each step's product spans, by the step's identity.
 
-    A unit's position among the steps that close into one product decides the
-    sites it occupies. A product built from such steps spans from the first
-    one's opening site to the last one's closing site. A kit that names no
-    spans leaves every step out.
+    A unit's position among everything that closes into one product decides
+    the sites it occupies, whether the units beside it are built here or taken
+    from the bench: a unit the bench already holds still occupies its place in
+    the order. A product closing several units together opens where its first
+    one opens and closes where its last one closes. A kit that names no spans
+    leaves every step out.
     """
     if not kit.spans:
         return {}
     position = {
-        id(part): index
-        for step in steps
-        for index, part in enumerate(
-            [item for item in step.parts if isinstance(item, Step)]
-        )
+        id(part): index for step in steps for index, part in enumerate(step.parts)
     }
     found: dict[int, tuple[str, str]] = {}
-
-    def resolve(step: Step) -> tuple[str, str] | None:
-        if id(step) in found:
-            return found[id(step)]
-        children = [item for item in step.parts if isinstance(item, Step)]
-        if children:
-            opening, closing = resolve(children[0]), resolve(children[-1])
-            if opening is None or closing is None:
-                return None
-            span = (opening[0], closing[1])
+    for step in steps:
+        if step.level > 1:
+            # The units are its inputs, in order, each occupying one position.
+            last = len(step.parts) - 1
+            if last >= len(kit.spans):
+                continue
+            span = (kit.spans[0][0], kit.spans[last][1])
         else:
             index = position.get(id(step), 0)
             if index >= len(kit.spans):
-                return None
+                continue
             span = kit.spans[index]
         found[id(step)] = span
-        return span
-
-    for step in steps:
-        resolve(step)
     return found
 
 

@@ -255,3 +255,46 @@ def test_no_sequence_when_encodings_disagree() -> None:
 def test_a_named_plasmid_keeps_that_name() -> None:
     plasmid = built_plasmid(assembly_with("AAA", "GGG"), "pBuilt_AB")
     assert plasmid.name == "pBuilt_AB"
+
+
+def test_a_unit_takes_the_sites_of_the_position_it_occupies() -> None:
+    """A unit's place in its circuit decides the sites it is built on.
+
+    The second unit opens where the first closes, so it is built on E and F
+    rather than A and E, and the circuit closes where its last unit does. A
+    unit the bench already holds still occupies its place in that order.
+    """
+    parts = moclo.parts
+    units = (
+        TranscriptionUnit("GFP", parts.J23100, parts.B0034, parts.E0040m_gfp),
+        TranscriptionUnit("RFP", parts.J23106, parts.B0032, parts.E1010m_rfp),
+    )
+    bench = Inventory(
+        *(
+            Holding(part, 20)
+            for part in (
+                parts.J23100,
+                parts.J23106,
+                parts.B0034,
+                parts.B0032,
+                parts.E0040m_gfp,
+                parts.E1010m_rfp,
+                parts.dva_backbone_core,
+                parts.dvk_backbone_core,
+            )
+        )
+    )
+    plan = BuildPlanner(KIT).plan(Circuit("Both", *units), inventory=bench)
+    sites = [
+        [
+            item.name
+            for item in assembly.contents
+            if (item.name or "").startswith("Fusion")
+        ]
+        for assembly in plan.assemblies
+    ]
+    assert sites == [
+        ["Fusion_Site_A", "Fusion_Site_B", "Fusion_Site_C", "Fusion_Site_E"],
+        ["Fusion_Site_E", "Fusion_Site_B", "Fusion_Site_C", "Fusion_Site_F"],
+        ["Fusion_Site_F"],
+    ]
