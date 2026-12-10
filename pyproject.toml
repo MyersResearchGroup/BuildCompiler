@@ -31,15 +31,13 @@ classifiers = [
 dependencies = [
   "lab-compiler>=0.3.0,<0.4",
   "rdflib>=6.3.2,<8",
+  "sbol-utilities",
   "sbol3>=1.2.0.post0,<2",
 ]
 
 [project.optional-dependencies]
 test = ["pytest>=7,<9"]
 dev = ["pytest>=7,<9", "ruff==0.16.8"]
-
-[dependency-groups]
-conversion = ["sbol-utilities"]
 
 [project.urls]
 "Homepage" = "https://github.com/MyersResearchGroup/BuildPlanner"

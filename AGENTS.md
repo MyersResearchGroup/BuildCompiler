@@ -1,7 +1,8 @@
 # Developer Guide for AI Agents
 
-BuildPlanner reads SBOL 3 records. Keep the three entry points independently testable with local documents.
+BuildPlanner reads SBOL 2 and SBOL 3 records. Keep the four entry points independently testable with local documents.
 
+- `read_sbol` reads either SBOL version, upgrading SBOL 2 through SBOL-utilities, and reports what the upgrade could not translate cleanly. `design_roots` names the DNA constructs in a document, passing over the functional module a canvas tool writes beside them.
 - `index_collections` indexes kit membership, definitions, and implementation links. A `KitPreset` selects SBOL collections. `PartKit` holds catalog objects. `CollectionIndex.match_definitions` looks up identities in that index.
 - `Reader.read_design` reads design structure into the same part, unit, and circuit objects used for authoring.
 - `trace_process` follows recorded activity, input, and derivation links.

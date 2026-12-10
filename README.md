@@ -58,7 +58,19 @@ on_hand = Inventory(
 )
 ```
 
-`plan.compile` writes one bundle per assembly. `LiquidHandler.OT2` writes an Opentrons program. `LiquidHandler.STAR` places the same reagents and products on carriers and hands the thermal steps to an external device. `None` writes the manual worksheet. Each bundle is written under `~/.lab/<kit>/<protocol>/<target>/`. A robot bundle includes `protocol.py`. The manual bundle includes `protocol.html`. A holding of the circuit yields a plan with no assemblies. SBOL 3 import and export are `build_planner.sbol.Reader` and `build_planner.sbol.Writer`.
+`plan.compile` writes one bundle per assembly. `LiquidHandler.OT2` writes an Opentrons program. `LiquidHandler.STAR` places the same reagents and products on carriers and hands the thermal steps to an external device. `None` writes the manual worksheet. Each bundle is written under `~/.lab/<kit>/<protocol>/<target>/`. A robot bundle includes `protocol.py`. The manual bundle includes `protocol.html`. A holding of the circuit yields a plan with no assemblies. SBOL import and export are `build_planner.sbol.Reader` and `build_planner.sbol.Writer`.
+
+`read_sbol` accepts either SBOL version, so a design drawn in SBOLCanvas, which exports SBOL 2, is read the same way as an SBOL 3 document. `design_roots` names the DNA constructs the document describes; a canvas file draws one per backbone, and the functional module it writes alongside them is not a construct.
+
+```python
+from build_planner.sbol import Reader, design_roots, read_sbol
+
+source = read_sbol(Path("toggle.xml").read_text())
+reader = Reader(source.document)
+designs = [reader.read_design(uri) for uri in design_roots(source.document)]
+```
+
+`source.upgraded` marks a document that arrived as SBOL 2, and `source.issues` reports what the upgrade could not translate cleanly, such as a canvas location it preserved as backport RDF.
 
 When protocol names collide within a compilation, the bundle directories get distinct suffixes. To compile prebuilt protocols with their assigned decks, pass `PlannedProtocol` entries to `build_planner.compile.compile_protocols(entries, robot)`. Use `Reader.walk(uri)` to follow a design across its input documents. To re-export imported locations, pass `bindings=reader.bindings` when constructing the writer.
 
