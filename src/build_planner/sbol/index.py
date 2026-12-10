@@ -8,7 +8,6 @@ from dataclasses import dataclass
 
 import sbol3
 
-from ..catalog import target_key
 from ..design import DesignComponent, Plasmid
 from ..kits import KitPreset
 from .reader import Reader
@@ -157,8 +156,4 @@ def index_collections(
 
 
 def _child_uris(member: DesignComponent) -> set[str]:
-    return {
-        key
-        for feature in member.features
-        if isinstance(key := target_key(feature, {}), str)
-    }
+    return {feature.target for feature in member.features if feature.target is not None}

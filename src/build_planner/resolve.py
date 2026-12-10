@@ -22,12 +22,10 @@ from itertools import combinations
 
 from .catalog import ComponentKey, PartKit, component_key
 from .design import (
-    Circuit,
     DesignComponent,
     Feature,
     Part,
-    TranscriptionUnit,
-    is_component,
+    iter_components,
 )
 from .inventory import Inventory, stock
 from .issues import Issue, IssueKind, label
@@ -212,7 +210,9 @@ def _sites(
     uses: dict[ComponentKey, int] = {}
     requested: dict[ComponentKey, DesignComponent] = {}
     defined = frozenset(kit.identities.values())
-    for part in (leaf for design in objectives for leaf in _leaves(design)):
+    for part in (
+        leaf for design in objectives for leaf in iter_components(design, leaves=True)
+    ):
         if not _is_abstract(part, kit, identities, amounts, defined):
             continue
         key = component_key(part, identities)
@@ -227,17 +227,6 @@ def _sites(
     # The most constrained site first, so a search fails early. Ties keep the
     # design's own order, which keeps a resolution reproducible.
     return tuple(sorted(sites, key=lambda site: len(site.candidates)))
-
-
-def _leaves(objective: DesignComponent) -> Iterable[DesignComponent]:
-    pending = [objective]
-    while pending:
-        node = pending.pop()
-        children = [feature.part for feature in node.features if feature.part]
-        if not children:
-            yield node
-            continue
-        pending.extend(reversed(children))
 
 
 def _is_abstract(
@@ -360,7 +349,9 @@ def _charged(
     """Count what the designs already spend on parts resolving cannot move."""
     abstract = {component_key(site.requested, identities) for site in sites}
     charged: dict[ComponentKey, int] = {}
-    for part in (leaf for design in objectives for leaf in _leaves(design)):
+    for part in (
+        leaf for design in objectives for leaf in iter_components(design, leaves=True)
+    ):
         key = component_key(part, identities)
         if key in abstract or key not in amounts:
             continue
@@ -478,56 +469,11 @@ def _rebuild(
         return node
 
     replaced: dict[Feature, Feature] = {}
-    features: list[Feature] = []
     for feature in node.features:
         part = feature.part
         if part is None:
-            features.append(feature)
             continue
         rebuilt = _rebuild(part, selection, identities)
-        if rebuilt is part:
-            features.append(feature)
-            continue
-        placed = replace(feature, part=rebuilt, ref=None)
-        replaced[feature] = placed
-        features.append(placed)
-    if not replaced:
-        return node
-
-    precedence = (
-        tuple(
-            (
-                replaced.get(before, before) if isinstance(before, Feature) else before,
-                replaced.get(after, after) if isinstance(after, Feature) else after,
-            )
-            for before, after in node.precedence
-        )
-        if node.precedence is not None
-        else None
-    )
-    kind = type(node)
-    if kind in (Circuit, TranscriptionUnit):
-        return kind(
-            node.name,
-            features=tuple(features),
-            annotations=node.annotations,
-            sequences=node.sequences,
-            types=node.types,
-            roles=node.roles,
-            identity=node.identity,
-            display_id=node.display_id,
-            precedence=precedence,
-        )
-    rebuilt_node = kind(
-        node.name,
-        types=node.types,
-        roles=node.roles,
-        features=tuple(features),
-        annotations=node.annotations,
-        sequences=node.sequences,
-        identity=node.identity,
-        display_id=node.display_id,
-        precedence=precedence,
-    )
-    assert is_component(rebuilt_node)
-    return rebuilt_node
+        if rebuilt is not part:
+            replaced[feature] = replace(feature, part=rebuilt, ref=None)
+    return node.with_features(replaced)

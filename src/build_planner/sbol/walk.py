@@ -5,7 +5,6 @@ from __future__ import annotations
 from collections.abc import Callable, Iterator
 from typing import Literal
 
-from ..catalog import target_key
 from ..design import DesignComponent, Feature
 
 Resolution = Literal["resolved", "missing_reference", "unresolved", "cycle"]
@@ -34,10 +33,8 @@ class WalkNode:
 
     @property
     def definition_uri(self) -> str | None:
-        if self.feature is not None:
-            key = target_key(self.feature, {})
-            if isinstance(key, str):
-                return key
+        if self.feature is not None and self.feature.target is not None:
+            return self.feature.target
         return self.node.identity if self.node is not None else None
 
     def cyclic_ancestor(self) -> WalkNode | None:

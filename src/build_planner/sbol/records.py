@@ -28,15 +28,7 @@ COMPONENT_KINDS: dict[str, type[design.DesignComponent]] = {
 }
 
 DomainObject = (
-    design.Part
-    | design.Definition
-    | design.Plasmid
-    | design.TranscriptionUnit
-    | design.Circuit
-    | design.Feature
-    | design.Annotation
-    | design.Sequence
-    | Holding
+    design.Component | design.Feature | design.Annotation | design.Sequence | Holding
 )
 
 

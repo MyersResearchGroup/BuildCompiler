@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import cast
 from urllib.parse import urlsplit
@@ -18,6 +18,7 @@ from ..design import (
     Endpoint,
     Feature,
     Sequence,
+    iter_components,
 )
 from .records import (
     COMPONENT_KIND,
@@ -86,7 +87,7 @@ class Writer:
             dict.fromkeys(
                 component
                 for objective in objectives
-                for component in walk_components(objective)
+                for component in iter_components(objective)
             )
         )
         bindings, reserved = self.assign_bindings(components)
@@ -397,19 +398,3 @@ def precedence_uri(
     if endpoint is not None and endpoint in features:
         return features[endpoint]
     raise ValueError(f"Order at {owner} requires a feature or a referenced URI")
-
-
-def walk_components(objective: DesignComponent) -> Iterator[DesignComponent]:
-    pending = [objective]
-    visited: set[DesignComponent] = set()
-    while pending:
-        component = pending.pop()
-        if component in visited:
-            continue
-        visited.add(component)
-        yield component
-        pending.extend(
-            feature.part
-            for feature in reversed(component.features)
-            if feature.part is not None
-        )

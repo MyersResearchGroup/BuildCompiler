@@ -55,7 +55,7 @@ def built_plasmid(assembly: Assembly, name: str | None = None) -> Plasmid:
         features=(*inserts, backbone),
         sequences=_joined(assembly.parts, assembly.backbone),
         display_id=product.display_id,
-        constraints=(),
+        precedence=(),
     )
 
 

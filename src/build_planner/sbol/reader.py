@@ -10,7 +10,7 @@ import sbol3
 from sbol3.identified import Identified
 from sbol3.toplevel import TopLevel
 
-from ..catalog import Catalog, PartKit, target_key
+from ..catalog import Catalog, PartKit
 from ..design import (
     Annotation,
     Circuit,
@@ -21,7 +21,6 @@ from ..design import (
     Plasmid,
     Sequence,
     TranscriptionUnit,
-    features_of,
     is_component,
     is_vector,
 )
@@ -408,7 +407,7 @@ class Reader:
                 )
             unit = self._as_unit(root, root.identity)
             return Circuit(root.name, unit)
-        child_uris = {target_key(feature, {}) for feature in root.features}
+        child_uris = {feature.target for feature in root.features}
         unknown = units - child_uris
         if unknown:
             raise ValueError(
@@ -416,35 +415,23 @@ class Reader:
                 f"{sorted(unknown)}"
             )
         replaced: dict[Feature, Feature] = {}
-        selected: list[Feature] = []
-        for feature in features_of(root):
-            target = target_key(feature, {})
-            if not isinstance(target, str) or target not in units:
-                selected.append(feature)
-                continue
-            unit = self._as_unit(feature.part, target)
-            placed = replace(feature, part=unit)
-            self._copy_binding(feature, placed)
-            replaced[feature] = placed
-            selected.append(placed)
-        precedence = tuple(
-            (
-                replaced.get(before, before) if isinstance(before, Feature) else before,
-                replaced.get(after, after) if isinstance(after, Feature) else after,
-            )
-            for before, after in (root.precedence or ())
-        )
+        for feature in root.features:
+            target = feature.target
+            if target in units:
+                placed = replace(feature, part=self._as_unit(feature.part, target))
+                self._copy_binding(feature, placed)
+                replaced[feature] = placed
         circuit = Circuit(
             root.name,
-            features=tuple(selected),
+            features=root.features,
             identity=root.identity,
             display_id=root.display_id,
             types=root.types,
             roles=root.roles,
             sequences=root.sequences,
             annotations=root.annotations,
-            precedence=precedence if root.precedence is not None else None,
-        )
+            precedence=root.precedence,
+        ).with_features(replaced)
         self._copy_binding(root, circuit)
         return circuit
 

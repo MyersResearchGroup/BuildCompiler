@@ -16,7 +16,7 @@ DVA_AB: Final = Plasmid(
         Feature(part=parts.LacZ_cassette2),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 DVA_BC: Final = Plasmid(
@@ -29,7 +29,7 @@ DVA_BC: Final = Plasmid(
         Feature(part=parts.LacZ_cassette2),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 DVA_CD: Final = Plasmid(
@@ -42,7 +42,7 @@ DVA_CD: Final = Plasmid(
         Feature(part=parts.LacZ_cassette2),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 DVA_DF: Final = Plasmid(
@@ -55,7 +55,7 @@ DVA_DF: Final = Plasmid(
         Feature(part=parts.LacZ_cassette2),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 DVA_DG: Final = Plasmid(
@@ -68,7 +68,7 @@ DVA_DG: Final = Plasmid(
         Feature(part=parts.LacZ_cassette2),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 DVA_DH: Final = Plasmid(
@@ -81,7 +81,7 @@ DVA_DH: Final = Plasmid(
         Feature(part=parts.LacZ_cassette2),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 DVA_FB: Final = Plasmid(
@@ -94,7 +94,7 @@ DVA_FB: Final = Plasmid(
         Feature(part=parts.LacZ_cassette2),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 DVA_GB: Final = Plasmid(
@@ -107,7 +107,7 @@ DVA_GB: Final = Plasmid(
         Feature(part=parts.LacZ_cassette2),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pB0015_DE: Final = Plasmid(
@@ -120,7 +120,7 @@ pB0015_DE: Final = Plasmid(
         Feature(part=parts.Fusion_Site_E),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pB0015_DF: Final = Plasmid(
@@ -133,7 +133,7 @@ pB0015_DF: Final = Plasmid(
         Feature(part=parts.Fusion_Site_F),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pB0015_DG: Final = Plasmid(
@@ -146,7 +146,7 @@ pB0015_DG: Final = Plasmid(
         Feature(part=parts.Fusion_Site_G),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pB0015_DH: Final = Plasmid(
@@ -159,7 +159,7 @@ pB0015_DH: Final = Plasmid(
         Feature(part=parts.Fusion_Site_H),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pB0032_BC: Final = Plasmid(
@@ -172,7 +172,7 @@ pB0032_BC: Final = Plasmid(
         Feature(part=parts.Fusion_Site_C),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pB0033_BC: Final = Plasmid(
@@ -185,7 +185,7 @@ pB0033_BC: Final = Plasmid(
         Feature(part=parts.Fusion_Site_C),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pB0034_BC: Final = Plasmid(
@@ -198,7 +198,7 @@ pB0034_BC: Final = Plasmid(
         Feature(part=parts.Fusion_Site_C),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pE0030_CD: Final = Plasmid(
@@ -211,7 +211,7 @@ pE0030_CD: Final = Plasmid(
         Feature(part=parts.Fusion_Site_D),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pE0040_CD: Final = Plasmid(
@@ -224,7 +224,7 @@ pE0040_CD: Final = Plasmid(
         Feature(part=parts.Fusion_Site_D),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pE1010_CD: Final = Plasmid(
@@ -237,7 +237,7 @@ pE1010_CD: Final = Plasmid(
         Feature(part=parts.Fusion_Site_D),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pJ23100_AB: Final = Plasmid(
@@ -250,7 +250,7 @@ pJ23100_AB: Final = Plasmid(
         Feature(part=parts.J23100),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pJ23100_EB: Final = Plasmid(
@@ -263,7 +263,7 @@ pJ23100_EB: Final = Plasmid(
         Feature(part=parts.J23100),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pJ23100_FB: Final = Plasmid(
@@ -276,7 +276,7 @@ pJ23100_FB: Final = Plasmid(
         Feature(part=parts.J23100),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pJ23100_GB: Final = Plasmid(
@@ -289,7 +289,7 @@ pJ23100_GB: Final = Plasmid(
         Feature(part=parts.J23100),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pJ23106_AB: Final = Plasmid(
@@ -302,7 +302,7 @@ pJ23106_AB: Final = Plasmid(
         Feature(part=parts.J23106),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pJ23106_EB: Final = Plasmid(
@@ -315,7 +315,7 @@ pJ23106_EB: Final = Plasmid(
         Feature(part=parts.J23106),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pJ23106_FB: Final = Plasmid(
@@ -328,7 +328,7 @@ pJ23106_FB: Final = Plasmid(
         Feature(part=parts.J23106),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pJ23106_GB: Final = Plasmid(
@@ -341,7 +341,7 @@ pJ23106_GB: Final = Plasmid(
         Feature(part=parts.J23106),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pJ23116_AB: Final = Plasmid(
@@ -354,7 +354,7 @@ pJ23116_AB: Final = Plasmid(
         Feature(part=parts.J23116),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pJ23116_EB: Final = Plasmid(
@@ -367,7 +367,7 @@ pJ23116_EB: Final = Plasmid(
         Feature(part=parts.J23116),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pJ23116_FB: Final = Plasmid(
@@ -380,7 +380,7 @@ pJ23116_FB: Final = Plasmid(
         Feature(part=parts.J23116),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 pJ23116_GB: Final = Plasmid(
@@ -393,5 +393,5 @@ pJ23116_GB: Final = Plasmid(
         Feature(part=parts.J23116),
         Feature(part=parts.dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )

@@ -158,7 +158,7 @@ AraC_u43_Arabinose_complex_formation: Final = Definition(
         Feature(part=Arabinose),
         Feature(part=C0080_AraC),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 C0012m_laclI_C0012m_LacI: Final = Definition(
@@ -167,7 +167,7 @@ C0012m_laclI_C0012m_LacI: Final = Definition(
         Feature(part=C0012m_LacI),
         Feature(part=C0012m_laclI),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 C0040_tetR_C0040_TetR: Final = Definition(
@@ -176,7 +176,7 @@ C0040_tetR_C0040_TetR: Final = Definition(
         Feature(part=C0040_TetR),
         Feature(part=C0040_tetR),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 C0062_luxR_C0062_LuxR: Final = Definition(
@@ -185,7 +185,7 @@ C0062_luxR_C0062_LuxR: Final = Definition(
         Feature(part=C0062_LuxR),
         Feature(part=C0062_luxR),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 C0080_araC_C0080_AraC: Final = Definition(
@@ -194,7 +194,7 @@ C0080_araC_C0080_AraC: Final = Definition(
         Feature(part=C0080_AraC),
         Feature(part=C0080_araC),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 E0030_yfp_E0030_YFP: Final = Definition(
@@ -203,7 +203,7 @@ E0030_yfp_E0030_YFP: Final = Definition(
         Feature(part=E0030_YFP),
         Feature(part=E0030_yfp),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 E0040m_gfp_E0040m_GFP: Final = Definition(
@@ -212,7 +212,7 @@ E0040m_gfp_E0040m_GFP: Final = Definition(
         Feature(part=E0040m_GFP),
         Feature(part=E0040m_gfp),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 E1010m_rfp_E1010m_RFP: Final = Definition(
@@ -221,7 +221,7 @@ E1010m_rfp_E1010m_RFP: Final = Definition(
         Feature(part=E1010m_RFP),
         Feature(part=E1010m_rfp),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 LacI_u43_IPTG_complex_formation: Final = Definition(
@@ -231,7 +231,7 @@ LacI_u43_IPTG_complex_formation: Final = Definition(
         Feature(part=IPTG),
         Feature(part=LacI_u43_IPTG),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 NfMLZo6X: Final = Definition(
@@ -239,7 +239,7 @@ NfMLZo6X: Final = Definition(
     types=DNA,
     roles=(SO_SEQUENCE_FEATURE,),
     features=(Feature(part=LacZ_cassette2),),
-    constraints=(),
+    precedence=(),
 )
 
 LuxR_u43_C6_HSL_complex_formation: Final = Definition(
@@ -249,7 +249,7 @@ LuxR_u43_C6_HSL_complex_formation: Final = Definition(
         Feature(part=C6_HSL),
         Feature(part=LuxR_u43_C6_HSL),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 TetR_u43_aTc_complex_formation: Final = Definition(
@@ -259,7 +259,7 @@ TetR_u43_aTc_complex_formation: Final = Definition(
         Feature(part=TetR_u43_aTc),
         Feature(part=aTc),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 cre_CRE: Final = Definition(
@@ -268,7 +268,7 @@ cre_CRE: Final = Definition(
         Feature(part=CRE),
         Feature(part=cre),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 dva_backbone_core: Final = Definition(
@@ -278,7 +278,7 @@ dva_backbone_core: Final = Definition(
         Feature(part=amp_region),
         Feature(part=origin_of_replication_pSB1A2),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 dvk_backbone_core: Final = Definition(
@@ -288,7 +288,7 @@ dvk_backbone_core: Final = Definition(
         Feature(part=kan_region),
         Feature(part=origin_of_replication_pSB1A2),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 ebfp2_eBFP2: Final = Definition(
@@ -297,7 +297,7 @@ ebfp2_eBFP2: Final = Definition(
         Feature(part=eBFP2),
         Feature(part=ebfp2),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 DVA_AF: Final = Definition(
@@ -313,7 +313,7 @@ DVA_AF: Final = Definition(
         Feature(part=LacZ_cassette),
         Feature(part=dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 DVA_AF2: Final = Definition(
@@ -329,7 +329,7 @@ DVA_AF2: Final = Definition(
         Feature(part=LacZ_cassette2),
         Feature(part=dva_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 DVK_AE: Final = Definition(
@@ -345,7 +345,7 @@ DVK_AE: Final = Definition(
         Feature(part=LacZ_cassette),
         Feature(part=dvk_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 DVK_EF: Final = Definition(
@@ -361,7 +361,7 @@ DVK_EF: Final = Definition(
         Feature(part=LacZ_cassette),
         Feature(part=dvk_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 DVK_FG: Final = Definition(
@@ -377,7 +377,7 @@ DVK_FG: Final = Definition(
         Feature(part=LacZ_cassette),
         Feature(part=dvk_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 DVK_GH: Final = Definition(
@@ -393,13 +393,13 @@ DVK_GH: Final = Definition(
         Feature(part=LacZ_cassette),
         Feature(part=dvk_backbone_core),
     ),
-    constraints=(),
+    precedence=(),
 )
 
 module1: Final = Definition(
     types=(SBO_FUNCTIONAL_ENTITY,),
     features=(Feature(part=DVA_AF2),),
-    constraints=(),
+    precedence=(),
 )
 
 CODING_SEQUENCES: Final[tuple[Part, ...]] = (
