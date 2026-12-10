@@ -56,6 +56,9 @@ class Assembly:
     parts: tuple[DesignComponent, ...]
     backbone: DesignComponent
     contents: tuple[DesignComponent, ...] = ()
+    #: The bases each held component contributes, aligned to ``contents``,
+    #: and ``None`` for one whose bases this plan cannot know.
+    bases: tuple[str | None, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -237,22 +240,28 @@ def attempt(
             return issues
 
     assemblies: list[Assembly] = []
+    # Steps come lowest level first, so what a product releases is known by
+    # the time the assembly above it asks for it.
+    released: dict[int, str | None] = {}
     for step in surveyed.steps:
         parts = tuple(map(supplied, step.parts))
         backbone = (
             supplied(step.backbone) if step.backbone is not None else closing[step]
         )
         span = spans.get(id(step))
+        contents = (
+            contents_of(step, parts, backbone, span, catalog)
+            if span is not None
+            else ()
+        )
+        bases = (
+            tuple(bases_of(item, span, catalog, released) for item in contents)
+            if span is not None
+            else ()
+        )
+        released[id(step.product)] = released_by(contents, bases, catalog)
         assemblies.append(
-            Assembly(
-                step.level,
-                step.product,
-                parts,
-                backbone,
-                contents_of(step, parts, backbone, span, catalog)
-                if span is not None
-                else (),
-            )
+            Assembly(step.level, step.product, parts, backbone, contents, bases)
         )
     return Realization(tuple(assemblies), tuple(map(_choice, found, chosen)))
 
@@ -305,18 +314,9 @@ def contents_of(
     """
     held: list[DesignComponent] = []
     for part in parts:
-        junction = next(
-            (
-                kit.junctions[role]
-                for role in map(role_uri, part.roles)
-                if role in kit.junctions
-            ),
-            _UNPLACED,
-        )
-        if junction is not _UNPLACED:
-            site = kit.sites.get(junction if junction is not None else span[0])
-            if site is not None:
-                held.append(site)
+        site = opening_site(part, span, kit)
+        if site is not None:
+            held.append(site)
         held.append(part)
     closing = kit.sites.get(span[1])
     if closing is not None:
@@ -325,9 +325,84 @@ def contents_of(
     return tuple(held)
 
 
+def opening_site(
+    part: DesignComponent, span: tuple[str, str], kit: PartKit
+) -> DesignComponent | None:
+    """The site this part joins on, or none when the standard places no part
+    of its role: such a part carries its own sites already, which is the case
+    for a unit closed into a circuit."""
+    junction = next(
+        (
+            kit.junctions[role]
+            for role in map(role_uri, part.roles)
+            if role in kit.junctions
+        ),
+        _UNPLACED,
+    )
+    if junction is _UNPLACED:
+        return None
+    return kit.sites.get(junction if junction is not None else span[0])
+
+
 #: Distinguishes a role the standard does not place from one it places at the
 #: site its unit opens on, which is recorded as ``None``.
 _UNPLACED: Final = object()
+
+
+def bases_of(
+    component: DesignComponent,
+    span: tuple[str, str],
+    kit: PartKit,
+    built: Mapping[int, str | None],
+) -> str | None:
+    """The bases this component contributes, as far as they are known.
+
+    A component carrying its own bases gives them. One built earlier in this
+    plan gives what that assembly releases. A unit the bench holds gives what
+    its design says it holds, each part behind the site it joins on, which is
+    known whenever the kit describes every part of it. Anything else is
+    unknown, and a product holding it reports no sequence rather than a
+    sequence missing the middle of itself.
+    """
+    if component.sequences:
+        return component.sequences[0].elements
+    if id(component) in built:
+        return built[id(component)]
+    if not component.features:
+        return None
+    elements: list[str] = []
+    for feature in component.features:
+        part = feature.part
+        if part is None:
+            return None
+        site = opening_site(part, span, kit)
+        if site is not None:
+            found = bases_of(site, span, kit, built)
+            if found is None:
+                return None
+            elements.append(found)
+        found = bases_of(part, span, kit, built)
+        if found is None:
+            return None
+        elements.append(found)
+    return "".join(elements)
+
+
+def released_by(
+    contents: Sequence[DesignComponent],
+    bases: Sequence[str | None],
+    kit: PartKit,
+) -> str | None:
+    """What a product contributes to the assembly above it.
+
+    The product is cut at the sites its span opens and closes on, so it gives
+    up everything it holds but the site it closes at and the backbone behind
+    it: that site opens the next piece round the circle.
+    """
+    if not kit.sites or len(contents) < 2:
+        return None
+    released = bases[:-2] if contents[-2] in kit.sites.values() else bases[:-1]
+    return None if any(item is None for item in released) else "".join(released)  # type: ignore[arg-type]
 
 
 def _choice(site: Site, member: DesignComponent) -> Choice:

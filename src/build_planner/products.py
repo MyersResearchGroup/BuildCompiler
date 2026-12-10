@@ -15,6 +15,7 @@ place that site in the design for it to appear in the sequence.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
+from collections.abc import Sequence as Sequence_
 from typing import TYPE_CHECKING
 
 from .design import (
@@ -53,31 +54,38 @@ def built_plasmid(assembly: Assembly, name: str | None = None) -> Plasmid:
         types=CIRCULAR_DNA,
         roles=(SO_ENGINEERED_PLASMID,),
         features=tuple(Feature(part=part) for part in held),
-        sequences=_joined(held[:-1], held[-1]),
+        sequences=_joined(held, assembly.bases),
         display_id=product.display_id,
         precedence=(),
     )
 
 
 def _joined(
-    parts: Iterable[DesignComponent], backbone: DesignComponent
+    held: Sequence_[DesignComponent], bases: Sequence_[str | None]
 ) -> tuple[Sequence, ...]:
-    """Join the inputs' elements, or none when any input has no sequence."""
-    inputs = (*parts, backbone)
-    elements: list[str] = []
-    encodings: set[str] = set()
-    for item in inputs:
-        sequence = _sole(item)
-        if sequence is None or not sequence.elements:
-            return ()
-        elements.append(sequence.elements)
-        if sequence.encoding:
-            encodings.add(sequence.encoding)
+    """Join what the product holds, or none when a base of it is unknown.
+
+    ``bases`` is what the assembly worked out each component contributes,
+    which for a unit built or held elsewhere is not on the component itself.
+    Without it each component answers for its own.
+    """
+    found = (
+        list(bases)
+        if len(bases) == len(held)
+        else [sequence.elements if (sequence := _sole(item)) else None for item in held]
+    )
+    if any(not elements for elements in found):
+        return ()
+    encodings = {
+        sequence.encoding
+        for item in held
+        if (sequence := _sole(item)) and sequence.encoding
+    }
     if len(encodings) > 1:
         return ()
     return (
         Sequence(
-            elements="".join(elements),
+            elements="".join(elements for elements in found if elements),
             encoding=next(iter(encodings), None),
         ),
     )

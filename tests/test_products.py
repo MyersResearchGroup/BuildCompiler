@@ -298,3 +298,103 @@ def test_a_unit_takes_the_sites_of_the_position_it_occupies() -> None:
         ["Fusion_Site_E", "Fusion_Site_B", "Fusion_Site_C", "Fusion_Site_F"],
         ["Fusion_Site_F"],
     ]
+
+
+def circuit_bench(*extra: Holding) -> Inventory:
+    parts = moclo.parts
+    return Inventory(
+        *(
+            Holding(part, 40)
+            for part in (
+                parts.J23100,
+                parts.J23106,
+                parts.B0034,
+                parts.B0032,
+                parts.E0040m_gfp,
+                parts.E1010m_rfp,
+                parts.B0015,
+                parts.dva_backbone_core,
+                parts.dvk_backbone_core,
+            )
+        ),
+        *extra,
+    )
+
+
+def reporter_units() -> tuple[TranscriptionUnit, TranscriptionUnit]:
+    parts = moclo.parts
+    return (
+        TranscriptionUnit(
+            "GFP", parts.J23100, parts.B0034, parts.E0040m_gfp, parts.B0015
+        ),
+        TranscriptionUnit(
+            "RFP", parts.J23106, parts.B0032, parts.E1010m_rfp, parts.B0015
+        ),
+    )
+
+
+def test_a_circuit_carries_the_bases_of_the_units_it_closes() -> None:
+    """A unit gives up its closing site and backbone to the circuit.
+
+    What it contributes is everything it holds but those two, because the
+    site it closes at opens the next piece round the circle. The two units
+    release 921 and 883 bases, which close on site F into a 2227 base vector.
+    """
+    gfp, rfp = reporter_units()
+    plan = BuildPlanner(KIT).plan(Circuit("Both", gfp, rfp), inventory=circuit_bench())
+    circuit = plan.assemblies[-1]
+    assert [len(item) if item else None for item in circuit.bases] == [
+        921,
+        883,
+        4,
+        2227,
+    ]
+    (sequence,) = plan.plasmids[-1].sequences
+    assert sequence.elements is not None
+    assert len(sequence.elements) == 921 + 883 + 4 + 2227 == 4035
+
+
+def test_a_unit_the_bench_holds_contributes_what_its_design_says() -> None:
+    """Its bases are not on the component, but the kit describes its parts."""
+    gfp, rfp = reporter_units()
+    plan = BuildPlanner(KIT).plan(
+        Circuit("Both", gfp, rfp), inventory=circuit_bench(Holding(gfp, 4))
+    )
+    assert [assembly.product.name for assembly in plan.assemblies] == [
+        "RFP",
+        "Both",
+    ]
+    circuit = plan.assemblies[-1]
+    assert [len(item) if item else None for item in circuit.bases] == [
+        921,
+        883,
+        4,
+        2227,
+    ]
+
+
+def test_an_unknown_base_leaves_the_rest_of_the_plasmid_known() -> None:
+    """Site H opens no span in the kit's records, so it carries no bases.
+
+    The plasmid reporting them would be reporting a sequence missing the
+    middle of itself, so it reports none. What is known is still recorded,
+    which is what lets a reader see where the gap falls.
+    """
+    parts = moclo.parts
+    units = [
+        TranscriptionUnit(
+            f"U{index}", parts.J23100, parts.B0034, parts.E0040m_gfp, parts.B0015
+        )
+        for index in range(4)
+    ]
+    plan = BuildPlanner(KIT).plan(Circuit("Four", *units), inventory=circuit_bench())
+    fourth, circuit = plan.assemblies[3], plan.assemblies[-1]
+    assert plan.plasmids[3].sequences == ()
+    assert plan.plasmids[-1].sequences == ()
+    unknown = [
+        item.name
+        for item, bases in zip(fourth.contents, fourth.bases, strict=True)
+        if bases is None
+    ]
+    assert unknown == ["Fusion_Site_H"]
+    assert sum(1 for bases in circuit.bases if bases) == len(circuit.bases) - 1
