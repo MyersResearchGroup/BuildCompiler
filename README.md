@@ -43,7 +43,7 @@ A design need not name the kit member that supplies a part. `Part.cds("GFP")` gi
 
 ## Kits and inventories
 
-`BuildPlanner(*kits)` tries each kit in order and keeps the first whose parts and acceptors are on the bench. The shipped kits are `moclo.CIDAR_MOCLO`, `basic.BASIC`, and `basic.BASIC_SEVA`.
+`BuildPlanner(*kits)` tries each kit in order and keeps the first whose parts and acceptors are on the bench. The shipped kits are `moclo.CIDAR_MOCLO`, `basic.BASIC`, `basic.BASIC_SEVA`, and `loop.OPENPLANT_LOOP`, each in `build_planner.kits`. A kit's definitions are attributes of its `parts` and `plasmids` modules, such as `moclo.parts.J23100`, and of the kit itself.
 
 `Inventory.entire(kit)` stocks every member of a kit. An inventory otherwise lists what it holds, where a count is the uses left and an unlisted part is absent. `Holding(unit)` means that unit is already built, so its assembly is skipped. `CompetentCells` record which plasmid they were made from; assembly planning does not read them.
 

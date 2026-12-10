@@ -93,9 +93,11 @@ class Inventory:
             seen.add(key)
             override = replaced.get(key)
             holdings.append(override if override is not None else Holding(member))
-        for holding in overrides:
-            if component_key(holding.item, catalog.identities) not in seen:
-                holdings.append(holding)
+        holdings.extend(
+            holding
+            for holding in overrides
+            if component_key(holding.item, catalog.identities) not in seen
+        )
         return cls(*holdings, cells=cells)
 
 

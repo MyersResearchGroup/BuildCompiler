@@ -591,9 +591,6 @@ def test_walk_occurrences_can_exceed_python_recursion_depth():
     document.add(definitions)
 
     design = Reader(document).read_design(definitions[0].identity)
-    last = None
-    for last in WalkNode(design).walk():
-        pass
-    assert last is not None
+    *_, last = WalkNode(design).walk()
     assert last.depth == len(definitions) - 1
     assert last.definition_uri == definitions[-1].identity

@@ -64,6 +64,9 @@ include-package-data = true
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.ruff.lint]
+extend-select = ["B", "C4", "I", "PERF", "PIE", "RET", "RUF", "SIM", "UP"]
+
 [tool.ruff.lint.per-file-ignores]
 # A kit package re-exports the definitions its modules list in __all__.
 "src/build_planner/kits/*/__init__.py" = ["F403"]

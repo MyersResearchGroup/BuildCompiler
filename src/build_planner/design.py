@@ -127,9 +127,7 @@ def order_features(
         status = Order.SPECIFIED if len(features) < 2 else Order.UNSPECIFIED
         return status, features
     members = set(features)
-    graph: TopologicalSorter[Feature] = TopologicalSorter(
-        {feature: () for feature in features}
-    )
+    graph: TopologicalSorter[Feature] = TopologicalSorter(dict.fromkeys(features, ()))
     for before, after in precedence:
         if isinstance(before, Annotation) or isinstance(after, Annotation):
             continue

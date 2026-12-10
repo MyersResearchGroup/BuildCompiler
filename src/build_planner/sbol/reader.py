@@ -169,14 +169,15 @@ class Reader:
             if feature is None:
                 feature = Feature(identity=feature_uri, ref=feature_uri)
             variant_uris = sorted_uris(variable.variants)
-            variants: list[DesignComponent] = []
-            for uri in variant_uris:
-                if isinstance(self._records.get(uri), sbol3.Component):
-                    variants.append(self._read_component(uri))
+            variants = tuple(
+                self._read_component(uri)
+                for uri in variant_uris
+                if isinstance(self._records.get(uri), sbol3.Component)
+            )
             sites.append(
                 VariantSite(
                     feature=feature,
-                    variants=tuple(variants),
+                    variants=variants,
                     variant_uris=variant_uris,
                     cardinality=variable.cardinality or None,
                     identity=identity_of(variable),
