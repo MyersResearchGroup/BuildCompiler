@@ -30,8 +30,8 @@ from .design import (
     is_component,
     role_accession,
 )
-from .inventory import Inventory
-from .planner import Issue, IssueKind, label, stock
+from .inventory import Inventory, stock
+from .issues import Issue, IssueKind, label
 
 __all__ = ["Build", "Choice", "Resolution", "resolve", "resolve_all"]
 

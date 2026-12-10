@@ -7,6 +7,7 @@ built, and which plasmids have been made into competent cells.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 from .catalog import ComponentKey, PartKit, component_key
@@ -95,3 +96,22 @@ class Inventory:
             if component_key(holding.item, catalog.identities) not in seen:
                 holdings.append(holding)
         return cls(*holdings, cells=cells)
+
+
+def stock(
+    inventory: Inventory, identities: Mapping[DesignComponent, str]
+) -> dict[ComponentKey, int | None]:
+    """Total the uses each holding has left, by component.
+
+    A holding with no amount is unlimited, and one unlimited holding makes the
+    total unlimited.
+    """
+    totals: dict[ComponentKey, int | None] = {}
+    for holding in inventory.holdings:
+        key = component_key(holding.item, identities)
+        current = totals.get(key, 0)
+        if holding.amount is None or current is None:
+            totals[key] = None
+        else:
+            totals[key] = current + holding.amount
+    return totals

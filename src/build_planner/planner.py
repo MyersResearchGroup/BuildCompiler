@@ -5,7 +5,6 @@ from __future__ import annotations
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
-from enum import StrEnum
 
 from lab.compiler import Compilation
 from lab.equipment import LiquidHandler
@@ -22,7 +21,8 @@ from .design import (
     is_vector,
     role_accession,
 )
-from .inventory import Inventory
+from .inventory import Inventory, stock
+from .issues import Issue, IssueKind, label
 from .products import built_plasmid, plan_plasmids
 
 __all__ = [
@@ -36,28 +36,9 @@ __all__ = [
 ]
 
 
-class IssueKind(StrEnum):
-    MISSING_PART = "missing_part"
-    MISSING_BACKBONE = "missing_backbone"
-    SHORT_STOCK = "short_stock"
-    MISSING_COMPONENT = "missing_component"
-    CYCLIC = "cyclic"
-    UNORDERED = "unordered"
-    AMBIGUOUS_PART = "ambiguous_part"
-
-
 _STRUCTURAL = frozenset(
     {IssueKind.MISSING_COMPONENT, IssueKind.CYCLIC, IssueKind.UNORDERED}
 )
-
-
-@dataclass(frozen=True, slots=True)
-class Issue:
-    """One reason a catalog cannot build the objective."""
-
-    kind: IssueKind
-    message: str
-    path: tuple[Feature, ...] = ()
 
 
 class PlanError(Exception):
@@ -406,20 +387,6 @@ class BuildPlanner:
         return issues
 
 
-def stock(
-    inventory: Inventory, identities: Mapping[DesignComponent, str]
-) -> dict[ComponentKey, int | None]:
-    totals: dict[ComponentKey, int | None] = {}
-    for holding in inventory.holdings:
-        key = component_key(holding.item, identities)
-        current = totals.get(key, 0)
-        if holding.amount is None or current is None:
-            totals[key] = None
-        else:
-            totals[key] = current + holding.amount
-    return totals
-
-
 def split(
     children: tuple[DesignComponent, ...],
 ) -> tuple[DesignComponent | None, tuple[DesignComponent, ...]]:
@@ -436,7 +403,3 @@ def split(
     if backbone_at is None:
         return None, children
     return children[backbone_at], children[:backbone_at] + children[backbone_at + 1 :]
-
-
-def label(component: DesignComponent) -> str:
-    return component.name or component.display_id or component.identity or "this part"

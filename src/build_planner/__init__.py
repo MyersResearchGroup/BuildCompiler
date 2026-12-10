@@ -12,7 +12,8 @@ from .design import (
     TranscriptionUnit,
 )
 from .inventory import CompetentCells, Holding, Inventory
-from .planner import Assembly, BuildPlanner, Issue, IssueKind, Plan, PlanError
+from .issues import Issue, IssueKind
+from .planner import Assembly, BuildPlanner, Plan, PlanError
 from .resolve import Build, Choice, Resolution, resolve, resolve_all
 
 __all__ = [
