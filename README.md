@@ -60,7 +60,7 @@ on_hand = Inventory(
 
 `plan.compile` writes one bundle per assembly. `LiquidHandler.OT2` writes an Opentrons program. `LiquidHandler.STAR` places the same reagents and products on carriers and hands the thermal steps to an external device. `None` writes the manual worksheet. Each bundle is written under `~/.lab/<kit>/<protocol>/<target>/`. A robot bundle includes `protocol.py`. The manual bundle includes `protocol.html`. A holding of the circuit yields a plan with no assemblies. SBOL import and export are `build_planner.sbol.Reader` and `build_planner.sbol.Writer`.
 
-`read_sbol` accepts either SBOL version, so a design drawn in SBOLCanvas, which exports SBOL 2, is read the same way as an SBOL 3 document. `design_roots` names the DNA constructs the document describes; a canvas file draws one per backbone, and the functional module it writes alongside them is not a construct.
+`read_sbol` accepts either SBOL version, so a design drawn in SBOLCanvas, which exports SBOL 2, is read the same way as an SBOL 3 document. `design_roots` names the DNA constructs the document describes; a canvas file draws one per backbone, and the functional module it writes alongside them is not a construct. A document describing one construct needs no URI: `reader.read_design()` finds it.
 
 ```python
 from build_planner.sbol import Reader, design_roots, read_sbol

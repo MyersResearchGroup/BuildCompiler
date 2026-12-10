@@ -5,13 +5,8 @@ from pathlib import Path
 import pytest
 
 from build_planner.design import DesignComponent, Order, Part
-from build_planner.sbol.documents import (
-    SourceDocument,
-    design_roots,
-    holds_sbol2,
-    read_sbol,
-)
-from build_planner.sbol.reader import Reader
+from build_planner.sbol.reader import Reader, design_roots
+from build_planner.sbol.source import SourceDocument, holds_sbol2, read_sbol
 
 FILES = Path(__file__).parent / "test_files"
 TOGGLE = FILES / "sbolcanvas_toggle.xml"

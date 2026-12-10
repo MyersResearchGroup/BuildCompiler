@@ -62,9 +62,39 @@ class ImportIssue:
     reference: str | None = None
 
 
+def design_roots(document: sbol3.Document) -> tuple[str, ...]:
+    """Return the URIs of the DNA constructs this document describes.
+
+    A construct is a DNA component that places other components. One inside
+    another is part of that larger construct, so only the outermost are
+    returned. A canvas document holds a functional module beside the DNA it
+    describes: the module places the same parts to carry the interactions
+    between their products. It is not DNA, and it is not a construct.
+    """
+    constructs = {
+        identity_of(record): record
+        for record in document.objects
+        if isinstance(record, sbol3.Component)
+        and str(sbol3.SBO_DNA) in {str(item) for item in record.types}
+        and any(isinstance(feature, sbol3.SubComponent) for feature in record.features)
+    }
+    placed = {
+        reference_uri(feature.instance_of)
+        for record in constructs.values()
+        for feature in record.features
+        if isinstance(feature, sbol3.SubComponent)
+    }
+    return tuple(sorted(uri for uri in constructs if uri not in placed))
+
+
 def toplevel_component(document: sbol3.Document) -> str:
-    """Return the URI of the unique composite that no other component uses."""
-    return identity_of(_extract_toplevel(document))
+    """Return the URI of the one construct this document describes."""
+    roots = design_roots(document)
+    if len(roots) == 1:
+        return roots[0]
+    raise ValueError(
+        f"Expected one top-level design; supply a design URI. Found {list(roots)}"
+    )
 
 
 class Reader:
@@ -535,34 +565,3 @@ def _feature_by_identity(
         if feature.part is not None:
             pending.extend(reversed(feature.part.features))
     return None
-
-
-def _extract_toplevel(document: sbol3.Document) -> sbol3.Component:
-    definitions = [obj for obj in document.objects if isinstance(obj, sbol3.Component)]
-    children = {
-        identity_of(obj): [
-            feature
-            for feature in obj.features
-            if isinstance(feature, sbol3.SubComponent)
-        ]
-        for obj in definitions
-    }
-    used = {
-        reference_uri(feature.instance_of)
-        for features in children.values()
-        for feature in features
-    }
-    candidates = sorted(
-        (
-            obj
-            for obj in definitions
-            if children[identity_of(obj)] and obj.identity not in used
-        ),
-        key=identity_of,
-    )
-    if len(candidates) == 1:
-        return candidates[0]
-    identities = [obj.identity for obj in candidates]
-    raise ValueError(
-        f"Expected one top-level design; supply a design URI. Found {identities}"
-    )
