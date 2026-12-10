@@ -3,11 +3,12 @@
 from .documents import SourceDocument, design_roots, read_sbol
 from .reader import ImportIssue, Reader
 from .records import Binding
-from .writer import ExportedDesign, Writer
+from .writer import ExportedDesign, ExportedDesigns, Writer
 
 __all__ = [
     "Binding",
     "ExportedDesign",
+    "ExportedDesigns",
     "ImportIssue",
     "Reader",
     "SourceDocument",

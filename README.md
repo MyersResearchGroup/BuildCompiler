@@ -97,6 +97,14 @@ A built plasmid is circular and carries the engineered plasmid role. It holds th
 
 A plasmid carries a sequence only when every input to it has one. The shipped kits describe their parts by name and role without elements, so a plasmid built from them is a structure. Nothing invents a junction between two parts, so a kit whose assembly adds one, as a fusion site, must place that site in the design for it to appear in the sequence.
 
+`Writer.write_designs` writes several plasmids into one document, recording a part they share once and under one identity. `sbol_utilities.convert.downgrade` turns that document into SBOL 2, which is what SBOLCanvas reads, so a result can be reopened where the design was drawn.
+
+```python
+writer = Writer(namespace="https://example.org/built", bindings=reader.bindings)
+exported = writer.write_designs(*(plan.product for plan in plans))
+exported.objective_uris
+```
+
 When protocol names collide within a compilation, the bundle directories get distinct suffixes. To compile prebuilt protocols with their assigned decks, pass `PlannedProtocol` entries to `build_planner.compile.compile_protocols(entries, robot)`. Use `Reader.walk(uri)` to follow a design across its input documents. To re-export imported locations, pass `bindings=reader.bindings` when constructing the writer.
 
 The Python distribution is named `build-planner` and supports Python 3.11 and 3.12. The OT-2 program needs the Opentrons extra. The Hamilton program needs the STAR extra.

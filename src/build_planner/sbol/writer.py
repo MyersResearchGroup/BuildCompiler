@@ -40,6 +40,20 @@ class ExportedDesign:
     bindings: Mapping[DomainObject, Binding]
 
 
+@dataclass(frozen=True, slots=True)
+class ExportedDesigns:
+    """One document holding several designs, each named by its own URI.
+
+    A build yields a plasmid per assembly, and they share the parts they are
+    built from, so one document records them together with one copy of each
+    part.
+    """
+
+    document: sbol3.Document
+    objective_uris: tuple[str, ...]
+    bindings: Mapping[DomainObject, Binding]
+
+
 class Writer:
     """Write Python designs as SBOL documents in a chosen namespace."""
 
@@ -55,7 +69,26 @@ class Writer:
 
     def write_design(self, objective: DesignComponent) -> ExportedDesign:
         """Return a fresh SBOL document and the identities assigned to its objects."""
-        components = tuple(walk_components(objective))
+        exported = self.write_designs(objective)
+        return ExportedDesign(
+            exported.document, exported.objective_uris[0], exported.bindings
+        )
+
+    def write_designs(self, *objectives: DesignComponent) -> ExportedDesigns:
+        """Write several designs into one document, sharing their parts.
+
+        A part two designs both place is written once, under one identity, so
+        the document records that they are built from the same part.
+        """
+        if not objectives:
+            raise ValueError("SBOL export needs a design to write")
+        components = tuple(
+            dict.fromkeys(
+                component
+                for objective in objectives
+                for component in walk_components(objective)
+            )
+        )
         bindings, reserved = self.assign_bindings(components)
         graph = Graph()
         source_graphs: dict[sbol3.Document, Graph] = {}
@@ -68,7 +101,11 @@ class Writer:
         document = sbol3.Document()
         triples = graph.serialize(format="nt").splitlines()
         document.read_string("\n".join(sorted(triples)), sbol3.NTRIPLES)
-        return ExportedDesign(document, bindings[objective].identity, bindings)
+        return ExportedDesigns(
+            document,
+            tuple(bindings[objective].identity for objective in objectives),
+            bindings,
+        )
 
     def assign_bindings(
         self, components: tuple[DesignComponent, ...]
