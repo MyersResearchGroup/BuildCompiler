@@ -53,9 +53,9 @@ SBOL_BINDINGS: Final[Mapping[DomainObject, Binding]] = MappingProxyType(
                 (parts.BCD2, "BCD2", ()),
                 (parts.BCD8, "BCD8", ()),
                 (parts.C0012m_LacI, "C0012m_LacI", ()),
-                (parts.C0012m_laclI, "C0012m_laclI", ()),
+                (parts.C0012m_lacI, "C0012m_laclI", ()),
                 (
-                    parts.C0012m_laclI_C0012m_LacI,
+                    parts.C0012m_lacI_C0012m_LacI,
                     "C0012m_laclI_C0012m_LacI",
                     ("C0012m_LacI", "C0012m_laclI"),
                 ),

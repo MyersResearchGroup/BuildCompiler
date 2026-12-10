@@ -54,8 +54,8 @@ __all__ = [
     "AraC_u43_Arabinose_complex_formation",
     "Arabinose",
     "C0012m_LacI",
-    "C0012m_laclI",
-    "C0012m_laclI_C0012m_LacI",
+    "C0012m_lacI",
+    "C0012m_lacI_C0012m_LacI",
     "C0040_TetR",
     "C0040_tetR",
     "C0040_tetR_C0040_TetR",
@@ -181,9 +181,9 @@ C0012m_LacI: Final = Definition(
     types=(SBO_PROTEIN,),
 )
 
-C0012m_laclI: Final = Part(
+C0012m_lacI: Final = Part(
     identity="https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI",
-    name="C0012m_laclI",
+    name="C0012m_lacI",
     types=DNA,
     roles=(SO_CDS,),
 )
@@ -497,12 +497,12 @@ AraC_u43_Arabinose_complex_formation: Final = Definition(
     precedence=(),
 )
 
-C0012m_laclI_C0012m_LacI: Final = Definition(
+C0012m_lacI_C0012m_LacI: Final = Definition(
     identity="https://synbiohub.org/user/Gon/CIDARMoCloParts/1/C0012m_laclI_C0012m_LacI",
     types=(SBO_FUNCTIONAL_ENTITY,),
     features=(
         Feature(part=C0012m_LacI),
-        Feature(part=C0012m_laclI),
+        Feature(part=C0012m_lacI),
     ),
     precedence=(),
 )
@@ -761,7 +761,7 @@ module1: Final = Definition(
 )
 
 CODING_SEQUENCES: Final[tuple[Part, ...]] = (
-    C0012m_laclI,
+    C0012m_lacI,
     C0040_tetR,
     C0062_luxR,
     C0080_araC,

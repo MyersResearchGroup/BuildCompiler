@@ -38,7 +38,7 @@ _IUPAC = "https://identifiers.org/edam:format_1207"
 def cidar_bench() -> Inventory:
     return Inventory(
         Holding(PARTS.R0040_pTet, 4),
-        Holding(PARTS.C0012m_laclI, 4),
+        Holding(PARTS.C0012m_lacI, 4),
         Holding(PARTS.B0034, 8),
         Holding(PARTS.B0015, 4),
         Holding(PARTS.dva_backbone_core, 4),
@@ -83,7 +83,7 @@ def test_a_built_plasmid_carries_the_design_in_order() -> None:
     assert [part.name for part in inserts_of(plasmid)] == [
         "R0040_pTet",
         "B0034",
-        "C0012m_laclI",
+        "C0012m_lacI",
         "B0015",
     ]
 

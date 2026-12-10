@@ -21,7 +21,7 @@ def bench() -> Inventory:
     return Inventory(
         Holding(PARTS.R0040_pTet, 4),
         Holding(PARTS.R0010_pLacI, 4),
-        Holding(PARTS.C0012m_laclI, 4),
+        Holding(PARTS.C0012m_lacI, 4),
         Holding(PARTS.C0040_tetR, 4),
         Holding(PARTS.E0040m_gfp, 4),
         Holding(PARTS.B0034, 8),

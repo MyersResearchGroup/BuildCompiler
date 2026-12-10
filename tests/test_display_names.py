@@ -38,7 +38,7 @@ def test_canvas_names_reach_their_cidar_parts() -> None:
         "pLac": ["R0010_pLacI"],
         "GFP_CDS": ["E0040m_gfp"],
         "TetR_CDS": ["C0040_tetR"],
-        "LacI_CDS": ["C0012m_laclI"],
+        "LacI_CDS": ["C0012m_lacI"],
     }
 
 
@@ -88,3 +88,10 @@ def test_a_kit_without_a_table_matches_by_name() -> None:
     kit = PartKit(name="bench", components=(part,))
     assert kit.named("J23100") == (part,)
     assert kit.named("pTet") == ()
+
+
+def test_the_kits_own_spelling_of_the_lac_repressor_still_names_it() -> None:
+    """Designs drawn against the kit's records call this part "C0012m_laclI"."""
+    assert [item.name for item in moclo.CIDAR_MOCLO.named("C0012m_laclI")] == [
+        "C0012m_lacI"
+    ]

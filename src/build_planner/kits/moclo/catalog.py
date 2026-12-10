@@ -24,8 +24,8 @@ PARTS_CATALOG: Final = Catalog(
         parts.BCD2,
         parts.BCD8,
         parts.C0012m_LacI,
-        parts.C0012m_laclI,
-        parts.C0012m_laclI_C0012m_LacI,
+        parts.C0012m_lacI,
+        parts.C0012m_lacI_C0012m_LacI,
         parts.C0040_tetR,
         parts.C0040_TetR,
         parts.C0040_tetR_C0040_TetR,
@@ -164,7 +164,9 @@ _RESISTANCES: Final[Mapping[DesignComponent, str]] = {
 # because it names no single part: the five RBSs in this kit would all answer
 # to "RBS", so a design that says only "RBS" resolves through its role.
 _DISPLAY_NAMES: Final[Mapping[DesignComponent, tuple[str, ...]]] = {
-    parts.C0012m_laclI: ("C0012m", "LacI"),
+    # The kit's own records spell the lac repressor "laclI", which a design
+    # drawn against them calls it, so that spelling still names this part.
+    parts.C0012m_lacI: ("C0012m", "LacI", "C0012m_laclI"),
     parts.C0040_tetR: ("C0040", "TetR"),
     parts.C0062_luxR: ("C0062", "LuxR"),
     parts.C0080_araC: ("C0080", "AraC"),

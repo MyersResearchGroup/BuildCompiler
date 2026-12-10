@@ -37,7 +37,7 @@ def stocked(**amounts: int) -> Inventory:
         **{
             "R0040_pTet": 4,
             "R0010_pLacI": 4,
-            "C0012m_laclI": 4,
+            "C0012m_lacI": 4,
             "C0040_tetR": 4,
             "E0040m_gfp": 4,
             "B0015": 4,
@@ -202,7 +202,7 @@ def test_a_canvas_design_plans_from_its_parts() -> None:
     assert sorted(choice.member.name or "" for choice in result.choices) == [
         "B0015",
         "B0034",
-        "C0012m_laclI",
+        "C0012m_lacI",
         "R0040_pTet",
     ]
 

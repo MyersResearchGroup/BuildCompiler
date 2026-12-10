@@ -433,7 +433,7 @@ def test_plan_realizes_an_abstract_design_without_a_separate_call():
     bench = Inventory(
         Holding(moclo.parts.R0040_pTet, 4),
         Holding(moclo.parts.B0034, 4),
-        Holding(moclo.parts.C0012m_laclI, 4),
+        Holding(moclo.parts.C0012m_lacI, 4),
         Holding(moclo.parts.B0015, 4),
         Holding(moclo.parts.dva_backbone_core, 4),
     )
@@ -443,14 +443,14 @@ def test_plan_realizes_an_abstract_design_without_a_separate_call():
     assert {choice.requested.name: choice.member.name for choice in plan.choices} == {
         "pTet": "R0040_pTet",
         "RBS": "B0034",
-        "LacI_CDS": "C0012m_laclI",
+        "LacI_CDS": "C0012m_lacI",
         "Ter": "B0015",
     }
     (entry,) = plan.assemblies
     assert [part.name for part in entry.parts] == [
         "R0040_pTet",
         "B0034",
-        "C0012m_laclI",
+        "C0012m_lacI",
         "B0015",
     ]
 
