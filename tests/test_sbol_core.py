@@ -7,7 +7,7 @@ import pytest
 import sbol3
 
 from build_planner.design import Circuit, Order, Plasmid
-from build_planner.kits import KitPreset
+from build_planner.sbol import KitPreset
 from build_planner.sbol.index import CollectionIndex, index_collections
 from build_planner.sbol.provenance import (
     ActivityRecord,

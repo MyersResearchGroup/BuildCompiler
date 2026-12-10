@@ -32,6 +32,15 @@ DomainObject = (
 )
 
 
+@dataclass(frozen=True, slots=True)
+class ImportIssue:
+    """A record a read could not translate or resolve, and what it named."""
+
+    identity: str
+    message: str
+    reference: str | None = None
+
+
 @dataclass(frozen=True, kw_only=True)
 class FeatureRecord:
     identity: str

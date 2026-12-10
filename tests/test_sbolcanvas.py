@@ -97,4 +97,4 @@ def test_text_and_path_sources_agree() -> None:
 
 def test_unreadable_source_is_refused() -> None:
     with pytest.raises(TypeError):
-        read_sbol(42)
+        read_sbol(42)  # pyright: ignore[reportArgumentType]

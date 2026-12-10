@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator, Mapping
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from types import MappingProxyType
 
 import sbol3
@@ -25,14 +25,15 @@ from ..design import (
     is_vector,
 )
 from ..inventory import Holding, Inventory
-from ..kits import KitPreset
 from ..vocab import PART_ROLES, PLASMID_ROLES, accessions
 from .derivation import Derivation, VariantSite
+from .presets import KitPreset
 from .records import (
     COMPONENT_KIND,
     Binding,
     ComponentOccurrence,
     DomainObject,
+    ImportIssue,
     collection_scope,
     identity_of,
     read_feature,
@@ -40,13 +41,6 @@ from .records import (
     sorted_uris,
 )
 from .walk import WalkNode
-
-
-@dataclass(frozen=True, slots=True)
-class ImportIssue:
-    identity: str
-    message: str
-    reference: str | None = None
 
 
 def design_roots(document: sbol3.Document) -> tuple[str, ...]:

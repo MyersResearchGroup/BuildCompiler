@@ -9,7 +9,7 @@ from dataclasses import dataclass
 import sbol3
 
 from ..design import DesignComponent, Plasmid
-from ..kits import KitPreset
+from .presets import KitPreset
 from .reader import Reader
 from .records import collection_scope, index_top_levels, reference_uri, sorted_uris
 

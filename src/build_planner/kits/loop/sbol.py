@@ -1,14 +1,12 @@
 """OpenPlant Loop SBOL bindings and archived catalog."""
 
 from collections.abc import Mapping
-from importlib.resources import files
 from types import MappingProxyType
 from typing import Final
 
-import sbol3
-
+from ...sbol.presets import KitPreset
 from ...sbol.records import Binding, DomainObject, catalog_bindings
-from .. import KitPreset, load_catalog_resource
+from .._resources import catalog_loader
 from . import plasmids
 
 _NAMESPACE = "https://github.com/MyersResearchGroup/BuildPlanner/kits/loop"
@@ -43,7 +41,4 @@ SBOL_BINDINGS: Final[Mapping[DomainObject, Binding]] = MappingProxyType(
 )
 
 
-def load_catalog() -> sbol3.Document:
-    return load_catalog_resource(
-        files(__package__ or __name__).joinpath("openplant_loop.ttl")
-    )
+load_catalog: Final = catalog_loader(__name__.rpartition(".")[0], "openplant_loop.ttl")

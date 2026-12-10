@@ -8,14 +8,13 @@ document means, and which of its components are designs, is read elsewhere.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 import rdflib
 import sbol3
 from sbol_utilities.convert import upgrade
-from sbol_utilities.rdf_io import load_graph
+from sbol_utilities.rdf_io import GraphSource, load_graph
 
-from .reader import ImportIssue
+from .records import ImportIssue
 
 __all__ = ["SBOL2_NAMESPACE", "SourceDocument", "read_sbol"]
 
@@ -36,7 +35,7 @@ class SourceDocument:
     upgraded: bool = False
 
 
-def read_sbol(source: Any, fmt: str | None = None) -> SourceDocument:
+def read_sbol(source: GraphSource, fmt: str | None = None) -> SourceDocument:
     """Read RDF text, an rdflib graph, or an SBOL document as SBOL 3.
 
     ``fmt`` names the RDF syntax when the source does not announce it.
