@@ -6,7 +6,7 @@ the same part, carrying the 5' fusion-site overhang of the span it occupies.
 This reports how those two namings line up, so the mapping is read and
 checked rather than assumed.
 
-    uv run python scripts/import_cidar.py <collection.xml>
+    uv run python -m build_planner.kits.moclo.import_cidar <collection.xml>
 """
 
 from __future__ import annotations
@@ -14,13 +14,18 @@ from __future__ import annotations
 import re
 import sys
 from collections import defaultdict
+from collections.abc import Iterable
 from pathlib import Path
+from typing import Protocol, cast
 
-import sbol2
+import sbol2  # pyright: ignore[reportMissingTypeStubs]
 
 from build_planner.catalog import display_key
+from build_planner.design import DesignComponent
 from build_planner.kits import moclo
 from build_planner.vocab import accessions, role_accession
+
+__all__ = []
 
 #: A collection entry: a part name, the span it occupies, and SynBioHub's
 #: own numeric suffix.
@@ -33,9 +38,26 @@ _PRODUCT = re.compile(
 )
 
 
+class _Sbol2Sequence(Protocol):
+    identity: str
+    elements: str
+
+
+class _Sbol2Component(Protocol):
+    displayId: str
+    sequences: Iterable[str]
+
+
+class _Sbol2Document(Protocol):
+    sequences: Iterable[_Sbol2Sequence]
+    componentDefinitions: Iterable[_Sbol2Component]
+
+    def read(self, filename: str) -> None: ...
+
+
 def collection_parts(path: Path) -> dict[str, list[tuple[str, str]]]:
     """Each part the collection carries, by name, as (span, elements)."""
-    document = sbol2.Document()
+    document = cast(_Sbol2Document, sbol2.Document())
     document.read(str(path))
     sequences = {record.identity: record.elements for record in document.sequences}
     found: dict[str, list[tuple[str, str]]] = defaultdict(list)
@@ -56,9 +78,9 @@ def collection_parts(path: Path) -> dict[str, list[tuple[str, str]]]:
     return dict(found)
 
 
-def kit_leaves() -> dict[str, object]:
+def kit_leaves() -> dict[str, DesignComponent]:
     """The kit's own DNA leaves, by the key a design name reduces to."""
-    leaves = {}
+    leaves: dict[str, DesignComponent] = {}
     for member in moclo.CIDAR_MOCLO.components:
         if member.features or not member.name:
             continue
